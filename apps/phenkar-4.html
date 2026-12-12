@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>ផែនការបណ្ណាល័យ កុំព្យូទ័រ អប់រំសុខភាព សិល្បៈ | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#10281f;--forest:#0f3d2e;--forest2:#165a43;--leaf:#2f8f5b;
+  --gold:#e0b04a;--gold2:#f6d77e;--cream:#fbf6e9;--paper:#fffdf6;
+  --mu:#5d6b63;--bd:#e6dfc8;--sky:#dff1ea;--red:#c0392b;--amber:#b7791f;
+  --shadow:0 12px 32px rgba(15,61,46,.12);
+  --f-siem:'Khmer OS Siemreap','Siemreap','Kantumruy Pro',sans-serif;
+  --f-batt:'Khmer OS Battambang','Battambang','Kantumruy Pro',sans-serif;
+  --f-moul:'Khmer OS Muol Light','Kh Muol','Moul',serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ===== TOP BAR ===== */
+.top{position:sticky;top:0;z-index:30;color:#fff;
+  background:radial-gradient(600px 200px at 90% -40%,rgba(246,215,126,.3),transparent 60%),linear-gradient(160deg,var(--forest),var(--forest2));
+  box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.2)}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand h1{margin:0;font:400 clamp(14px,2vw,18px)/1.6 'Moul',serif;color:var(--gold2)}
+.brand small{display:block;color:#cfe8dc;font-size:12.5px}
+.saved{font-size:12px;color:#cfe8dc;white-space:nowrap}
+.xbar{display:flex;gap:8px;flex-wrap:wrap}
+.xb{border:0;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;min-height:40px;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .15s,filter .15s}
+.xb:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.xb:disabled{opacity:.6;cursor:wait}
+.x-xl{background:#1f7a4a;color:#fff}.x-wd{background:#2b579a;color:#fff}.x-pdf{background:#b8322b;color:#fff}.x-pr{background:var(--gold);color:#3b2a05}
+.xb svg{width:16px;height:16px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.card{background:var(--paper);border:1px solid var(--bd);border-radius:16px;box-shadow:0 2px 10px rgba(15,61,46,.05)}
+
+/* ===== CONTEXT BAR ===== */
+.ctx{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mu)}
+.fld input,.fld select,.fld textarea{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 10px;font-size:14.5px;color:var(--ink);min-height:40px;outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,176,74,.25)}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--gold);background:#fffaf0}
+.btn.pri{background:var(--forest2);border-color:var(--forest2);color:#fff}
+.btn.pri:hover{background:var(--forest)}
+.btn.dng{color:var(--red)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.sp{flex:1}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.st{background:var(--paper);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.st::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--leaf))}
+.st span{font-size:12.5px;color:var(--mu);display:block}
+.st b{display:block;font:400 21px/1.6 'Moul',serif;color:var(--c,var(--forest2))}
+.st small{display:block;font-size:12px;color:var(--mu)}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:#efe8d3;border-radius:14px;margin-bottom:14px;scrollbar-width:none}
+.tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:10px;padding:9px 16px;font-weight:600;color:var(--mu);white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest);box-shadow:0 2px 8px rgba(15,61,46,.1)}
+.pane{display:none}.pane.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* ===== TOOLS ===== */
+details.tool{margin-bottom:12px}
+details.tool summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--forest);list-style:none;display:flex;align-items:center;gap:8px}
+details.tool summary::before{content:"▸";transition:transform .2s;color:var(--gold)}
+details.tool[open] summary::before{transform:rotate(90deg)}
+.tool-body{padding:0 16px 16px;display:grid;gap:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.trow{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;font-size:13px;background:#fbf8ee;border:1px dashed var(--bd);border-radius:10px;padding:8px}
+.trow input{border:1px solid var(--bd);border-radius:8px;padding:5px 6px;font-size:13px;background:#fff}
+.hint{font-size:12.5px;color:var(--mu)}
+.box{border:1px solid var(--bd);border-radius:12px;padding:12px;background:#fff}
+.box h4{margin:0 0 8px;font-size:14.5px;color:var(--forest)}
+
+/* ===== TABLES (stats) ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left}
+.tbl th{background:#efe8d3;color:var(--forest);font-weight:700;font-size:13px;position:sticky;top:0}
+.tbl td.n,.tbl th.n{text-align:center}
+.tscroll{overflow:auto;max-height:520px;border:1px solid var(--bd);border-radius:12px;background:#fff}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 2fr 34px;gap:8px;align-items:center;font-size:13px}
+.bar .tr{height:12px;border-radius:6px;background:#efe8d3;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+.bar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== PREVIEW / PAGES ===== */
+.pv{background:#d9d4c3;border-radius:14px;padding:16px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pv .page{box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#stage{position:fixed;left:-10000px;top:0;pointer-events:none}
+/* ===== MISC ===== */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--forest);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .3s;z-index:90;font-size:14px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.busy{position:fixed;inset:0;background:rgba(15,61,46,.45);backdrop-filter:blur(2px);display:none;place-items:center;z-index:80;color:#fff;font-weight:600}
+.busy.on{display:grid}
+.busy div{background:var(--forest);padding:18px 26px;border-radius:14px;display:flex;gap:12px;align-items:center}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.3);border-top-color:var(--gold2);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.warn{background:#fff5e0;border:1px solid #f0d79c;color:#7a5a12;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
+.warn.on{display:block}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;color:var(--mu);font-size:13.5px;cursor:pointer;transition:.2s}
+.drop:hover,.drop.ov{border-color:var(--gold);background:#fffaf0;color:var(--forest)}
+
+@media(max-width:640px){
+  .top-in{gap:8px}.brand small{display:none}.saved{display:none}
+  .xbar{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .xb{justify-content:center;padding:8px 6px;font-size:13px}
+  .wrap{padding:12px 10px}
+  .ctx .fld{flex:1 1 140px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st{padding:8px 12px}.st b{font-size:17px}.st small{font-size:11px}
+}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#stage){display:none!important}
+  #stage{position:static;left:auto}
+  #stage .page{page-break-after:always;break-after:page;box-shadow:none}
+  #stage .page:last-child{page-break-after:auto;break-after:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--f-cont:'Khmer OS Content','Kh Content','Content','Battambang',sans-serif}
+/* subject chips */
+.subj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sj{border:2px solid var(--bd);background:var(--paper);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.2s}
+.sj:hover{border-color:var(--gold)}
+.sj.on{border-color:var(--forest2);background:linear-gradient(135deg,#fff,#e8f5ee);box-shadow:var(--shadow)}
+.sj i{font-style:normal;font-size:28px}
+.sj b{display:block;font-size:15px;color:var(--forest)}
+.sj small{color:var(--mu);font-size:12px}
+@media(max-width:700px){.subj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* months */
+.mo{background:var(--paper);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.mo-h{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#efe8d3;flex-wrap:wrap}
+.mo-h b{font:400 14px/1.7 'Moul',serif;color:var(--forest)}
+.mo-h .cnt{background:var(--forest2);color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+.ses{display:grid;grid-template-columns:28px 150px 80px 80px minmax(0,1fr) minmax(0,.6fr) 34px;gap:8px;padding:6px 12px;align-items:center;border-top:1px dashed #ece5cf}
+.ses .k{font-size:12px;color:var(--mu);text-align:center}
+.ses input{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 8px;font-size:14.5px;min-height:36px;width:100%;outline:none}
+.ses input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,176,74,.2)}
+.ses input.nb{text-align:center}
+.ses .wd{font-size:11px;color:var(--mu);display:block;margin-top:1px}
+.shead{display:grid;grid-template-columns:28px 150px 80px 80px minmax(0,1fr) minmax(0,.6fr) 34px;gap:8px;padding:0 12px 4px;font-size:12px;font-weight:700;color:var(--forest)}
+.ico{border:0;background:transparent;border-radius:6px;width:30px;height:30px;cursor:pointer;color:var(--mu)}
+.ico:hover{background:#fde8e6;color:var(--red)}
+.art{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) 34px;gap:8px;padding:6px 12px;align-items:center;border-top:1px dashed #ece5cf}
+.art select,.art input{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 8px;font-size:14.5px;min-height:36px;width:100%}
+@media(max-width:820px){
+  .shead{display:none}
+  .ses{grid-template-columns:22px 1fr 1fr 34px;grid-template-areas:"k d d x" "k t f f" "k a a a" "k n n n"}
+  .ses .k{grid-area:k}.ses .cd{grid-area:d}.ses .ct{grid-area:t}.ses .cf{grid-area:f}.ses .ca{grid-area:a}.ses .cn{grid-area:n}.ses .cx{grid-area:x}
+  .ses [data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mu)}
+  .art{grid-template-columns:1fr 34px;}.art>*:not(.cx){grid-column:1/2}
+}
+.gen{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.mchk{display:flex;flex-wrap:wrap;gap:6px}
+.mchk label{border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer;background:#fff}
+.mchk input{margin-right:4px}
+/* document */
+.pv{background:#d9d4c3;border-radius:14px;padding:16px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pv .page{box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.page{width:210mm;height:297mm;background:#fff;padding:.75in .5in;color:#000;position:relative;overflow:hidden}
+.pin{height:100%;overflow:hidden}
+.d-h1{font:12pt/1.9 var(--f-moul);text-align:center}
+.d-l{font:12pt/1.9 var(--f-moul)}
+.d-c{font:12pt/1.9 var(--f-moul);text-align:center}
+.dt{width:100%;border-collapse:collapse;table-layout:fixed;font:11pt/1.3 var(--f-cont);margin-top:4pt}
+.dt th,.dt td{border:.75pt solid #000;padding:2pt 3pt;height:24pt;vertical-align:middle;text-align:center}
+.dt th{font:10pt/1.5 var(--f-moul)}
+.dt td.m{font-family:var(--f-moul);font-size:11pt}
+.dt tr.sum td{font-family:var(--f-moul)}
+.d-foot{display:grid;grid-template-columns:1fr 1.25fr;margin-top:10pt;font:11pt/2 var(--f-cont);text-align:center}
+.d-foot .mo2{font-family:var(--f-moul)}
+.d-foot .nm{font-family:var(--f-moul);margin-top:28pt}
+.d-art{width:82%;margin:6pt auto 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="../index.html">← ទំព័រដើម</a>
+    <div class="brand">
+      <img src="../assets/icon-128.png" alt="">
+      <div><h1>ផែនការ បណ្ណាល័យ • កុំព្យូទ័រ • អប់រំសុខភាព • សិល្បៈ</h1><small id="subT"></small></div>
+    </div>
+    <span class="saved" id="saved">✓ បានរក្សាទុក</span>
+    <div class="xbar">
+      <button class="xb x-xl" id="bXl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Excel</button>
+      <button class="xb x-wd" id="bWd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8l2 8 3-6 3 6 2-8"/></svg>Word</button>
+      <button class="xb x-pdf" id="bPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF</button>
+      <button class="xb x-pr" id="bPr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>បោះពុម្ព</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="card ctx">
+    <label class="fld">ថ្នាក់<select id="cSel"></select></label>
+    <label class="fld">នាំចេញ<select id="scope"><option value="one">តែមុខវិជ្ជានេះ</option><option value="all">ទាំង ៤ (ដូចឯកសារដើម)</option></select></label>
+    <button class="btn" id="bNewCls">＋ ថ្នាក់ថ្មី</button>
+    <span class="sp"></span>
+    <label class="btn" style="cursor:pointer">📥 នាំចូល Excel<input type="file" id="fImp" accept=".xlsx" hidden></label>
+  </section>
+
+  <div class="subj" id="subj"></div>
+  <div class="stats" id="stats"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-t="entry" class="on">📝 ផែនការ</button>
+    <button data-t="stats">📊 គណនា & សង្ខេប</button>
+    <button data-t="set">⚙️ ព័ត៌មានឯកសារ</button>
+    <button data-t="pv">👁️ មើលមុនបោះពុម្ព</button>
+  </nav>
+
+  <section class="pane on" id="p-entry">
+    <div class="warn" id="impWarn"></div>
+    <details class="card tool" id="genBox">
+      <summary>⚡ បង្កើតកាលបរិច្ឆេទប្រចាំសប្ដាហ៍ស្វ័យប្រវត្តិ</summary>
+      <div class="tool-body">
+        <div class="gen">
+          <label class="fld">ថ្ងៃក្នុងសប្ដាហ៍<select id="gWd"><option value="1">ថ្ងៃចន្ទ</option><option value="2">ថ្ងៃអង្គារ</option><option value="3">ថ្ងៃពុធ</option><option value="4">ថ្ងៃព្រហស្បតិ៍</option><option value="5">ថ្ងៃសុក្រ</option><option value="6">ថ្ងៃសៅរ៍</option></select></label>
+          <label class="fld">ចំនួនដងក្នុងមួយខែ<select id="gMax"><option value="0">គ្រប់សប្ដាហ៍</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label class="fld">សកម្មភាព (មួយបន្ទាត់មួយ — ប្ដូរវេនគ្នា)<textarea id="gActs" rows="3"></textarea></label>
+          <label class="fld">ថ្ងៃឈប់សម្រាក (ខែ-ថ្ងៃ ឬ ឆ្នាំ-ខែ-ថ្ងៃ — សូមពិនិត្យតាមប្រកាសឆ្នាំនេះ)<textarea id="gHol" rows="3"></textarea></label>
+        </div>
+        <div><div class="hint" style="margin-bottom:4px">ជ្រើសខែ៖</div><div class="mchk" id="gMonths"></div></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="gOver" checked> ជំនួសខែដែលបានជ្រើស</label><button class="btn pri sm" id="bGen">បង្កើត</button></div>
+      </div>
+    </details>
+    <div id="plan"></div>
+    <div class="addbar" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <label class="fld" style="flex:0 1 160px">បន្ថែមខែ<select id="addM"></select></label>
+      <button class="btn pri" id="bAddM" style="align-self:flex-end">＋ បន្ថែម</button>
+      <button class="btn dng" id="bClear" style="align-self:flex-end">🧹 សម្អាតមុខវិជ្ជានេះ</button>
+    </div>
+    <datalist id="dlActs"></datalist>
+  </section>
+
+  <section class="pane" id="p-stats">
+    <div class="g2">
+      <div class="card" style="padding:14px"><h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">🗓️ ចំនួនដងតាមខែ</h3><div class="bars" id="byMonth"></div></div>
+      <div class="card" style="padding:14px"><h3 style="margin:0 0 10px;color:var(--forest);font-size:16px" id="actTitle">🎯 សកម្មភាព</h3><div class="bars" id="byAct"></div></div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:14px"><h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">📋 សង្ខេបទាំង ៤ មុខវិជ្ជា</h3><div class="tscroll"><table class="tbl" id="allT"></table></div></div>
+  </section>
+
+  <section class="pane" id="p-set">
+    <div class="card" style="padding:16px">
+      <div class="g2">
+        <label class="fld">ឈ្មោះសាលា<input id="sSchool"></label>
+        <label class="fld">កម្រងសាលា (បង្ហាញក្នុងផែនការសិល្បៈ)<input id="sCluster"></label>
+        <label class="fld">ថ្នាក់ (ឧ. ទី៤(ក))<input id="sCls"></label>
+        <label class="fld">ឆ្នាំសិក្សា (ឧ. ២០២៥-២០២៦)<input id="sYear"></label>
+        <label class="fld">សិស្សសរុប (លំនាំដើម)<input id="sTot" type="number" min="0"></label>
+        <label class="fld">សិស្សស្រី (លំនាំដើម)<input id="sF" type="number" min="0"></label>
+        <label class="fld">ទីកន្លែង<input id="sPlace"></label>
+        <label class="fld">ឈ្មោះគ្រូ<input id="sTN"></label>
+        <label class="fld">តួនាទីគ្រូ<input id="sTT"></label>
+        <label class="fld">ខាងឆ្វេង បន្ទាត់ទី១<input id="sPT"></label>
+        <label class="fld">ខាងឆ្វេង បន្ទាត់ទី២<input id="sPT2"></label>
+        <label class="chk" style="align-self:end"><input type="checkbox" id="sArtSign"> បង្ហាញហត្ថលេខាគ្រូក្នុងផែនការសិល្បៈ</label>
+      </div>
+      <h4 style="margin:18px 0 8px;color:var(--forest)">ព័ត៌មានមុខវិជ្ជា «<span id="sjName"></span>»</h4>
+      <div class="g2">
+        <label class="fld">ចំណងជើងផែនការ<input id="pTitle"></label>
+        <label class="fld">ក្បាលជួរឈរសកម្មភាព<input id="pHead"></label>
+        <label class="fld">ថ្ងៃខែចន្ទគតិ (ឧ. ថ្ងៃអង្គារ១២កើត ខែមិគសិរ ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស២៥៦៩)<input id="pLunar"></label>
+        <label class="fld">ថ្ងៃចុះហត្ថលេខា<input id="pDate" type="date"></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--bd);padding-top:14px">
+        <button class="btn" id="bSync">🔄 កំណត់សិស្សសរុប/ស្រី ឱ្យគ្រប់ដងក្នុងមុខវិជ្ជានេះ</button>
+        <button class="btn" id="bBackup">💾 បម្រុងទុក (JSON)</button>
+        <label class="btn" style="cursor:pointer">♻️ ស្ដារ<input type="file" id="fRestore" accept=".json" hidden></label>
+        <button class="btn dng" id="bDelCls">🗑 លុបថ្នាក់នេះ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-pv">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="hint">ទម្រង់ A4 បញ្ឈរ — ដូចឯកសារដើម</span><span class="sp"></span><span class="hint" id="pgCnt"></span></div>
+    <div class="pv" id="pv"></div>
+  </section>
+</div>
+
+<div id="stage"></div>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy"><div><span class="spin"></span><span id="busyT">កំពុងរៀបចំ...</span></div></div>
+
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KD='០១២៣៤៥៦៧៨៩',kh=n=>String(n).replace(/\d/g,d=>KD[d]);
+const unkh=s=>String(s??'').replace(/[០-៩]/g,c=>KD.indexOf(c));
+const KM=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const WD=['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+let tt;function toast(m,ms=2600){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
+function busy(on,txt){$('busy').classList.toggle('on',!!on);if(txt)$('busyT').textContent=txt}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const safeName=s=>String(s).replace(/[^\p{L}\p{M}\p{N}_\-]/gu,'');
+const fmtD=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const wdOf=iso=>iso?new Date(iso+'T00:00:00').getDay():null;
+/* academic year order: month index sort key (Oct..Sep) */
+const ord=m=>(m+2)%12;
+
+const SUBJ={
+  lib:{ic:'📚',name:'បណ្ណាល័យ',sheet:'បណ្ណាល័យ',title:'ផែនការស្តីពីការនាំសិស្សចូលបណ្ណាល័យប្រចាំឆ្នាំសម្រាប់ថ្នាក់',head:'សកម្មភាពអំណាន',acts:['អំណានឮ','អំណានចូលរួម','អំណានដៃគូ','អំណានបុគ្គល'],wd:3},
+  com:{ic:'💻',name:'កុំព្យូទ័រ',sheet:'កុំព្យូទ័រ',title:'ផែនការស្តីពីការបង្រៀនថ្នាក់កុំព្យូទ័រប្រចាំឆ្នាំសម្រាប់ថ្នាក់',head:'ខ្លឹមសារមេរៀន',acts:['របៀបបើក បិទកុំព្យូទ័រ','ការស្គាល់ធាតុផ្សំកុំព្យូទ័រ','Typing(A-Z)','Typing(a-z)','Typing(សញ្ញាផ្សេងៗ)','Typing(ក-អ)','Typing(ក្ក-អ្អ)','រៀនសរសេរក្នុងword','ប្រឡងប្រចាំខែ'],wd:1},
+  hea:{ic:'🩺',name:'អប់រំសុខភាព',sheet:'អប់រំសុខភាព',title:'ផែនការស្តីពីការអប់រំសុខភាពប្រចាំឆ្នាំសម្រាប់ថ្នាក់',head:'សកម្មភាពអប់រំ',acts:['លាងដៃ','ដុសធ្មេញ','សម្អាតបរិស្ថាន','កីឡាសុខភាព','សម្អាតបន្ទប់ទឹក','ចំណីអាហារមានសុវត្ថិភាព','ចំណីអាហារហាមឃាត់'],wd:3},
+  art:{ic:'🎨',name:'សិល្បៈ',sheet:'សិល្បៈ',title:'ផែនការបង្រៀនសិល្បៈ',head:'ប្រធានបទ',acts:['ចង្វាក់រាំ','គំនូរ','ចម្រៀង','សិប្បកម្ម','ល្ខោន','តន្ត្រី'],art:true},
+};
+const SK=Object.keys(SUBJ);
+const DEF_HOL='01-01\n01-07\n03-08\n05-01\n05-14\n06-18\n09-24\n10-15\n10-29\n11-09';
+
+/* ================= DATA ================= */
+const SEED={"lib":{"rows":[{"date":"2025-12-03","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2025-12-10","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2025-12-17","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2025-12-24","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2025-12-31","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-01-14","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-01-21","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-01-28","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-02-04","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-02-11","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-02-18","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-02-25","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-03-04","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-03-11","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-03-18","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-03-25","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-05-06","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-05-13","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-05-20","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-05-27","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-06-03","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-06-10","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-06-17","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-06-24","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-07-01","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-07-08","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-07-15","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-07-22","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-07-29","tot":36,"f":20,"act":"អំណានឮ","note":""}],"lunar":"ថ្ងៃអង្គារ១២កើត ខែមិគសិរ ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស២៥៦៩","dateTxt":"ព្រៃអារ​ ថ្ងៃទី០២ ខែធ្នូ ឆ្នាំ២០២៥"},"com":{"rows":[{"date":"2025-12-01","tot":36,"f":20,"act":"របៀបបើក បិទកុំព្យូទ័រ","note":""},{"date":"2025-12-08","tot":36,"f":20,"act":"របៀបបើក បិទកុំព្យូទ័រ","note":""},{"date":"2025-12-15","tot":36,"f":20,"act":"ការស្គាល់ធាតុផ្សំកុំព្យូទ័រ","note":""},{"date":"2025-12-22","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-01-05","tot":36,"f":20,"act":"Typing(A-Z)","note":""},{"date":"2026-01-12","tot":36,"f":20,"act":"Typing(A-Z)","note":""},{"date":"2026-01-19","tot":36,"f":20,"act":"Typing(A-Z)","note":""},{"date":"2026-01-26","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-02-02","tot":36,"f":20,"act":"Typing(a-z)","note":""},{"date":"2026-02-09","tot":36,"f":20,"act":"Typing(a-z)","note":""},{"date":"2026-02-16","tot":36,"f":20,"act":"Typing(a-z)","note":""},{"date":"2026-02-23","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-03-02","tot":36,"f":20,"act":"Typing(សញ្ញាផ្សេងៗ)","note":""},{"date":"2026-03-09","tot":36,"f":20,"act":"Typing(សញ្ញាផ្សេងៗ)","note":""},{"date":"2026-03-16","tot":36,"f":20,"act":"Typing(សញ្ញាផ្សេងៗ)","note":""},{"date":"2026-03-23","tot":36,"f":20,"act":"Typing(សញ្ញាផ្សេងៗ)","note":""},{"date":"2026-03-30","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-05-04","tot":36,"f":20,"act":"Typing(ក-អ)","note":""},{"date":"2026-05-11","tot":36,"f":20,"act":"Typing(ក-អ)","note":""},{"date":"2026-05-18","tot":36,"f":20,"act":"Typing(ក-អ)","note":""},{"date":"2026-05-25","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-06-01","tot":36,"f":20,"act":"Typing(ក្ក-អ្អ)","note":""},{"date":"2026-06-08","tot":36,"f":20,"act":"Typing(ក្ក-អ្អ)","note":""},{"date":"2026-06-15","tot":36,"f":20,"act":"Typing(ក្ក-អ្អ)","note":""},{"date":"2026-06-22","tot":36,"f":20,"act":"Typing(ក្ក-អ្អ)","note":""},{"date":"2026-06-29","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""},{"date":"2026-07-06","tot":36,"f":20,"act":"រៀនសរសេរក្នុងword","note":""},{"date":"2026-07-13","tot":36,"f":20,"act":"រៀនសរសេរក្នុងword","note":""},{"date":"2026-07-20","tot":36,"f":20,"act":"រៀនសរសេរក្នុងword","note":""},{"date":"2026-07-27","tot":36,"f":20,"act":"ប្រឡងប្រចាំខែ","note":""}],"lunar":"ថ្ងៃអង្គារ១២កើត ខែមិគសិរ ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស២៥៦៩","dateTxt":"ព្រៃអារ​ ថ្ងៃទី០២ ខែធ្នូ ឆ្នាំ២០២៥"},"hea":{"rows":[{"date":"2025-12-03","tot":36,"f":20,"act":"លាងដៃ","note":""},{"date":"2025-12-10","tot":36,"f":20,"act":"ដុសធ្មេញ","note":""},{"date":"2025-12-17","tot":36,"f":20,"act":"សម្អាតបរិស្ថាន","note":""},{"date":"2025-12-24","tot":36,"f":20,"act":"កីឡាសុខភាព","note":""},{"date":"2025-12-31","tot":36,"f":20,"act":"សម្អាតបន្ទប់ទឹក","note":""},{"date":"2026-01-14","tot":36,"f":20,"act":"ចំណីអាហារមានសុវត្ថិភាព","note":""},{"date":"2026-01-21","tot":36,"f":20,"act":"ចំណីអាហារហាមឃាត់","note":""},{"date":"2026-01-28","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-02-04","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-02-11","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-02-18","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-02-25","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-03-04","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-03-11","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-03-18","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-03-25","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-05-06","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-05-13","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-05-20","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-05-27","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-06-03","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-06-10","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-06-17","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-06-24","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-07-01","tot":36,"f":20,"act":"អំណានឮ","note":""},{"date":"2026-07-08","tot":36,"f":20,"act":"អំណានចូលរួម","note":""},{"date":"2026-07-15","tot":36,"f":20,"act":"អំណានដៃគូ","note":""},{"date":"2026-07-22","tot":36,"f":20,"act":"អំណានបុគ្គល","note":""},{"date":"2026-07-29","tot":36,"f":20,"act":"អំណានឮ","note":""}],"lunar":"ថ្ងៃអង្គារ១២កើត ខែមិគសិរ ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស២៥៦៩","dateTxt":"ព្រៃអារ​ ថ្ងៃទី០២ ខែធ្នូ ឆ្នាំ២០២៥"},"art":{"rows":[{"m":12,"form":"ចង្វាក់រាំ","topic":"សារ៉ាវ៉ាន់","note":""},{"m":1,"form":"ចង្វាក់រាំ","topic":"A RAM SAM SAM","note":""},{"m":2,"form":"គំនូរ","topic":"ពង្សាវតាខ្មែរ","note":""},{"m":3,"form":"ចម្រៀង","topic":"ប្រាសាទអង្គរ","note":""},{"m":5,"form":"ចម្រៀង","topic":"រូបដំរី","note":""},{"m":6,"form":"ចម្រៀង","topic":"អបអរសាទរ","note":""},{"m":7,"form":"ចង្វាក់រាំ","topic":"រាំវង់","note":""},{"m":8,"form":"គំនូរ","topic":"រូបផ្ទះ","note":""}]}};
+const KEY='prey-ar-phenkar-4-v1';
+let DB;
+function seedDB(){const id='c'+uid();const plans={};
+  ['lib','com','hea'].forEach(k=>{const s=SEED[k];plans[k]={title:'',head:'',lunar:s?s.lunar:'',date:s?'2025-12-02':'',rows:(s?s.rows:[]).map(r=>({id:uid(),...r}))}});
+  plans.art={title:'',head:'',lunar:'',date:'',rows:(SEED.art?SEED.art.rows:[]).map(r=>({id:uid(),...r}))};
+  return {v:1,cur:id,sj:'lib',classes:{[id]:{id,school:'សាលាបឋមសិក្សា ព្រៃអារ',cluster:'កម្រងបទុមសូរិយា',cls:'ទី៤(ក)',year:'២០២៥-២០២៦',tot:36,f:20,place:'ព្រៃអារ',tn:'ញ៉ឹក ដានី',tt:'គ្រូបន្ទុកថ្នាក់',pt:'បានឃើញ និងឯកភាព',pt2:'នាយកសាលា',artSign:false,plans}}};
+}
+function blankClass(name){const id='c'+uid();const c0=C();const plans={};SK.forEach(k=>plans[k]={title:'',head:'',lunar:'',date:'',rows:[]});
+  return {id,school:c0?.school||'សាលាបឋមសិក្សា ព្រៃអារ',cluster:c0?.cluster||'',cls:name,year:c0?.year||'',tot:0,f:0,place:c0?.place||'ព្រៃអារ',tn:'',tt:'គ្រូបន្ទុកថ្នាក់',pt:'បានឃើញ និងឯកភាព',pt2:'នាយកសាលា',artSign:false,plans}}
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.classes||!Object.keys(DB.classes).length)DB=seedDB();
+const C=()=>DB&&DB.classes[DB.cur];
+const P=(k=DB.sj,c=C())=>{if(!c.plans[k])c.plans[k]={title:'',head:'',lunar:'',date:'',rows:[]};return c.plans[k]};
+const titleOf=(k,c=C())=>P(k,c).title||(SUBJ[k].art?SUBJ[k].title:SUBJ[k].title+c.cls);
+const headOf=(k,c=C())=>P(k,c).head||(SUBJ[k].art?'ទម្រង់សិល្បៈ':SUBJ[k].head);
+let saveT;function save(){$('saved').textContent='… កំពុងរក្សាទុក';clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));$('saved').textContent='✓ បានរក្សាទុក'}catch(e){$('saved').textContent='⚠ រក្សាទុកមិនបាន'}},300)}
+
+/* group sessions by month in academic order */
+function groups(k=DB.sj,c=C()){const g={};P(k,c).rows.forEach(r=>{const key=r.date?r.date.slice(0,7):(r._mk||'0000-00');(g[key]=g[key]||[]).push(r)});
+  Object.values(g).forEach(a=>a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')));return Object.keys(g).sort().map(mk=>({mk,m:+mk.slice(5,7),rows:g[mk]}))}
+function compute(k=DB.sj,c=C()){
+  if(SUBJ[k].art){const rows=P(k,c).rows;const forms={};rows.forEach(r=>{if(r.form)forms[r.form]=(forms[r.form]||0)+1});return {art:true,n:rows.length,forms,months:rows.length}}
+  const G=groups(k,c);const rows=P(k,c).rows;let att=0,fa=0,cap=0;const acts={};
+  rows.forEach(r=>{att+=+r.tot||0;fa+=+r.f||0;cap+=+c.tot||0;if(r.act)acts[r.act]=(acts[r.act]||0)+1});
+  const wds={};rows.forEach(r=>{const w=wdOf(r.date);if(w!=null)wds[w]=(wds[w]||0)+1});
+  return {n:rows.length,months:G.length,G,att,fa,rate:cap?att/cap:0,acts,avg:rows.length?att/rows.length:0,wds};
+}
+
+/* ================= RENDER ================= */
+function renderCtx(){const c=C();
+  $('cSel').innerHTML=Object.values(DB.classes).map(x=>`<option value="${x.id}" ${x.id===DB.cur?'selected':''}>ថ្នាក់${esc(x.cls)}</option>`).join('');
+  $('subj').innerHTML=SK.map(k=>{const R=compute(k);return `<button class="sj ${k===DB.sj?'on':''}" data-k="${k}"><i>${SUBJ[k].ic}</i><span><b>${SUBJ[k].name}</b><small>${R.art?kh(R.n)+' ខែ':kh(R.n)+' ដង • '+kh(R.months)+' ខែ'}</small></span></button>`}).join('');
+  $('subT').textContent=c.school+' • ថ្នាក់'+c.cls+' • ឆ្នាំសិក្សា '+c.year;
+  $('dlActs').innerHTML=[...new Set([...SUBJ[DB.sj].acts,...P().rows.map(r=>r.act||r.form).filter(Boolean)])].map(a=>`<option value="${esc(a)}">`).join('');
+}
+$('subj').onclick=e=>{const b=e.target.closest('.sj');if(!b)return;DB.sj=b.dataset.k;save();all()};
+function renderStats(){const c=C(),k=DB.sj,R=compute();
+  let T;
+  if(R.art){const top=Object.entries(R.forms).sort((a,b)=>b[1]-a[1]);T=[['ខែដែលមានផែនការ',kh(R.n)+' ខែ','ផែនការសិល្បៈ','var(--forest2)'],...top.slice(0,3).map(([f,n],i)=>[f,kh(n)+' ខែ','ទម្រង់សិល្បៈ',['#cc33cc','#0070c0','#e07b00'][i]])];}
+  else{const wd=Object.entries(R.wds).sort((a,b)=>b[1]-a[1])[0];
+    T=[['ចំនួនដងសរុប',kh(R.n)+' ដង',kh(R.months)+' ខែ','var(--forest2)'],
+      ['ការចូលរួមសរុប',kh(R.att)+' នាក់ដង','ស្រី '+kh(R.fa)+' នាក់ដង','#2b579a'],
+      ['អត្រាចូលរួម',kh(Math.round(R.rate*100))+'%','ធៀបនឹងសិស្ស '+kh(c.tot)+' នាក់ × '+kh(R.n)+' ដង','#1f7a4a'],
+      ['ថ្ងៃភាគច្រើន',wd?'ថ្ងៃ'+WD[wd[0]]:'—',wd?kh(wd[1])+'/'+kh(R.n)+' ដង':'','#8a6516']];}
+  $('stats').innerHTML=T.map(([a,b,s,col])=>`<div class="st" style="--c:${col}"><span>${a}</span><b>${b}</b><small>${s}</small></div>`).join('');
+}
+function sesHTML(r,i){const w=wdOf(r.date);
+  return `<div class="ses" data-id="${r.id}"><span class="k">${kh(i+1)}</span>
+    <span class="cd" data-l="កាលបរិច្ឆេទ"><input type="date" data-f="date" value="${esc(r.date)}"><span class="wd">${w!=null?'ថ្ងៃ'+WD[w]:''}</span></span>
+    <span class="ct" data-l="សិស្សសរុប"><input class="nb" data-f="tot" inputmode="numeric" value="${r.tot??''}"></span>
+    <span class="cf" data-l="ស្រី"><input class="nb" data-f="f" inputmode="numeric" value="${r.f??''}"></span>
+    <span class="ca" data-l="${esc(headOf(DB.sj))}"><input data-f="act" list="dlActs" value="${esc(r.act)}" placeholder="${esc(headOf(DB.sj))}"></span>
+    <span class="cn" data-l="ផ្សេងៗ"><input data-f="note" value="${esc(r.note)}" placeholder="ផ្សេងៗ"></span>
+    <span class="cx"><button class="ico" data-a="del" title="លុប">✕</button></span></div>`}
+function renderPlan(){
+  const k=DB.sj,S=SUBJ[k];$('genBox').style.display=S.art?'none':'';
+  if(S.art){const rows=P(k).rows.slice().sort((a,b)=>ord(a.m)-ord(b.m));
+    $('plan').innerHTML=`<div class="mo"><div class="mo-h"><b>${esc(titleOf(k))}</b></div>
+      <div class="art" style="font-size:12px;font-weight:700;color:var(--forest)"><span>ខែ</span><span>ទម្រង់សិល្បៈ</span><span>ប្រធានបទ</span><span>ផ្សេងៗ</span><span></span></div>
+      ${rows.map(r=>`<div class="art" data-id="${r.id}"><select data-f="m">${KM.map((n,i)=>`<option value="${i+1}" ${i+1===r.m?'selected':''}>${n}</option>`).join('')}</select>
+        <input data-f="form" list="dlActs" value="${esc(r.form)}" placeholder="ទម្រង់សិល្បៈ"><input data-f="topic" value="${esc(r.topic)}" placeholder="ប្រធានបទ"><input data-f="note" value="${esc(r.note)}" placeholder="ផ្សេងៗ"><span class="cx"><button class="ico" data-a="del">✕</button></span></div>`).join('')}
+      <div style="padding:8px 12px"><button class="btn sm" data-a="addart">＋ បន្ថែមខែ</button></div></div>`;
+    $('addM').parentElement.style.display='none';return}
+  $('addM').parentElement.style.display='';
+  const G=groups();
+  $('plan').innerHTML=(G.length?`<div class="shead"><span>#</span><span>កាលបរិច្ឆេទ</span><span>សិស្សសរុប</span><span>ស្រី</span><span>${esc(headOf(k))}</span><span>ផ្សេងៗ</span><span></span></div>`:'<div class="empty card">មិនទាន់មានផែនការ — ប្រើ «បង្កើតកាលបរិច្ឆេទប្រចាំសប្ដាហ៍» ឬ «បន្ថែមខែ»</div>')+
+    G.map(g=>`<div class="mo" data-mk="${g.mk}"><div class="mo-h"><b>ខែ${KM[g.m-1]} ${kh(g.mk.slice(0,4))}</b><span class="cnt">${kh(g.rows.length)} ដង</span><span class="sp"></span><button class="btn sm" data-a="add" data-mk="${g.mk}">＋ បន្ថែមដង</button><button class="btn sm dng" data-a="delm" data-mk="${g.mk}">លុបខែ</button></div>${g.rows.map(sesHTML).join('')}</div>`).join('');
+  const c=C();const y0=+(unkh(c.year).match(/20\d\d/)||[new Date().getFullYear()])[0];
+  $('addM').innerHTML=[10,11,12,1,2,3,4,5,6,7,8,9].map(m=>{const y=m>=10?y0:y0+1;return `<option value="${y}-${pad(m)}">${KM[m-1]} ${kh(y)}</option>`}).join('');
+}
+function renderGen(){const k=DB.sj;if(SUBJ[k].art)return;const c=C();const y0=+(unkh(c.year).match(/20\d\d/)||[new Date().getFullYear()])[0];
+  $('gWd').value=SUBJ[k].wd;$('gActs').value=SUBJ[k].acts.filter(a=>a!=='ប្រឡងប្រចាំខែ').slice(0,4).join('\n');if(!$('gHol').value)$('gHol').value=DEF_HOL;
+  const have=new Set(groups().map(g=>g.mk));
+  $('gMonths').innerHTML=[11,12,1,2,3,4,5,6,7,8].map(m=>{const y=m>=10?y0:y0+1;const mk=y+'-'+pad(m);return `<label><input type="checkbox" value="${mk}" ${have.has(mk)||(!have.size&&m!==4)?'checked':''}>${KM[m-1]}</label>`}).join('');
+}
+$('plan').addEventListener('input',e=>{const el=e.target,row=el.closest('[data-id]');if(!row||!el.dataset.f)return;const r=P().rows.find(x=>x.id===row.dataset.id);const f=el.dataset.f;
+  if(f==='tot'||f==='f'){const v=unkh(el.value).replace(/\D/g,'');el.value=v;r[f]=v===''?null:+v}else if(f==='m')r.m=+el.value;else r[f]=el.value;
+  save();renderStats();if(f==='date'){const w=wdOf(r.date);row.querySelector('.wd').textContent=w!=null?'ថ្ងៃ'+WD[w]:''}if(f==='act'||f==='form')renderCtx()});
+$('plan').addEventListener('change',e=>{if(e.target.dataset.f==='date'||e.target.dataset.f==='m'){renderPlan();renderCtx()}});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=C(),p=P();
+  if(b.dataset.a==='del'){const id=b.closest('[data-id]').dataset.id;p.rows=p.rows.filter(x=>x.id!==id)}
+  if(b.dataset.a==='add'){const g=groups().find(x=>x.mk===b.dataset.mk);const last=g.rows[g.rows.length-1];let d='';if(last&&last.date){const t=new Date(last.date+'T00:00:00');t.setDate(t.getDate()+7);d=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+    p.rows.push({id:uid(),date:d||b.dataset.mk+'-01',tot:c.tot,f:c.f,act:'',note:''})}
+  if(b.dataset.a==='delm'){if(!confirm('លុបគ្រប់ដងក្នុងខែនេះ?'))return;p.rows=p.rows.filter(x=>!(x.date||'').startsWith(b.dataset.mk))}
+  if(b.dataset.a==='addart'){const used=new Set(p.rows.map(r=>r.m));const m=[12,1,2,3,5,6,7,8,9,10,11,4].find(x=>!used.has(x))||1;p.rows.push({id:uid(),m,form:'',topic:'',note:''})}
+  save();all()});
+$('bAddM').onclick=()=>{const mk=$('addM').value,c=C();if(groups().some(g=>g.mk===mk))return toast('ខែនេះមានរួចហើយ');P().rows.push({id:uid(),date:mk+'-01',tot:c.tot,f:c.f,act:'',note:''});save();all()};
+$('bClear').onclick=()=>{if(!confirm('សម្អាតផែនការ «'+SUBJ[DB.sj].name+'» ទាំងអស់?'))return;P().rows=[];save();all()};
+$('bGen').onclick=()=>{const c=C(),p=P();const wd=+$('gWd').value,max=+$('gMax').value;const acts=$('gActs').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  const hol=new Set(unkh($('gHol').value).split(/[\s,]+/).map(x=>x.trim()).filter(Boolean));
+  const mks=[...$('gMonths').querySelectorAll('input:checked')].map(i=>i.value);if(!mks.length)return toast('សូមជ្រើសខែ');
+  if($('gOver').checked)p.rows=p.rows.filter(r=>!mks.includes((r.date||'').slice(0,7)));
+  let ai=0,n=0;mks.sort().forEach(mk=>{const [y,m]=mk.split('-').map(Number);let cnt=0;for(let d=1;d<=31;d++){const t=new Date(y,m-1,d);if(t.getMonth()!==m-1)break;if(t.getDay()!==wd)continue;
+    const md=pad(m)+'-'+pad(d),full=mk+'-'+pad(d);if(hol.has(md)||hol.has(full))continue;if(max&&cnt>=max)break;
+    p.rows.push({id:uid(),date:full,tot:c.tot,f:c.f,act:acts.length?acts[ai++%acts.length]:'',note:''});cnt++;n++}});
+  save();all();toast('បានបង្កើត '+kh(n)+' ដង')};
+
+function renderStatsTab(){const c=C(),k=DB.sj,R=compute();
+  if(R.art){const e=Object.entries(R.forms);const mx=Math.max(1,...e.map(x=>x[1]));$('byMonth').innerHTML=P().rows.slice().sort((a,b)=>ord(a.m)-ord(b.m)).map(r=>`<div class="bar"><span class="lb">${KM[r.m-1]}</span><span class="lb" style="grid-column:2/4">${esc(r.form)} — ${esc(r.topic)}</span></div>`).join('');
+    $('actTitle').textContent='🎨 ទម្រង់សិល្បៈ';$('byAct').innerHTML=e.map(([f,n])=>`<div class="bar"><span class="lb">${esc(f)}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><b>${kh(n)}</b></div>`).join('')}
+  else{const mx=Math.max(1,...R.G.map(g=>g.rows.length));$('byMonth').innerHTML=R.G.map(g=>`<div class="bar"><span class="lb">${KM[g.m-1]}</span><span class="tr"><i style="width:${g.rows.length/mx*100}%"></i></span><b>${kh(g.rows.length)}</b></div>`).join('')||'<div class="hint">—</div>';
+    $('actTitle').textContent='🎯 '+headOf(k);const e=Object.entries(R.acts).sort((a,b)=>b[1]-a[1]);const m2=Math.max(1,...e.map(x=>x[1]));
+    $('byAct').innerHTML=e.map(([a,n])=>`<div class="bar"><span class="lb" title="${esc(a)}">${esc(a)}</span><span class="tr"><i style="width:${n/m2*100}%"></i></span><b>${kh(n)}</b></div>`).join('')||'<div class="hint">—</div>'}
+  $('allT').innerHTML='<tr><th>មុខវិជ្ជា</th><th class="n">ចំនួនខែ</th><th class="n">ចំនួនដង</th><th class="n">ការចូលរួមសរុប</th><th class="n">ស្រី</th><th class="n">អត្រាចូលរួម</th></tr>'+
+    SK.map(x=>{const r=compute(x);return r.art?`<tr><td>${SUBJ[x].ic} ${SUBJ[x].name}</td><td class="n">${kh(r.n)}</td><td class="n">${kh(r.n)}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`:`<tr><td>${SUBJ[x].ic} ${SUBJ[x].name}</td><td class="n">${kh(r.months)}</td><td class="n"><b>${kh(r.n)}</b></td><td class="n">${kh(r.att)}</td><td class="n">${kh(r.fa)}</td><td class="n">${kh(Math.round(r.rate*100))}%</td></tr>`}).join('');
+}
+
+/* settings */
+const SF={sSchool:'school',sCluster:'cluster',sCls:'cls',sYear:'year',sTot:'tot',sF:'f',sPlace:'place',sTN:'tn',sTT:'tt',sPT:'pt',sPT2:'pt2'};
+function renderSet(){const c=C(),p=P(),k=DB.sj;Object.entries(SF).forEach(([id,key])=>$(id).value=c[key]??'');$('sArtSign').checked=!!c.artSign;$('sjName').textContent=SUBJ[k].name;
+  $('pTitle').value=titleOf(k);$('pHead').value=headOf(k);$('pLunar').value=p.lunar||'';$('pDate').value=p.date||''}
+Object.entries(SF).forEach(([id,key])=>$(id).addEventListener('input',()=>{let v=$(id).value;if(key==='tot'||key==='f')v=+unkh(v)||0;C()[key]=v;save();renderCtx();renderStats()}));
+$('sArtSign').onchange=()=>{C().artSign=$('sArtSign').checked;save()};
+$('pTitle').oninput=()=>{const k=DB.sj;const def=SUBJ[k].art?SUBJ[k].title:SUBJ[k].title+C().cls;P().title=$('pTitle').value===def?'':$('pTitle').value;save()};
+$('pHead').oninput=()=>{P().head=$('pHead').value;save()};$('pLunar').oninput=()=>{P().lunar=$('pLunar').value;save()};$('pDate').oninput=()=>{P().date=$('pDate').value;save()};
+$('bSync').onclick=()=>{const c=C();if(SUBJ[DB.sj].art)return;P().rows.forEach(r=>{r.tot=c.tot;r.f=c.f});save();all();toast('បានកំណត់ '+kh(c.tot)+'/'+kh(c.f)+' គ្រប់ដង')};
+$('bBackup').onclick=()=>download(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),'backup_phenkar_4_'+new Date().toISOString().slice(0,10)+'.json');
+$('fRestore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d.classes)throw 0;if(!confirm('ស្ដារទិន្នន័យ? ទិន្នន័យបច្ចុប្បន្ននឹងត្រូវជំនួស។'))return;DB=d;save();all()}catch(_){toast('ឯកសារមិនត្រឹមត្រូវ')}};
+$('bDelCls').onclick=()=>{if(Object.keys(DB.classes).length<2)return toast('ត្រូវមានយ៉ាងហោចណាស់មួយថ្នាក់');if(!confirm('លុបថ្នាក់'+C().cls+'?'))return;delete DB.classes[DB.cur];DB.cur=Object.keys(DB.classes)[0];save();all()};
+$('bNewCls').onclick=()=>{const n=prompt('ឈ្មោះថ្នាក់ថ្មី (ឧ. ទី៤(ខ))');if(!n)return;const c=blankClass(n.trim());DB.classes[c.id]=c;DB.cur=c.id;save();all()};
+$('cSel').onchange=e=>{DB.cur=e.target.value;save();all()};
+
+let tab='entry';
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));renderTab()};
+function renderTab(){if(tab==='entry'){renderPlan();renderGen()}if(tab==='stats')renderStatsTab();if(tab==='set')renderSet();if(tab==='pv')renderPreview()}
+function all(){renderCtx();renderStats();renderTab()}
+
+/* ================= DOCUMENT ================= */
+const COLW=[6.89,8.43,11.55,11.44,11.66,8.11,17.0,11.66];
+const HEADS=k=>['ល.រ','ខែ','កាលបរិច្ឆេទ','ចំនួនដង','សិស្សសរុប','ស្រី',headOf(k),'ផ្សេងៗ'];
+const ACOLW=[6,10,15.33,16.78,16.89];
+const AHEADS=['ល.រ','ខែ','ទម្រង់សិល្បៈ','ប្រធានបទ','ផ្សេងៗ'];
+const exportSubj=()=>$('scope').value==='all'?SK.filter(k=>P(k).rows.length):[DB.sj];
+function dateLine(c,k){const p=P(k,c);if(!p.date)return c.place+' ថ្ងៃទី..... ខែ..... ឆ្នាំ.....';const [y,m,d]=p.date.split('-');return c.place+' ថ្ងៃទី'+kh(pad(+d))+' ខែ'+KM[+m-1]+' ឆ្នាំ'+kh(y)}
+const yearTxt=c=>'ឆ្នាំសិក្សា'+c.year.replace(/\s/g,'');
+async function fontsReady(){try{await Promise.all(['12pt Moul','11pt Content','11pt Battambang'].map(f=>document.fonts.load(f,'ក')));await document.fonts.ready}catch(e){}}
+function cg(w){const t=w.reduce((a,b)=>a+b);return '<colgroup>'+w.map(x=>`<col style="width:${(x/t*100).toFixed(3)}%">`).join('')+'</colgroup>'}
+function headHTML(c,k){if(SUBJ[k].art)return `<div class="d-h1">ព្រះរាជាណាចក្រកម្ពុជា<br>ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="d-l" style="font-size:11pt">${esc(c.cluster)}<br>${esc(c.school.replace(/^សាលាបឋមសិក្សា\s*/,'សាលាបឋមសិក្សា'))}</div><div class="d-c" style="font-size:11pt">${esc(titleOf(k,c))}<br>សិស្សថ្នាក់${esc(c.cls)} ${esc(yearTxt(c).replace('-','~'))}</div>`;
+  return `<div class="d-h1">ព្រះរាជាណាចក្រកម្ពុជា<br>ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="d-l">${esc(c.school)}</div><div class="d-c">${esc(titleOf(k,c))}<br>${esc(yearTxt(c))}</div>`}
+function groupHTML(c,g,i){return '<tbody>'+g.rows.map((r,j)=>`<tr>${j===0?`<td class="m" rowspan="${g.rows.length}">${kh(i+1)}</td><td class="m" rowspan="${g.rows.length}">${KM[g.m-1]}</td>`:''}<td>${fmtD(r.date)}</td>${j===0?`<td rowspan="${g.rows.length}">${kh(g.rows.length)}</td>`:''}<td>${r.tot??''}</td><td>${r.f??''}</td><td>${esc(r.act)}</td><td>${esc(r.note)}</td></tr>`).join('')+'</tbody>'}
+function footHTML(c,k,withTeacher=true){const p=P(k,c);return `<div class="d-foot"><div><br><br><span class="mo2">${esc(c.pt)}</span><br><span class="mo2">${esc(c.pt2)}</span></div><div>${withTeacher?`${esc(p.lunar||'')||'&nbsp;'}<br>${esc(dateLine(c,k))}<br><span class="mo2">${esc(c.tt)}</span><div class="nm">${esc(c.tn)||'&nbsp;'}</div>`:''}</div></div>`}
+async function buildPages(keys){
+  await fontsReady();const c=C();const stage=$('stage');stage.innerHTML='';const pages=[];
+  const mk1=h=>{const p=document.createElement('div');p.className='page';p.innerHTML='<div class="pin">'+h+'</div>';stage.appendChild(p);pages.push(p);return p};
+  const over=p=>{const pin=p.querySelector('.pin');return pin.scrollHeight>pin.clientHeight+1};
+  for(const k of keys){
+    if(SUBJ[k].art){const rows=P(k,c).rows.slice().sort((a,b)=>ord(a.m)-ord(b.m));
+      const p=mk1(headHTML(c,k)+`<table class="dt d-art">${cg(ACOLW)}<thead><tr>${AHEADS.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="m">${kh(i+1)}</td><td>${KM[r.m-1]}</td><td>${esc(r.form)}</td><td>${esc(r.topic)}</td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table>`+footHTML(c,k,c.artSign));continue}
+    const G=groups(k,c);const th=`<table class="dt">${cg(COLW)}<thead><tr>${HEADS(k).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead></table>`;
+    let p=mk1(headHTML(c,k)+th);
+    G.forEach((g,i)=>{const h=groupHTML(c,g,i);p.querySelector('table').insertAdjacentHTML('beforeend',h);if(over(p)){p.querySelector('table').lastElementChild.remove();p=mk1(th);p.querySelector('table').insertAdjacentHTML('beforeend',h)}});
+    const n=P(k,c).rows.length;p.querySelector('table').insertAdjacentHTML('beforeend',`<tbody><tr class="sum"><td colspan="3">សរុប</td><td>${kh(n)}</td><td></td><td></td><td></td><td></td></tr></tbody>`);
+    if(over(p)){p.querySelector('table').lastElementChild.remove();p=mk1(th);p.querySelector('table').insertAdjacentHTML('beforeend',`<tbody><tr class="sum"><td colspan="3">សរុប</td><td>${kh(n)}</td><td></td><td></td><td></td><td></td></tr></tbody>`)}
+    p.querySelector('.pin').insertAdjacentHTML('beforeend',footHTML(c,k));
+    if(over(p)){const f=p.querySelector('.d-foot');f.remove();mk1('').querySelector('.pin').appendChild(f)}
+  }
+  return pages;
+}
+async function renderPreview(){const pv=$('pv');pv.innerHTML='<div class="hint">កំពុងរៀបចំ...</div>';const pages=await buildPages(exportSubj());pv.innerHTML='';pages.forEach(p=>pv.appendChild(p.cloneNode(true)));$('pgCnt').textContent='សរុប '+kh(pages.length)+' ទំព័រ';const z=Math.min(1,(pv.clientWidth-32)/(210*3.7795));pv.querySelectorAll('.page').forEach(p=>p.style.zoom=z)}
+$('scope').onchange=()=>{if(tab==='pv')renderPreview()};
+function fileBase(){const c=C();return 'ផែនការ'+($('scope').value==='all'?'_៤មុខវិជ្ជា':'_'+SUBJ[DB.sj].name)+'_ថ្នាក់'+safeName(c.cls)}
+$('bPdf').onclick=async()=>{if(!window.html2canvas||!window.jspdf)return toast('បណ្ណាល័យ PDF មិនទាន់ផ្ទុករួច');busy(1,'កំពុងបង្កើត PDF...');const stg=$('stage');
+  try{const pages=await buildPages(exportSubj());stg.style.left='0';stg.style.zIndex='70';const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',compress:true});
+    for(let i=0;i<pages.length;i++){$('busyT').textContent='កំពុងបង្កើត PDF... '+kh(i+1)+'/'+kh(pages.length);const cv=await html2canvas(pages[i],{scale:2.5,backgroundColor:'#fff',logging:false});if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297,undefined,'FAST')}
+    download(pdf.output('blob'),fileBase()+'.pdf');toast('✓ បាននាំចេញ PDF ('+kh(pages.length)+' ទំព័រ)')}catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត PDF')}
+  stg.style.left='';stg.style.zIndex='';busy(0)};
+$('bPr').onclick=async()=>{busy(1,'កំពុងរៀបចំ...');await buildPages(exportSubj());busy(0);setTimeout(()=>print(),100)};
+
+/* ================= EXCEL ================= */
+const THIN={style:'thin',color:{argb:'FF000000'}};const BOX={top:THIN,left:THIN,bottom:THIN,right:THIN};
+function sheetPlan(wb,c,k){
+  const ws=wb.addWorksheet(SUBJ[k].sheet,{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.75,bottom:0.75,header:0.3,footer:0.3},printTitlesRow:'6:6'}});
+  COLW.forEach((w,i)=>ws.getColumn(i+1).width=w);
+  const KMU=(s=12)=>({name:'Kh Muol',size:s}),MU=(s=10)=>({name:'Khmer OS Muol Light',size:s}),CT=(s=11)=>({name:'Khmer OS Content',size:s});
+  const put=(a,v,f,al)=>{const x=ws.getCell(a);x.value=v;x.font=f;if(al)x.alignment=al;return x};
+  ['ព្រះរាជាណាចក្រកម្ពុជា','ជាតិ សាសនា ព្រះមហាក្សត្រ'].forEach((t,i)=>{ws.mergeCells(i+1,1,i+1,8);put(ws.getCell(i+1,1).address,t,KMU(),{horizontal:'center',vertical:'middle'})});
+  ws.mergeCells('A3:H3');put('A3',c.school,KMU(),{vertical:'middle'});
+  ws.mergeCells('A4:H4');put('A4',titleOf(k,c),KMU(),{horizontal:'center',vertical:'middle'});
+  ws.mergeCells('A5:H5');put('A5',yearTxt(c),KMU(),{horizontal:'center',vertical:'middle'});
+  [1,2,3,4,5].forEach(r=>ws.getRow(r).height=24.6);
+  HEADS(k).forEach((h,i)=>{const x=ws.getCell(6,i+1);x.value=h;x.font=MU(10);x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.border=BOX});ws.getRow(6).height=28.2;
+  let r=7;groups(k,c).forEach((g,i)=>{const n=g.rows.length;if(n>1){ws.mergeCells(r,1,r+n-1,1);ws.mergeCells(r,2,r+n-1,2);ws.mergeCells(r,4,r+n-1,4)}
+    const a=ws.getCell(r,1);a.value=i+1;a.numFmt='[$-12000453]0';ws.getCell(r,2).value=KM[g.m-1];ws.getCell(r,4).value=n;
+    g.rows.forEach((s,j)=>{const rr=r+j;ws.getCell(rr,3).value=fmtD(s.date);ws.getCell(rr,5).value=s.tot??null;ws.getCell(rr,6).value=s.f??null;ws.getCell(rr,7).value=s.act||null;ws.getCell(rr,8).value=s.note||null;
+      for(let col=1;col<=8;col++){const x=ws.getCell(rr,col);x.border=BOX;x.font=col<=2?MU(11):CT(11);x.alignment={horizontal:'center',vertical:'middle',wrapText:col>=7}}ws.getRow(rr).height=26});r+=n});
+  ws.mergeCells(r,1,r,3);put(ws.getCell(r,1).address,'សរុប',MU(11),{horizontal:'center',vertical:'middle'});const t=ws.getCell(r,4);t.value=P(k,c).rows.length;t.font=MU(11);t.alignment={horizontal:'center',vertical:'middle'};
+  for(let col=1;col<=8;col++)ws.getCell(r,col).border=BOX;ws.getRow(r).height=26;r++;
+  const p=P(k,c);const R5=(row,txt,font)=>{ws.mergeCells(row,5,row,8);put(ws.getCell(row,5).address,txt,font,{horizontal:'center'})};
+  R5(r,p.lunar||'',CT(11));r++;R5(r,dateLine(c,k),CT(11));r++;
+  ws.mergeCells(r,1,r,3);put(ws.getCell(r,1).address,c.pt,MU(11),{horizontal:'center'});R5(r,c.tt,MU(11));r++;
+  ws.mergeCells(r,1,r,3);put(ws.getCell(r,1).address,c.pt2,MU(11),{horizontal:'center'});r+=3;R5(r,c.tn,MU(11));
+  ws.pageSetup.printArea='A1:H'+r;
+}
+function sheetArt(wb,c){const k='art';
+  const ws=wb.addWorksheet(SUBJ.art.sheet,{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.75,bottom:0.75,header:0.3,footer:0.3}}});
+  [13.11,6,10,15.33,16.78,16.89,10.44].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  const MU=(s=11)=>({name:'Khmer OS Muol Light',size:s}),SR=(s=11)=>({name:'Khmer OS Siemreap',size:s});
+  const put=(a,v,f,al)=>{const x=ws.getCell(a);x.value=v;x.font=f;if(al)x.alignment=al;return x};
+  ws.mergeCells('A1:G1');put('A1','ព្រះរាជាណាចក្រកម្ពុជា',MU(12),{horizontal:'center'});ws.mergeCells('A2:G2');put('A2','ជាតិ សាសនា ព្រះមហាក្សត្រ',MU(12),{horizontal:'center'});
+  ws.mergeCells('A3:G3');put('A3',c.cluster,MU());ws.mergeCells('A4:G4');put('A4',c.school.replace(/^សាលាបឋមសិក្សា\s*/,'សាលាបឋមសិក្សា'),MU());
+  ws.mergeCells('A5:G5');put('A5',titleOf(k,c),MU(),{horizontal:'center',vertical:'middle'});ws.mergeCells('A6:G6');put('A6','សិស្សថ្នាក់'+c.cls+' '+yearTxt(c).replace('-','~'),MU(),{horizontal:'center',vertical:'middle'});
+  for(let i=1;i<=6;i++)ws.getRow(i).height=i<3?24.6:22.8;
+  AHEADS.forEach((h,i)=>{const x=ws.getCell(7,i+2);x.value=h;x.font=MU(11);x.border=BOX;x.alignment={horizontal:'center',vertical:'middle'}});ws.getRow(7).height=22.8;
+  let r=8;P(k,c).rows.slice().sort((a,b)=>ord(a.m)-ord(b.m)).forEach((row,i)=>{[i+1,KM[row.m-1],row.form,row.topic,row.note||null].forEach((v,j)=>{const x=ws.getCell(r,j+2);x.value=v;x.font=SR(11);x.border=BOX;x.alignment={horizontal:'center',vertical:'middle'}});ws.getRow(r).height=22.8;r++});
+  r+=3;ws.mergeCells(r,1,r,4);put(ws.getCell(r,1).address,c.pt,MU(),{horizontal:'center'});if(c.artSign){ws.mergeCells(r,5,r,7);put(ws.getCell(r,5).address,c.tt,MU(),{horizontal:'center'})}r++;
+  ws.mergeCells(r,1,r,4);put(ws.getCell(r,1).address,c.pt2,MU(),{horizontal:'center'});if(c.artSign){r+=3;ws.mergeCells(r,5,r,7);put(ws.getCell(r,5).address,c.tn,MU(),{horizontal:'center'})}
+}
+function sheetSummary(wb,c){const ws=wb.addWorksheet('សង្ខេប');const F=b=>({name:'Khmer OS Battambang',size:11,bold:!!b});const H={type:'pattern',pattern:'solid',fgColor:{argb:'FFEFE8D3'}};
+  ws.mergeCells('A1:F1');Object.assign(ws.getCell('A1'),{value:'សង្ខេបផែនការ ថ្នាក់'+c.cls+' '+yearTxt(c),font:{name:'Khmer OS Muol Light',size:12},alignment:{horizontal:'center'}});ws.getRow(1).height=28;
+  ['មុខវិជ្ជា','ចំនួនខែ','ចំនួនដង','ការចូលរួមសរុប','ស្រី','អត្រាចូលរួម (%)'].forEach((h,i)=>{const x=ws.getCell(3,i+1);x.value=h;x.font=F(1);x.fill=H;x.border=BOX;x.alignment={horizontal:'center'}});
+  [22,10,10,14,10,14].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  SK.forEach((k,i)=>{const R=compute(k,c);const v=R.art?[SUBJ[k].name,R.n,R.n,null,null,null]:[SUBJ[k].name,R.months,R.n,R.att,R.fa,Math.round(R.rate*1000)/10];v.forEach((x,j)=>{const cl=ws.getCell(4+i,j+1);cl.value=x;cl.font=F();cl.border=BOX;cl.alignment={horizontal:j?'center':'left'}})});
+}
+$('bXl').onclick=async()=>{if(!window.ExcelJS)return toast('បណ្ណាល័យ Excel មិនទាន់ផ្ទុករួច');busy(1,'កំពុងបង្កើត Excel...');
+  try{const c=C(),wb=new ExcelJS.Workbook();wb.creator=c.school;exportSubj().forEach(k=>SUBJ[k].art?sheetArt(wb,c):sheetPlan(wb,c,k));if($('scope').value==='all')sheetSummary(wb,c);
+    download(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fileBase()+'.xlsx');toast('✓ បាននាំចេញ Excel')}catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត Excel')}busy(0)};
+
+/* ================= WORD ================= */
+$('bWd').onclick=async()=>{if(!window.docx)return toast('បណ្ណាល័យ Word មិនទាន់ផ្ទុករួច');busy(1,'កំពុងបង្កើត Word...');
+  try{const D=window.docx,c=C();const MUOL='Khmer OS Muol Light',CONT='Khmer OS Content',SIEM='Khmer OS Siemreap',CTR=D.AlignmentType.CENTER,LEFT=D.AlignmentType.LEFT;
+    const run=(t,f,s)=>new D.TextRun({text:String(t??''),font:f,size:Math.round(s*2)});
+    const para=(runs,al,o={})=>new D.Paragraph({children:runs,alignment:al,spacing:{before:0,after:o.after??0,line:o.line??300},pageBreakBefore:!!o.pb,keepNext:!!o.kn});
+    const bd={style:D.BorderStyle.SINGLE,size:4,color:'000000'};const BD={top:bd,bottom:bd,left:bd,right:bd};const nob={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
+    const NB={top:nob,bottom:nob,left:nob,right:nob,insideHorizontal:nob,insideVertical:nob};
+    const W=10466;const widths=w=>{const t=w.reduce((a,b)=>a+b);return w.map(x=>Math.round(x/t*W))};
+    const cell=(t,w,f,s,o={})=>new D.TableCell({width:{size:w,type:D.WidthType.DXA},verticalAlign:D.VerticalAlign.CENTER,verticalMerge:o.vm,columnSpan:o.span,borders:BD,margins:{left:50,right:50},children:[para([run(t,f,s)],CTR,{line:260,kn:o.kn})]});
+    const children=[];
+    const sign=(k,withT)=>{const p=P(k,c);const half=W/2;const sc=lines=>new D.TableCell({width:{size:half,type:D.WidthType.DXA},borders:{top:nob,bottom:nob,left:nob,right:nob},children:lines});
+      return new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:[half,half],borders:NB,rows:[new D.TableRow({cantSplit:true,children:[
+        sc([para([run('',CONT,11)],CTR,{line:380}),para([run('',CONT,11)],CTR,{line:380}),para([run(c.pt,MUOL,11)],CTR,{line:380}),para([run(c.pt2,MUOL,11)],CTR,{line:380})]),
+        sc(withT?[para([run(p.lunar||'',CONT,11)],CTR,{line:380}),para([run(dateLine(c,k),CONT,11)],CTR,{line:380}),para([run(c.tt,MUOL,11)],CTR,{line:380,after:700}),para([run(c.tn,MUOL,11)],CTR)]:[para([],CTR)])]})]})};
+    exportSubj().forEach((k,ki)=>{const pb=ki>0;
+      children.push(para([run('ព្រះរាជាណាចក្រកម្ពុជា',MUOL,12)],CTR,{pb}),para([run('ជាតិ សាសនា ព្រះមហាក្សត្រ',MUOL,12)],CTR));
+      if(SUBJ[k].art){
+        children.push(para([run(c.cluster,MUOL,11)],LEFT),para([run(c.school.replace(/^សាលាបឋមសិក្សា\s*/,'សាលាបឋមសិក្សា'),MUOL,11)],LEFT),para([run(titleOf(k,c),MUOL,11)],CTR),para([run('សិស្សថ្នាក់'+c.cls+' '+yearTxt(c).replace('-','~'),MUOL,11)],CTR,{after:120}));
+        const cw=widths(ACOLW);const rows=[new D.TableRow({tableHeader:true,children:AHEADS.map((h,i)=>cell(h,cw[i],MUOL,11))})];
+        P(k,c).rows.slice().sort((a,b)=>ord(a.m)-ord(b.m)).forEach((r,i)=>rows.push(new D.TableRow({cantSplit:true,height:{value:460,rule:D.HeightRule.ATLEAST},children:[kh(i+1),KM[r.m-1],r.form,r.topic,r.note].map((v,j)=>cell(v,cw[j],SIEM,11))})));
+        children.push(new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:cw,layout:D.TableLayoutType.FIXED,rows}),para([],LEFT,{after:200}),sign(k,c.artSign));return}
+      children.push(para([run(c.school,MUOL,12)],LEFT),para([run(titleOf(k,c),MUOL,12)],CTR),para([run(yearTxt(c),MUOL,12)],CTR,{after:100}));
+      const cw=widths(COLW);const rows=[new D.TableRow({tableHeader:true,cantSplit:true,height:{value:560,rule:D.HeightRule.ATLEAST},children:HEADS(k).map((h,i)=>cell(h,cw[i],MUOL,10))})];
+      groups(k,c).forEach((g,gi)=>g.rows.forEach((s,j)=>{const vm=g.rows.length>1?(j===0?D.VerticalMergeType.RESTART:D.VerticalMergeType.CONTINUE):undefined;const kn=j<g.rows.length-1;
+        rows.push(new D.TableRow({cantSplit:true,height:{value:500,rule:D.HeightRule.ATLEAST},children:[cell(j?'':kh(gi+1),cw[0],MUOL,11,{vm,kn}),cell(j?'':KM[g.m-1],cw[1],MUOL,11,{vm,kn}),cell(fmtD(s.date),cw[2],CONT,11,{kn}),cell(j?'':String(g.rows.length),cw[3],CONT,11,{vm,kn}),cell(s.tot??'',cw[4],CONT,11,{kn}),cell(s.f??'',cw[5],CONT,11,{kn}),cell(s.act,cw[6],CONT,11,{kn}),cell(s.note,cw[7],CONT,11,{kn})]}))}));
+      rows.push(new D.TableRow({cantSplit:true,height:{value:500,rule:D.HeightRule.ATLEAST},children:[new D.TableCell({columnSpan:3,width:{size:cw[0]+cw[1]+cw[2],type:D.WidthType.DXA},borders:BD,verticalAlign:D.VerticalAlign.CENTER,children:[para([run('សរុប',MUOL,11)],CTR)]}),cell(String(P(k,c).rows.length),cw[3],MUOL,11),...[4,5,6,7].map(i=>cell('',cw[i],CONT,11))]}));
+      children.push(new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:cw,layout:D.TableLayoutType.FIXED,rows}),para([],LEFT,{after:120}),sign(k,true));
+    });
+    const doc=new D.Document({creator:c.school,styles:{default:{document:{run:{font:CONT,size:22}}}},sections:[{properties:{page:{size:{width:11906,height:16838,orientation:D.PageOrientation.PORTRAIT},margin:{top:1080,bottom:1080,left:720,right:720}}},children}]});
+    download(await D.Packer.toBlob(doc),fileBase()+'.docx');toast('✓ បាននាំចេញ Word')}catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត Word')}busy(0)};
+
+/* ================= IMPORT ================= */
+$('fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!window.ExcelJS)return toast('បណ្ណាល័យ Excel មិនទាន់ផ្ទុករួច');busy(1,'កំពុងអាន...');
+  try{await importXlsx(await f.arrayBuffer())}catch(err){console.error(err);toast('មិនអាចអានឯកសារនេះបានទេ')}busy(0)};
+const ct=v=>v==null?'':v instanceof Date?v:typeof v==='object'?(v.richText?v.richText.map(x=>x.text).join(''):v.text??v.result??''):String(v);
+function detectSubj(ws,text){const s=ws.name+' '+text;if(/សិល្ប/.test(s))return 'art';if(/កុំព្យូទ័រ/.test(s))return 'com';if(/សុខភាព/.test(s))return 'hea';if(/បណ្ណាល័យ/.test(s))return 'lib';return null}
+async function importXlsx(buf){
+  const wb=new ExcelJS.Workbook();await wb.xlsx.load(buf);const c=C();const y0=+(unkh(c.year).match(/20\d\d/)||[2025])[0];const done=[];let fix=0,bad=0;
+  for(const ws of wb.worksheets){
+    let hr=0,col={},text='';
+    for(let r=1;r<=12&&!hr;r++){for(let cc=1;cc<=10;cc++){const t=String(ct(ws.getCell(r,cc).value));text+=' '+t;if(t.trim()==='ល.រ'){hr=r}}}
+    if(!hr)continue;const k=detectSubj(ws,text);if(!k)continue;
+    for(let cc=1;cc<=12;cc++){const hc=ws.getCell(hr,cc);if(hc.isMerged&&hc.master.address!==hc.address)continue;const t=String(ct(hc.value)).trim();
+      if(t==='ល.រ')col.no=cc;else if(t==='ខែ')col.m=cc;else if(/កាលបរិច្ឆេទ/.test(t))col.d=cc;else if(/សិស្សសរុប/.test(t))col.tot=cc;else if(t==='ស្រី')col.f=cc;else if(/ទម្រង់/.test(t))col.form=cc;else if(/ប្រធានបទ/.test(t))col.topic=cc;else if(/ផ្សេង/.test(t))col.note=cc;else if(/^(សកម្មភាព|ខ្លឹមសារ)/.test(t)){col.act=cc;col.head=t}}
+    const p=P(k,c);
+    if(k==='art'){p.rows=[];for(let r=hr+1;r<=ws.rowCount;r++){const mt=String(ct(ws.getCell(r,col.m).value)).trim();const m=KM.indexOf(mt)+1;if(!m)continue;p.rows.push({id:uid(),m,form:String(ct(ws.getCell(r,col.form).value)).trim(),topic:String(ct(ws.getCell(r,col.topic).value)).trim(),note:col.note?String(ct(ws.getCell(r,col.note).value)).trim():''})}done.push(k);continue}
+    p.rows=[];let M=0;if(col.head&&col.head!==SUBJ[k].head)p.head=col.head;
+    for(let r=hr+1;r<=ws.rowCount;r++){
+      const a=String(ct(ws.getCell(r,col.no||1).value));if(/សរុប/.test(a))break;
+      const mc=ws.getCell(r,col.m);const mt=String(ct((mc.isMerged?mc.master:mc).value)).trim();const mi=KM.indexOf(mt)+1;if(mi)M=mi;
+      const dv=ct(ws.getCell(r,col.d).value);if(dv===''||!M)continue;let d,m,y;
+      if(dv instanceof Date){d=dv.getUTCDate();m=dv.getUTCMonth()+1;if(m!==M&&d===M){[d,m]=[m,d];fix++}}
+      else{const mm=unkh(dv).match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);if(!mm){bad++;continue}d=+mm[1];m=+mm[2];if(m!==M&&d===M){[d,m]=[m,d];fix++}}
+      if(m!==M){bad++;m=M}y=m>=10?y0:y0+1;
+      const num=cc=>{if(!cc)return null;const v=unkh(ct(ws.getCell(r,cc).value)).trim();return v===''?null:+v};
+      p.rows.push({id:uid(),date:y+'-'+pad(m)+'-'+pad(d),tot:num(col.tot),f:num(col.f),act:col.act?String(ct(ws.getCell(r,col.act).value)).trim():'',note:col.note?String(ct(ws.getCell(r,col.note).value)).trim():''});
+    }
+    for(let r=1;r<=ws.rowCount;r++){for(let cc=1;cc<=10;cc++){const t=String(ct(ws.getCell(r,cc).value));if(/(កើត|រោច).*ព\.ស/.test(t))p.lunar=t.trim();const dm=unkh(t).match(/ថ្ងៃទី\s*(\d{1,2})\s*ខែ\s*(\S+)\s*ឆ្នាំ\s*(\d{4})/);if(dm&&KM.indexOf(dm[2])>=0)p.date=dm[3]+'-'+pad(KM.indexOf(dm[2])+1)+'-'+pad(+dm[1])}}
+    done.push(k);
+  }
+  if(!done.length)return toast('រកមិនឃើញតារាងផែនការក្នុងឯកសារនេះទេ');
+  DB.sj=done[0];save();all();
+  $('impWarn').innerHTML='📥 បាននាំចូល៖ '+done.map(k=>SUBJ[k].ic+' '+SUBJ[k].name+' ('+kh(P(k).rows.length)+')').join(' • ')+(fix?'<br>• កែថ្ងៃ-ខែដែល Excel អានច្រឡំ '+kh(fix)+' ក្រឡា':'')+(bad?'<br>• ថ្ងៃមិនត្រឹមត្រូវ '+kh(bad)+' (សូមពិនិត្យ)':'');$('impWarn').classList.add('on');toast('✓ នាំចូលបានជោគជ័យ');
+}
+
+all();
+</script>
+</body>
+</html>
