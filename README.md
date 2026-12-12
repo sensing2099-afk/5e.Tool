@@ -4,7 +4,8 @@
 
 - `index.html` — ទំព័រដើម (ម៉ូឌុលទាំង ១៣)
 - `apps/khchey-sievphov.html` — សិស្សខ្ចីសៀវភៅរឿងនិទាន (បញ្ចូល • គណនា • នាំចេញ Excel/Word/PDF)
-- `lib/` — ExcelJS, docx, html2canvas, jsPDF (ដំណើរការ offline)
+- `apps/sdandar-amnan.html` — ប្រឡងស្ដង់ដាអំណានប្រចាំខែ (នាំចូល Word ដើម • ចំណាត់ថ្នាក់ • វឌ្ឍនភាព • ប័ណ្ណសញ្ញា • នាំចេញ Excel/Word/PDF)
+- `lib/` — ExcelJS, docx, html2canvas, jsPDF, JSZip (ដំណើរការ offline)
 - `assets/` — ឡូហ្គោសាលា
 
 ដាក់ថតទាំងមូលលើ GitHub/Vercel ឬបើក `index.html` ផ្ទាល់ក្នុង Browser។
