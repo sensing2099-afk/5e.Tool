@@ -36,3 +36,11 @@ docker run -d --name prey-ar-school-tool -p 8080:80 --restart unless-stopped pre
 ```
 
 ចំណាំ៖ ទិន្នន័យសិស្សរក្សាទុកក្នុង Browser របស់អ្នកប្រើម្នាក់ៗ (localStorage) មិនមែនលើ server ទេ — គ្រូម្នាក់ៗគួរចុច «បម្រុងទុក (JSON)» ជាប្រចាំ។
+
+## ដំណើរការលើ Laragon (Apache)
+
+1. ចម្លងថតនេះទៅ `C:\laragon\www\5e-tool`
+2. បើក Laragon → **Start All**
+3. បើក Browser៖ **http://localhost/5e-tool/** (ឬ http://5e-tool.test ក្រោយចុច Reload ក្នុង Laragon)
+
+ឯកសារ `.htaccess` កំណត់ UTF-8 និងការពារឯកសារ Docker/config មិនឱ្យគេបើកមើលបាន។

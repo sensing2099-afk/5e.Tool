@@ -1,0 +1,18 @@
+# 5e.Tool on Laragon / Apache
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType application/javascript .js
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|png)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<FilesMatch "^(Dockerfile|docker-compose\.yml|\.dockerignore|\.gitignore|vercel\.json)$">
+  Require all denied
+</FilesMatch>
