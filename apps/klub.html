@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>ក្លឹបជួយសិស្សរៀនយឺត | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const SEED={"klub": [{"title": "បញ្ជីឈ្មោះក្លឹបទី១ ជួយសិស្សរៀនយឺតថ្នាក់ទី៤ \"ឃ\"", "mem": [["រ៉េម គីមហុង", "ស្រី", "2016-08-01", "ប្រធាន", "សិស្សពូកែ"], ["ហន ស្រីនាថ", "ស្រី", "2016-11-08", "អនុប្រធានទី១", "សិស្សពូកែ"], ["លក គីមឡាង", "ស្រី", "2016-06-15", "អនុប្រធានទី២", "សិស្សពូកែ"], ["លី តេជោ", "ប្រុស", "2016-08-15", "សមាជិក", "សិស្សរៀនយឺត"], ["លី ប្រុសមេឃ", "ប្រុស", "2018-08-15", "សមាជិក", "សិស្សរៀនយឺត"], ["គ្លី ពិសី", "ប្រុស", "2015-09-28", "សមាជិក", "សិស្សរៀនយឺត"], ["ចូច ដានី", "ស្រី", "2017-04-12", "សមាជិក", "សិស្សរៀនយឺត"], ["ស៊ុន ហេង", "ប្រុស", "2014-06-23", "សមាជិក", "សិស្សរៀនយឺត"], ["ចាន់​ សុវណ្ណារ៉ា", "ប្រុស", "2016-06-19", "សមាជិក", "សិស្សរៀនយឺត"], ["គុន ធារិទ្ធ", "ប្រុស", "2013-11-07", "សមាជិក", "សិស្សរៀនយឺត"], ["ខន លីហូ", "ប្រុស", "2016-05-04", "សមាជិក", "សិស្សរៀនយឺត"], ["ខេង ស្រីពេជ្រ", "ស្រី", "2016-05-12", "សមាជិក", "សិស្សរៀនយឺត"], ["សុខុម ដេវីត", "ប្រុស", "2016-05-15", "សមាជិក", "សិស្សរៀនយឺត"]], "foot": "បញ្ឈប់បញ្ជីត្រឹមលេខរៀង ទី១០ ឈ្មោះ គុន ធារិទ្ធ ភេទ ប្រុស", "lunar": "ថ្ងៃសុក្រ ១២កើត ខែមាឃ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស២៥៦៩", "date": "ព្រៃអារ ថ្ងៃទី៣០ ខែមករា ឆ្នាំ២០២៦"}, {"title": "បញ្ជីឈ្មោះក្លឹបទី២ ជួយសិស្សរៀនយឺតថ្នាក់ទី៤ \"ឃ\"", "mem": [["សុង ចំណាន", "ប្រុស", "2017-02-21", "ប្រធាន", "សិស្សពូកែ"], ["អាន់ សុខគង់", "ស្រី", "2017-07-03", "អនុប្រធានទី១", "សិស្សពូកែ"], ["ប៉ឹក​ ស្រីកា", "ស្រី", "2014-07-24", "អនុប្រធានទី២", "សិស្សពូកែ"], ["ដា លីនណា", "ស្រី", "2016-07-12", "សមាជិក", "សិស្សរៀនយឺត"], ["នា វិទូ", "ប្រុស", "2015-06-22", "សមាជិក", "សិស្សរៀនយឺត"], ["ជឿង ផាណែត", "ស្រី", "2016-04-25", "សមាជិក", "សិស្សរៀនយឺត"], ["ហាក់​ លីហួរ", "ស្រី", "2016-10-25", "សមាជិក", "សិស្សរៀនយឺត"], ["ធា សុខឃីម", "ស្រី", "2014-03-28", "សមាជិក", "សិស្សរៀនយឺត"], ["ពេជ្រ លក្ខិណា", "ស្រី", "2016-07-20", "សមាជិក", "សិស្សរៀនយឺត"], ["នេត ចាន់ណេត្រា", "ស្រី", "2015-05-11", "សមាជិក", "សិស្សរៀនយឺត"], ["ប៉ឹក​ ស្រីកា", "ស្រី", "2014-07-24", "សមាជិក", "សិស្សរៀនយឺត"], ["ដៀប តុលា", "ប្រុស", "2017-05-06", "សមាជិក", "សិស្សរៀនយឺត"], ["ឈឿក​ ភក្តី", "ប្រុស", "2016-04-08", "សមាជិក", "សិស្សរៀនយឺត"]], "foot": "បញ្ឈប់បញ្ជីត្រឹមលេខរៀង ទី១០ ឈ្មោះ ណេត ចាន់នេត្រា ភេទ ស្រី", "lunar": "ថ្ងៃសុក្រ ១២កើត ខែមាឃ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស២៥៦៩", "date": "ព្រៃអារ ថ្ងៃទី៣០ ខែមករា ឆ្នាំ២០២៦"}, {"title": "បញ្ជីឈ្មោះក្លឹបទី៣ ជួយសិស្សរៀនយឺតថ្នាក់ទី៤ \"ឃ\"", "mem": [["ឌៀប នីតា", "ស្រី", "2016-10-02", "ប្រធាន", "សិស្សពូកែ"], ["សៅ មិណា", "ស្រី", "2016-01-29", "អនុប្រធានទី១", "សិស្សពូកែ"], ["សាន ពិសី", "ស្រី", "2017-05-31", "អនុប្រធានទី២", "សិស្សពូកែ"], ["ខន ភក្តី", "ប្រុស", "2016-04-10", "សមាជិក", "សិស្សរៀនយឺត"], ["មុត វុទ្ធី", "ប្រុស", "2015-05-20", "សមាជិក", "សិស្សរៀនយឺត"], ["ខន សីហា", "ប្រុស", "2013-09-03", "សមាជិក", "សិស្សរៀនយឺត"], ["អុល ហេងលី", "ប្រុស", "2015-02-01", "សមាជិក", "សិស្សរៀនយឺត"], ["មាន​ស្រីលាក់", "ស្រី", "2016-08-18", "សមាជិក", "សិស្សរៀនយឺត"], ["ធឿន សក្ខ័ណា", "ស្រី", "2015-01-03", "សមាជិក", "សិស្សរៀនយឺត"], ["គីម​ នីហ្សា", "ស្រី", "2015-03-05", "សមាជិក", "សិស្សរៀនយឺត"], ["សាន ពិសី", "ស្រី", "2017-05-31", "សមាជិក", "សិស្សរៀនយឺត"], ["រស់ ណារីន", "ប្រុស", "2016-06-15", "សមាជិក", "សិស្សរៀនយឺត"], ["យ៉ន អារីយ៉ា", "ស្រី", "2016-03-23", "សមាជិក", "សិស្សរៀនយឺត"], ["នៅ វិឡា", "ប្រុស", "2016-08-17", "សមាជិក", "សិស្សរៀនយឺត"]], "foot": "បញ្ឈប់បញ្ជីត្រឹមលេខរៀង ទី១០ ឈ្មោះ គីម នីហ្សា ភេទ ស្រី", "lunar": "ថ្ងៃសុក្រ ១២កើត ខែមាឃ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស២៥៦៩", "date": "ព្រៃអារ ថ្ងៃទី៣០ ខែមករា ឆ្នាំ២០២៦"}, {"title": "បញ្ជីឈ្មោះក្លឹបទី៤ ជួយសិស្សរៀនយឺតថ្នាក់ទី៤ \"ឃ\"", "mem": [["គង់ សុជាតិ", "ស្រី", "2017-10-29", "ប្រធាន", "សិស្សពូកែ"], ["វឿន រ៉ាវីន", "ប្រុស", "2017-02-15", "អនុប្រធានទី១", "សិស្សពូកែ"], ["ខេង ស្រីពេជ្រ", "ស្រី", "2016-05-12", "អនុប្រធានទី២", "សិស្សពូកែ"], ["ខន លីហួរ", "ប្រុស", "2016-05-04", "សមាជិក", "សិស្សរៀនយឺត"], ["ឌៀប តុលា", "ប្រុស", "2017-05-06", "សមាជិក", "សិស្សរៀនយឺត"], ["រស់ ណារីន", "ប្រុស", "2016-06-15", "សមាជិក", "សិស្សរៀនយឺត"], ["ផល រ៉ាស៊ី", "ប្រុស", "2016-07-07", "សមាជិក", "សិស្សរៀនយឺត"], ["នៅ វិឡា", "ប្រុស", "2016-08-17", "សមាជិក", "សិស្សរៀនយឺត"], ["សុខុម ដេវីត", "ប្រុស", "2016-05-15", "សមាជិក", "សិស្សរៀនយឺត"], ["យ៉ន់ អារីយ៉ា", "ស្រី", "2016-03-23", "សមាជិក", "សិស្សរៀនយឺត"], ["ឈឿក ភក្តី", "ប្រុស", "2016-04-08", "សមាជិក", "សិស្សរៀនយឺត"]], "foot": "បញ្ឈប់បញ្ជីត្រឹមលេខរៀង ទី១១ ឈ្មោះ ឈឿក ភក្តី ភេទ ប្រុស", "lunar": "ថ្ងៃសុក្រ ១២កើត ខែមាឃ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស២៥៦៩", "date": "ព្រៃអារ ថ្ងៃទី៣០ ខែមករា ឆ្នាំ២០២៦"}]};
+const ROLES=['ប្រធាន','អនុប្រធានទី១','អនុប្រធានទី២','សមាជិក'],TYPES=['សិស្សពូកែ','សិស្សរៀនយឺត'];
+const AYM=['ធ្នូ','មករា','កុម្ភៈ','មីនា','ឧសភា','មិថុនា','កក្កដា','សីហា'];
+const clubs=c=>[...new Set(c.data.mem.map(r=>+r.club||1))].sort((a,b)=>a-b);
+Kit.app({key:'prey-ar-klub-v1',title:'ក្លឹបជួយសិស្សរៀនយឺត',icon:'🤝',short:'ក្លឹបជួយសិស្សរៀនយឺត',
+  infoFields:['school','office','cluster','cls','year','tot','fem','tn','tt','pt','pt2','place','lunar','date'],infoLabels:{pt:'អ្នកពិនិត្យ បន្ទាត់ទី១',pt2:'អ្នកពិនិត្យ បន្ទាត់ទី២'},
+  info:{pt:'បានពិនិត្យត្រឹមត្រូវ',pt2:'គ្រូប្រចាំថ្នាក់'},
+  seed:()=>({info:{cls:'ទី៤(ឃ)',tot:0,fem:0,cluster:'កម្រង បទុមសុរិយា',lunar:SEED.klub[0].lunar,date:'2026-01-30',tt:'ប្រធានក្លឹប'},data:{
+    cfg:{code:'២.៨.២',nclub:4},
+    mem:SEED.klub.flatMap((k,ci)=>k.mem.map(([n,s,dob,role,type])=>({id:K.uid(),club:String(ci+1),n,s:s==='ស្រី'?'ស':'ប',dob,role,type,note:''}))),
+    mon:AYM.map(m=>({id:K.uid(),m,help:'',prom:'',note:''}))}}),
+  sections:[
+    {k:'cfg',t:'form',l:'ការកំណត់ក្លឹប',fields:[{k:'code',l:'លេខកូដសូចនាករ (ឧ. ២.៨.២)',def:'២.៨.២'},{k:'nclub',l:'ចំនួនក្លឹប (សម្រាប់បែងចែកស្វ័យប្រវត្តិ)',ty:'num',def:4}]},
+    {k:'mem',t:'list',l:'សមាជិកក្លឹប',add:'＋ បន្ថែមសមាជិក',roster:{n:'n',s:'s'},
+      onNew:(r,c)=>{r.club=String(clubs(c).slice(-1)[0]||1)},
+      fields:[{k:'club',l:'ក្លឹបទី',ty:'sel',o:['1','2','3','4','5','6','7','8'].map(x=>[x,kh(x)]),def:'1',w:'70px'},{k:'n',l:'គោត្តនាម + នាម',w:'160px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ប',sex:1,w:'60px'},
+        {k:'dob',l:'ថ្ងៃខែឆ្នាំកំណើត',ty:'date',w:'140px'},{k:'age',l:'អាយុ',calc:r=>{const a=K.age(r.dob);return a==null?'':kh(a)}},{k:'role',l:'តួនាទី',ty:'sel',o:ROLES,def:'សមាជិក',w:'120px'},
+        {k:'type',l:'ប្រភេទសិស្ស',ty:'sel',o:TYPES,def:'សិស្សរៀនយឺត',w:'120px'},{k:'note',l:'ផ្សេងៗ',w:'100px'}],
+      foot:c=>clubs(c).map(n=>{const M=c.data.mem.filter(r=>+r.club===n);return 'ក្លឹបទី'+kh(n)+': '+kh(M.length)+' នាក់ (ស្រី '+kh(M.filter(r=>r.s==='ស').length)+', រៀនយឺត '+kh(M.filter(r=>r.type===TYPES[1]).length)+')'}).join(' • ')},
+    {k:'mon',t:'list',l:'តារាងជួយសិស្សរៀនយឺតប្រចាំខែ',add:'＋ បន្ថែមខែ',
+      fields:[{k:'m',l:'ខែ',ty:'sel',o:K.KM,def:'ធ្នូ',w:'110px'},{k:'help',l:'ត្រូវជួយ (នាក់)',ty:'num',w:'90px'},{k:'hp',l:'% នៃសិស្សថ្នាក់',calc:(r,c)=>K.pct(+r.help||0,+c.info.tot||0,1)},
+        {k:'prom',l:'ត្រូវរម្លស់ (នាក់)',ty:'num',w:'90px'},{k:'pp',l:'% នៃសិស្សត្រូវជួយ',calc:(r)=>K.pct(+r.prom||0,+r.help||0,1)},{k:'note',l:'ផ្សេងៗ',w:'120px'}]}],
+  tools:[{l:'🔄 បែងចែកក្លឹបស្វ័យប្រវត្តិ',run:(c)=>{const n=Math.max(1,+c.data.cfg.nclub||4);if(!confirm('បែងចែកសមាជិកទាំងអស់ទៅ '+kh(n)+' ក្លឹប ឡើងវិញ? (សិស្សពូកែជាប្រធាន/អនុប្រធាន សិស្សរៀនយឺតចែកស្មើៗគ្នា)'))return false;
+      const strong=c.data.mem.filter(r=>r.type===TYPES[0]),weak=c.data.mem.filter(r=>r.type!==TYPES[0]);
+      strong.forEach((r,i)=>{r.club=String(i%n+1);const k=Math.floor(i/n);r.role=k<3?ROLES[k]:'សមាជិក'});weak.forEach((r,i)=>{r.club=String(i%n+1);r.role='សមាជិក'});
+      c.data.mem.sort((a,b)=>(+a.club-+b.club)||(ROLES.indexOf(a.role)-ROLES.indexOf(b.role)));K.toast('បានបែងចែកជា '+kh(n)+' ក្លឹប')}}],
+  importers:[{l:'នាំចូលបញ្ជីក្លឹប (Excel)',accept:'.xlsx',run:async(f,c)=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const mem=[];let club=0,n=0;
+    wb.worksheets.forEach(ws=>{for(let r=1;r<=ws.rowCount;r++){const a=String(K.cellText(ws.getCell(r,1).value)||'');const m=a.match(/ក្លឹបទី\s*([០-៩\d]+)/);if(m&&a.startsWith('បញ្ជីឈ្មោះ')){club=+K.unkh(m[1]);continue}
+      const nm=String(K.cellText(ws.getCell(r,2).value)||'').trim();if(club&&nm&&/^\d+$/.test(K.unkh(a).trim())){const d=K.cellText(ws.getCell(r,4).value);mem.push({id:K.uid(),club:String(club),n:nm,s:/ស្រី|ស/.test(String(K.cellText(ws.getCell(r,3).value)))?'ស':'ប',dob:K.parseDate(d),role:String(K.cellText(ws.getCell(r,5).value)||'សមាជិក').trim(),type:String(K.cellText(ws.getCell(r,6).value)||'').trim()||TYPES[1],note:''});n++}}});
+    if(!mem.length)throw new Error('none');c.data.mem=mem;return '📥 បាននាំចូល '+kh(n)+' នាក់ ក្នុង '+kh(new Set(mem.map(x=>x.club)).size)+' ក្លឹប'}}],
+  calc:(c)=>{const M=c.data.mem,W=M.filter(r=>r.type===TYPES[1]);const mon=c.data.mon.filter(r=>r.help!=null&&r.help!=='');const lastM=mon.slice(-1)[0];
+    const totHelp=mon.reduce((a,r)=>a+(+r.help||0),0),totProm=mon.reduce((a,r)=>a+(+r.prom||0),0);
+    return {cards:[['ក្លឹបសរុប',kh(clubs(c).length)+' ក្លឹប','សមាជិក '+kh(M.length)+' នាក់'],['សិស្សរៀនយឺត',kh(W.length)+' នាក់','ស្រី '+kh(W.filter(r=>r.s==='ស').length)+' • '+K.pct(W.length,+c.info.tot||0)+' នៃថ្នាក់','#b8322b'],
+      ['សិស្សពូកែ (អ្នកជួយ)',kh(M.length-W.length)+' នាក់','សមាមាត្រ ១ : '+kh(((W.length/Math.max(1,M.length-W.length))).toFixed(1)),'#1f7a4a'],['រម្លស់សរុប',kh(totProm)+' នាក់',K.pct(totProm,totHelp,1)+' នៃចំនួនត្រូវជួយ','#2b579a']],
+      html:'<div class="g2">'+K.bars('👥 សមាជិកតាមក្លឹប',clubs(c).map(n=>['ក្លឹបទី'+kh(n),M.filter(r=>+r.club===n).length]))+K.bars('📈 ចំនួនត្រូវជួយតាមខែ',mon.map(r=>[r.m,+r.help||0,'#b8322b']))+'</div>'+
+        K.table('📋 តារាងតាមដានប្រចាំខែ',['ខែ','ត្រូវជួយ','%','ត្រូវរម្លស់','%'],c.data.mon.map(r=>[r.m,kh(r.help??''),K.pct(+r.help||0,+c.info.tot||0,1),kh(r.prom??''),K.pct(+r.prom||0,+r.help||0,1)]))}},
+  docs:[{id:'cover',l:'ក្របសៀវភៅ',sheet:'ក្រប',m:[1.5,1.5,1.5,2.5],build:c=>K.cover(c.info,{lines:[{x:'សៀវភៅ',sz:20},{x:'«ជួយសិស្សរៀនយឺត»',sz:24}],teacher:1}).filter(b=>b.t!=='pb').map(b=>b.t==='p'&&b.x===c.info.tt?{...b,x:'គ្រូទទួលបន្ទុកថ្នាក់'}:b)},
+    {id:'clubs',l:'បញ្ជីឈ្មោះក្លឹប (មួយក្លឹបមួយទំព័រ)',sheet:'បញ្ជីក្លឹប',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info;const out=[];
+      clubs(c).forEach((n,ci)=>{const M=c.data.mem.filter(r=>+r.club===n).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role));const last=M[M.length-1]||{};const lead=M.find(r=>r.role===ROLES[0])||{};
+        if(ci)out.push({t:'pb'});
+        out.push({t:'motto',mb:2},{t:'p',x:I.cluster,f:'m',sz:11},{t:'p',x:I.school,f:'m',sz:11},{t:'p',x:c.data.cfg.code||'',f:'m',sz:11},
+          K.title('បញ្ជីឈ្មោះក្លឹបទី'+kh(n)+' ជួយសិស្សរៀនយឺតថ្នាក់'+I.cls),
+          {t:'tbl',w:[1,4,1.4,2.8,2.6,2.8],hf:'m',hsz:10.5,f:'s',sz:11,rh:22,head:[['ល.រ','គោត្តនាម + នាម','ភេទ','ថ្ងៃខែឆ្នាំកំណើត','តួនាទី','ផ្សេងៗ']],
+           rows:M.map((r,i)=>[kh(i+1),{x:r.n,al:'l'},r.s==='ស'?'ស្រី':'ប្រុស',K.fmtD(r.dob),r.role,r.type+(r.note?' • '+r.note:'')])},
+          {t:'p',x:'បញ្ឈប់បញ្ជីត្រឹមលេខរៀង ទី'+kh(M.length)+' ឈ្មោះ '+(last.n||'')+' ភេទ '+(last.s==='ស'?'ស្រី':'ប្រុស')+' • សរុប '+kh(M.length)+' នាក់ ស្រី '+kh(M.filter(r=>r.s==='ស').length)+' នាក់',f:'s',sz:11,mt:6},
+          {t:'sign',mt:8,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},I.pt,I.pt2,{x:I.tn,gap:36}],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},I.tt,{x:lead.n||'',gap:36}]]})});
+      return out}},
+    {id:'mon',l:'តារាងជួយសិស្សរៀនយឺតប្រចាំខែ',sheet:'តារាងប្រចាំខែ',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info;const rows=[];
+      c.data.mon.forEach(r=>{rows.push([{x:r.m,rs:2,f:'m'},'ចំនួន',{x:r.help!=null&&r.help!==''?kh(r.help)+' នាក់':'នាក់'},'ចំនួន',{x:r.prom!=null&&r.prom!==''?kh(r.prom)+' នាក់':'នាក់'},{x:r.note||'',rs:2}]);rows.push(['ភាគរយ',{x:r.help!=null&&r.help!==''?K.pct(+r.help,+I.tot||0,1):'%'},'ភាគរយ',{x:r.prom!=null&&r.prom!==''?K.pct(+r.prom,+r.help||0,1):'%'}])});
+      return [{t:'motto',mb:2},{t:'p',x:I.office,f:'m',sz:10.5},{t:'p',x:I.school,f:'m',sz:11},{t:'p',x:'ថ្នាក់'+I.cls,f:'m',sz:11},K.title('តារាងជួយសិស្សរៀនយឺត\nឆ្នាំសិក្សា '+I.year),
+        {t:'tbl',w:[2.2,1.8,2.4,1.8,2.4,2.6],hf:'m',hsz:10.5,f:'b',sz:11,rh:20,head:[['ខែ',{x:'ចំនួនសិស្សដែលត្រូវជួយក្នុងខែ',cs:2},{x:'ចំនួនសិស្សដែលត្រូវរម្លស់ក្នុងខែ',cs:2},'ផ្សេងៗ']],rows},
+        {t:'p',x:'សិស្សសរុបក្នុងថ្នាក់ '+kh(I.tot)+' នាក់ ស្រី '+kh(I.fem)+' នាក់ • ភាគរយត្រូវជួយ គិតធៀបនឹងសិស្សសរុប • ភាគរយរម្លស់ គិតធៀបនឹងចំនួនត្រូវជួយ',f:'b',sz:9.5,mt:4},
+        {t:'sign',mt:8,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},'បានឃើញ និងឯកភាព','នាយកសាលា'],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},'គ្រូប្រចាំថ្នាក់',{x:I.tn,gap:36}]]}]}}]});
+
+});
+</script>
+</body>
+</html>

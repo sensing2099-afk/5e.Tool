@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>កិច្ចការជាគម្រោង | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const AY=[11,12,1,2,3,4,5,6,7,8,9,10];
+Kit.app({key:'prey-ar-kechkar-kamrong-v1',title:'កិច្ចការជាគម្រោង',icon:'🧩',short:'កិច្ចការជាគម្រោង',
+  infoFields:['school','cls','year','tn','tt','pt','pt2','place','lunar','date','tot','fem'],
+  info:{tt:'អ្នកធ្វើតារាង'},
+  seed:()=>({info:{cls:'ទី៤(ក)',year:'២០២៥-២០២៦',lunar:'',date:''},data:{plan:[
+    ['វិច្ឆិកា','ប្រវត្តិ បុណ្យផ្កា'],['ធ្នូ','ប្រវត្តិរបាំរាំវង់'],['មករា','ប្រវត្តិ អ្នកតាឃ្លាំងមឿង'],['កុម្ភៈ','សម័យចេនឡា'],['មីនា','ប្រវត្តិ វិហារភ្នំដូនពេញ'],['ឧសភា','ប្រវត្តិបុណ្យកឋិនទាន'],['មិថុនា','កំណើតភ្នំនិងទន្លេ'],['កក្កដា','សម័យនគរភ្នំ'],['សីហា','បុណ្យចូលឆ្នាំខ្មែរ']
+  ].map(([m,t])=>({id:K.uid(),m,topic:t,place:'បណ្ណាល័យ',grp:'',done:false,note:''}))}}),
+  sections:[{k:'plan',t:'list',l:'ផែនការកិច្ចការជាគម្រោងប្រចាំខែ',add:'＋ បន្ថែមខែ',fields:[
+    {k:'m',l:'ខែ',ty:'sel',o:AY.map(m=>KM[m-1]),def:'វិច្ឆិកា',w:'110px'},
+    {k:'topic',l:'ផែនការ (ប្រធានបទ)',w:'240px',wide:1},
+    {k:'place',l:'ទីកន្លែងស្រាវជ្រាវ',list:['បណ្ណាល័យ','សហគមន៍','អ៊ីនធឺណិត','សួរចាស់ទុំ','វត្ត','ផ្ទះ'],def:'បណ្ណាល័យ',w:'150px'},
+    {k:'grp',l:'ចំនួនក្រុម',ty:'num',w:'80px'},
+    {k:'done',l:'បានអនុវត្ត',ty:'chk',w:'70px'},
+    {k:'note',l:'ផ្សេងៗ',w:'120px'}]}],
+  calc:(c)=>{const P=c.data.plan;const done=P.filter(r=>r.done).length;const pl={};P.forEach(r=>{if(r.place)pl[r.place]=(pl[r.place]||0)+1});
+    return {cards:[['គម្រោងសរុប',kh(P.length)+' ខែ','ឆ្នាំសិក្សា '+c.info.year],['បានអនុវត្ត',kh(done)+'/'+kh(P.length),K.pct(done,P.length),'#1f7a4a'],['មិនទាន់អនុវត្ត',kh(P.length-done),'ខែ','#b8322b'],['ក្រុមសរុប',kh(P.reduce((a,r)=>a+(+r.grp||0),0)),'ក្រុម','#2b579a']],
+      html:'<div class="g2">'+K.bars('📍 ទីកន្លែងស្រាវជ្រាវ',Object.entries(pl))+K.bars('🗓️ វឌ្ឍនភាព',[['បានអនុវត្ត',done,'#1f7a4a'],['មិនទាន់',P.length-done,'#b8322b']])+'</div>'}},
+  docs:[{id:'plan',l:'ផែនការកិច្ចការជាគម្រោង',sheet:'កិច្ចការជាគម្រោង',m:[1.8,1.5,1.5,1.8],build:(c)=>{const I=c.info;const P=c.data.plan.slice().sort((a,b)=>AY.indexOf(KM.indexOf(a.m)+1)-AY.indexOf(KM.indexOf(b.m)+1));
+    return [...K.hdr(I),K.title('ផែនការស្តីពីការដាក់កិច្ចការជាគម្រោងប្រចាំឆ្នាំសម្រាប់ថ្នាក់'+I.cls+'\nឆ្នាំសិក្សា'+I.year,{sz:11.5}),
+      {t:'tbl',w:[1.2,2,5,3.4,2.2],hf:'m',hsz:11,f:'s',sz:11,rh:26,head:[['ល.រ','ខែ','ផែនការ','ទីកន្លែងស្រាវជ្រាវ','ផ្សេងៗ']],rows:P.map((r,i)=>[{x:kh(i+1),f:'m'},r.m,{x:r.topic,al:'l'},r.place,r.note||''])},
+      K.signStd(I,{mt:14})]}}]});
+
+});
+</script>
+</body>
+</html>

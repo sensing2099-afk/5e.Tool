@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>ប័ណ្ណសរសើរ | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const KIND=['ចំណាត់ថ្នាក់','វត្តមានទៀងទាត់','សកម្មភាពល្អ'];
+const fill=(t,v)=>String(t||'').replace(/\{(\w+)\}/g,(_,k)=>v[k]??'');
+Kit.app({key:'prey-ar-bannsorser-v1',title:'ប័ណ្ណសរសើរ ចំណាត់ថ្នាក់ឆមាស',icon:'🥇',short:'ប័ណ្ណសរសើរ',
+  infoFields:['school','office','cls','year','tn','tt','pn','place','lunar','date'],infoLabels:{pn:'ឈ្មោះនាយក'},
+  seed:()=>({info:{cls:'ទី៤(ក)',pn:''},data:{
+    cfg:{sem:'ឆមាសទី១',district:'ស្រុក សំរោង',numfmt:'ប.ព្រអ',yy:'២៦',topn:5,per:2,
+      body:'គណៈគ្រប់គ្រង{school} សូមចូលរួមអបអរសាទរ និងកោតសរសើរចំពោះ\nសិស្សឈ្មោះ {name} រៀនថ្នាក់{cls} ដែលបានខិតខំប្រឹងប្រែង\nរៀនសូត្ររហូតទទួលបានចំណាត់ថ្នាក់លេខ {rank} ប្រចាំ{sem}\nក្នុងឆ្នាំសិក្សា {year}។',
+      body2:'គណៈគ្រប់គ្រង{school} សូមចូលរួមអបអរសាទរ និងកោតសរសើរចំពោះ\nសិស្សឈ្មោះ {name} រៀនថ្នាក់{cls} ដែល{reason}\nប្រចាំ{sem} ក្នុងឆ្នាំសិក្សា {year}។',
+      leftT:'នាយកសាលា',rightT:'គ្រូប្រចាំថ្នាក់'},
+    stu:[['ឃុន ស្រីមាស','ស',9.12],['ឃៀង ស្រីណេ','ស',8.95],['ចូច បូនី','ប',8.7],['ចេន លីហៀង','ស',8.66],['ឆាំ នីតា','ស',8.5],['ជា វីសាល','ប',8.1]].map(([n,s,avg])=>({id:K.uid(),n,s,avg,rank:'',kind:KIND[0],reason:'',on:true}))}}),
+  sections:[
+    {k:'cfg',t:'form',l:'ការកំណត់ប័ណ្ណ',fields:[{k:'sem',l:'ឆមាស',ty:'sel',o:['ឆមាសទី១','ឆមាសទី២','ឆ្នាំសិក្សា']},{k:'district',l:'ស្រុក (បន្ទាត់ទី២ ខាងឆ្វេង)'},{k:'numfmt',l:'លេខលិខិត (បច្ច័យ)'},{k:'yy',l:'ឆ្នាំខ្លី (លេខៈ ០១/២៦)'},
+      {k:'topn',l:'យកចំណាត់ថ្នាក់ពីលេខ ១ ដល់',ty:'num'},{k:'per',l:'ប័ណ្ណក្នុងមួយទំព័រ',ty:'sel',o:[['1','១'],['2','២']]},{k:'leftT',l:'ហត្ថលេខាខាងឆ្វេង'},{k:'rightT',l:'ហត្ថលេខាខាងស្ដាំ'},
+      {k:'body',l:'អត្ថបទប័ណ្ណ «ចំណាត់ថ្នាក់» — {school} {name} {cls} {rank} {sem} {year}',ty:'area',rows:4},{k:'body2',l:'អត្ថបទប័ណ្ណ «វត្តមាន/សកម្មភាព» — {reason}',ty:'area',rows:3}]},
+    {k:'stu',t:'list',l:'សិស្សទទួលប័ណ្ណ',add:'＋ បន្ថែមសិស្ស',roster:{n:'n',s:'s'},
+      fields:[{k:'on',l:'ចេញប័ណ្ណ',ty:'chk',def:true,w:'60px'},{k:'n',l:'ឈ្មោះសិស្ស',w:'160px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ប',sex:1,w:'55px'},{k:'avg',l:'មធ្យមភាគ',ty:'num',w:'80px'},
+        {k:'rank',l:'ចំណាត់ថ្នាក់',ty:'num',w:'70px'},{k:'kind',l:'ប្រភេទប័ណ្ណ',ty:'sel',o:KIND,def:KIND[0],w:'130px'},{k:'reason',l:'មូលហេតុ (ប្រភេទផ្សេង)',ph:'មករៀនបានទៀងទាត់ពេលវេលា',w:'170px'}]}],
+  tools:[{l:'🏆 គណនាចំណាត់ថ្នាក់ពីមធ្យមភាគ',pri:1,run:(c)=>{const R=c.data.stu.filter(r=>r.kind===KIND[0]&&r.avg!=null&&r.avg!=='').sort((a,b)=>+b.avg-+a.avg);let pos=0,last=null;
+      R.forEach((r,i)=>{if(+r.avg!==last){pos=i+1;last=+r.avg}r.rank=pos;r.on=pos<=(+c.data.cfg.topn||5)});c.data.stu.sort((a,b)=>(a.kind===KIND[0]?0:1)-(b.kind===KIND[0]?0:1)||(+a.rank||99)-(+b.rank||99));K.toast('បានគណនាចំណាត់ថ្នាក់ '+kh(R.length)+' នាក់')}}],
+  calc:(c)=>{const S=c.data.stu,on=S.filter(r=>r.on);const av=S.filter(r=>r.avg!=null&&r.avg!=='').map(r=>+r.avg);
+    return {cards:[['ប័ណ្ណត្រូវចេញ',kh(on.length)+' សន្លឹក','ស្រី '+kh(on.filter(r=>r.s==='ស').length)],['ចំណាត់ថ្នាក់',kh(on.filter(r=>r.kind===KIND[0]).length),'លេខ ១–'+kh(c.data.cfg.topn||5),'#1f7a4a'],['ប្រភេទផ្សេង',kh(on.filter(r=>r.kind!==KIND[0]).length),'វត្តមាន / សកម្មភាព','#2b579a'],['មធ្យមភាគខ្ពស់បំផុត',av.length?kh(Math.max(...av).toFixed(2)):'—','ទាបបំផុត '+(av.length?kh(Math.min(...av).toFixed(2)):'—'),'#8a6516']],
+      html:K.table('🏅 បញ្ជីទទួលប័ណ្ណ',['លេខប័ណ្ណ','ឈ្មោះ','ភេទ','មធ្យមភាគ','ចំណាត់ថ្នាក់','ប្រភេទ'],on.map((r,i)=>[kh(pad2(i+1))+'/'+c.data.cfg.yy,esc(r.n),r.s,kh(r.avg??''),kh(r.rank??''),r.kind]))}},
+  docs:[{id:'cert',l:'ប័ណ្ណសរសើរ',sheet:'ប័ណ្ណសរសើរ',m:[0.8,0.8,0.8,0.8],build:c=>{const I=c.info,G=c.data.cfg;const on=c.data.stu.filter(r=>r.on);const out=[];const per=+G.per||2;
+      on.forEach((r,i)=>{const v={school:I.school,name:r.n,cls:I.cls,rank:kh(r.rank||''),sem:G.sem,year:String(I.year).replace('-',' - '),reason:r.reason||'មករៀនបានទៀងទាត់ពេលវេលា'};
+        if(i&&i%per===0)out.push({t:'pb'});
+        out.push({t:'frame',src:'../assets/cert-frame.jpg',h:per===1?186:131,pad:per===1?[24,22,10,22]:[16,16,6,16],mb:per===1?0:3,blocks:[
+          {t:'sign',mt:0,w:[1,1],cols:[[{x:I.office.replace(/\s*នៃរដ្ឋបាល.*/,''),f:'m',sz:9,al:'l'},{x:G.district,f:'m',sz:9,al:'l'},{x:I.school,f:'m',sz:9,al:'l'},{x:'លេខៈ '+kh(pad2(i+1))+'/'+G.yy+' '+G.numfmt,f:'b',sz:9,al:'l'}],[{x:'ព្រះរាជាណាចក្រកម្ពុជា',f:'m',sz:10.5},{x:'ជាតិ សាសនា ព្រះមហាក្សត្រ',f:'m',sz:10.5}]]},
+          {t:'p',x:'បណ្ណសរសើរ',f:'m',sz:per===1?24:18,al:'c',color:'#c00000',mt:per===1?8:0},
+          {t:'p',x:fill(r.kind===KIND[0]?G.body:G.body2,v),f:'b',sz:per===1?13:11,al:'c',lh:1.75},
+          {t:'sign',mt:per===1?10:2,w:[1,1.25],sz:per===1?11:9.5,cols:[[{x:'',f:'b'},{x:'',f:'b'},G.leftT,{x:I.pn||'',gap:per===1?40:18}],[{x:I.lunar||'',f:'b',sz:per===1?10.5:8.5},{x:K.dateLine(I),f:'b',sz:per===1?10.5:8.5},G.rightT,{x:I.tn,gap:per===1?40:18}]]}]})});
+      return out}},
+    {id:'list',l:'បញ្ជីសិស្សទទួលប័ណ្ណ',sheet:'បញ្ជី',on:false,m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,G=c.data.cfg,on=c.data.stu.filter(r=>r.on);
+      return [...K.hdr(I,{cls:1}),K.title('បញ្ជីឈ្មោះសិស្សទទួលបណ្ណសរសើរប្រចាំ'+G.sem+'\nឆ្នាំសិក្សា '+I.year),{t:'tbl',w:[1,2.2,4,1.2,2,2,3],hf:'m',f:'b',sz:11,rh:22,head:[['ល.រ','លេខប័ណ្ណ','គោត្តនាម-នាម','ភេទ','មធ្យមភាគ','ចំណាត់ថ្នាក់','ប្រភេទ']],
+        rows:on.map((r,i)=>[kh(i+1),kh(pad2(i+1))+'/'+G.yy,{x:r.n,al:'l'},r.s,kh(r.avg??''),kh(r.rank??''),r.kind])},{t:'p',x:'សរុប '+kh(on.length)+' នាក់ ស្រី '+kh(on.filter(r=>r.s==='ស').length)+' នាក់',f:'b',mt:4},K.signStd(I)]}}]});
+function pad2(n){return String(n).padStart(2,'0')}
+
+});
+</script>
+</body>
+</html>

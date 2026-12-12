@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>ប្រជុំ គ.គ.ថ | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const ROLE=['ប្រធាន','អនុប្រធានទី១','អនុប្រធានទី២','សមាជិក'];
+const DUTY=['ទទួលខុសត្រូវរួម កិច្ចប្រតិបត្តិការក្នុងដំណើរការគ្រប់គ្រងថ្នាក់រៀន។','ទទួលខុសត្រូវការធ្វើផែនការ និងថវិការបស់ថ្នាក់រៀន។','ទទួលខុសត្រូវហេដ្ឋារចនាសម្ព័ន្ធ និងបរិស្ថានសិក្សាក្នុងថ្នាក់រៀន។','ទទួលខុសត្រូវការធ្វើតេស្តសិស្សក្នុងថ្នាក់រៀន។','ទទួលខុសត្រូវកិច្ចសហការ និងកៀរគរជំនួយរបស់មាតាបិតា សហគមន៍។','ទទួលខុសត្រូវគណនេយ្យភាព និងការផ្សព្វផ្សាយទិន្នន័យរបស់ថ្នាក់រៀន។','ទទួលការជួយសិស្សមកពីគ្រួសារជួបការលំបាក និងមានអំពើហិង្សា។','ទទួលខុសត្រូវសកម្មភាពរបស់ក្រុមប្រឹក្សាកុមារក្នុងថ្នាក់រៀន។'];
+const AM=['វិច្ឆិកា','ធ្នូ','មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា'];
+const title=r=>r.s==='ស'?'លោកស្រី':'លោក';
+const roles=c=>{const C=c.data.cand.filter(r=>!r.kid).slice().sort((a,b)=>(+b.v||0)-(+a.v||0));const seats=+c.data.m.seats||7;const out=new Map();C.slice(0,seats).forEach((r,i)=>out.set(r.id,{role:ROLE[Math.min(i,3)],rk:i+1}));
+  c.data.cand.filter(r=>r.kid).forEach(r=>out.set(r.id,{role:'សមាជិក(ប្រធានថ្នាក់)',rk:99}));return out};
+const elected=c=>{const R=roles(c);return c.data.cand.filter(r=>R.has(r.id)).map(r=>({...r,...R.get(r.id)})).sort((a,b)=>a.rk-b.rk).map((r,i)=>({...r,duty:r.duty||DUTY[Math.min(i,DUTY.length-1)]}))};
+Kit.app({key:'prey-ar-ggt-v1',title:'ប្រជុំ គ.គ.ថ (គណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន)',icon:'👨‍👩‍👧',short:'ប្រជុំគគថ',
+  infoFields:['school','office','cluster','cls','year','tot','fem','tn','tt','pt','pt2','place','lunar','date'],info:{tn:'ឆេង វីរៈ',tt:'គ្រូបន្ទុកថ្នាក់',cls:'ទី២(គ)'},
+  seed:()=>({info:{lunar:'ថ្ងៃអាទិត្យ ១១រោច ខែកត្តិក ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស.២៥៦៩',date:'2025-11-16'},data:{
+    m:{head:'អែម កាន',topic:'ការបង្កើតគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន និងផែនការអភិវឌ្ឍថ្នាក់រៀន',mdate:'2025-11-16',mlunar:'ថ្ងៃអាទិត្យ ១១រោច ខែកត្តិក ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស.២៥៦៩',time:'០៧:៣០ នាទីព្រឹក',end:'ម៉ោងដប់ និងសាមសិបនាទី',place:'នៅសាលាបឋមសិក្សាព្រៃអារ (ថ្នាក់ទី២ "គ")',note:'សូមលោក លោកស្រី យកទូរសព្ទដើម្បីភ្ជាប់តេឡេក្រាមមកផង។',seats:7,voters:'',vfem:'',
+      agenda:'មតិស្វាគមន៍\nមតិសំណេះសំណាល របស់លោកនាយកសាលា\nសមិទ្ធផលអភិវឌ្ឍថ្នាក់រៀនដែលសម្រេចបានពី គ.គ.ថ ឆ្នាំចាស់\nតួនាទី ភារកិច្ច និងអាណត្តិ របស់គណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន\nការបោះឆ្នោត និងប្រកាសលទ្ធផល\nសន្លឹកកិច្ចការនៅផ្ទះ\nការបង្កើតក្រុមតេឡេក្រាមថ្នាក់រៀន\nឯកសណ្ឋានសិស្ស សៀវភៅជំនួយភាសាខ្មែរ និងសៀវភៅលំហាត់\nផែនការត្រូវអភិវឌ្ឍថ្នាក់ក្នុងខែវិច្ឆិកា\nសំណួរ-ចម្លើយ និងសំណូមពរ',
+      decide:'ទិញឯកសណ្ឋានសិស្សដោយប្រើថវិកាអាណាព្យាបាល\nទិញសៀវភៅជំនួយភាសាខ្មែរ និងសៀវភៅលំហាត់ដោយប្រើថវិកាអាណាព្យាបាល\nចែកសន្លឹកកិច្ចការផ្ទះរបស់ក្រសួងអប់រំ យុវជន និងកីឡា\nបង្កើតគ្រុបតេឡេក្រាមថ្នាក់រៀន',
+      ask:'ណែនាំឱ្យកូនមករៀនឱ្យបានទៀងទាត់\nរៀបចំកន្លែងរៀនរបស់កូននៅផ្ទះ\nរៀបចំសម្ភារៈសម្រាប់កូនរៀនឱ្យបានគ្រប់គ្រាន់\nរៀបកាលវិភាគរៀននៅផ្ទះ\nតាមដានការសិក្សារបស់កូន\nចូលរួមរាល់ការអញ្ជើញប្រជុំប្រចាំខែ'},
+    cand:[['ណាន់ សំអាត','ប',21],['សុទ្ធ ស្រីនន','ស',18],['ថុល សារ័ត្ន','ប',16],['ភួង ស៊ីណាត','ស',14],['ប៉ សាត','ស',12],['ភី ស្រីពៅ','ស',11],['សុខ សាម','ប',9],['ខឿន ស៊ីណា','ស','',1]].map(([n,s,v,kid])=>({id:K.uid(),n,s,v,kid:!!kid,phone:'',duty:''})),
+    att:[],
+    act:[['ចូលរួមក្នុងសកម្មភាពតេស្តដើមឆ្នាំ','18'],['ចូលរួមដឹងឮ និងគាំទ្រផែនការសិក្សាឆ្នាំរបស់សិស្ស','22'],['ចូលរួមដឹងឮ និងគាំទ្រផែនការបង្រៀន៣ឆ្នាំរបស់គ្រូ','28'],['ចូលរួមដឹងឮ និងគាំទ្រផែនការបង្រៀន៣ខែរបស់គ្រូ','',,'02',,,'01',,,'01'],['ចូលរួមសកម្មភាពកែលម្អថ្នាក់រៀន','','02',,,,,'02'],['ប្រជុំពិនិត្យតាមដានលទ្ធផលសិក្សាសិស្សប្រចាំខែ',...Array(10).fill('15')],['មាតាបិតាមកសង្កេតកូនរៀនក្នុងថ្នាក់បាន២ដង១ឆ្នាំ','04',,,,,,,,'01']]
+      .map(([a,...d])=>{const o={id:K.uid(),a};AM.forEach((m,i)=>o['m'+i]=d[i]||'');return o})}}),
+  sections:[
+    {k:'m',t:'form',l:'ព័ត៌មានប្រជុំ',fields:[{k:'topic',l:'ប្រធានបទ',wide:1},{k:'head',l:'ឈ្មោះនាយកសាលា (អ្នកដឹកនាំ)'},{k:'mdate',l:'ថ្ងៃប្រជុំ',ty:'date'},{k:'mlunar',l:'ថ្ងៃចន្ទគតិ (ប្រជុំ)',wide:1},{k:'time',l:'ម៉ោងចាប់ផ្ដើម'},{k:'end',l:'ម៉ោងបញ្ចប់'},{k:'place',l:'ទីកន្លែង',wide:1},{k:'note',l:'បញ្ជាក់ (លិខិតអញ្ជើញ)',wide:1},
+      {k:'seats',l:'ចំនួនអាសនៈ គ.គ.ថ (មាតាបិតា)',ty:'num'},{k:'voters',l:'អ្នកបោះឆ្នោតសរុប (ទទេ = តាមវត្តមាន)',ty:'num'},{k:'vfem',l:'ក្នុងនោះស្រី',ty:'num'},
+      {k:'agenda',l:'របៀបវារៈ (មួយបន្ទាត់មួយចំណុច)',ty:'area',rows:5},{k:'decide',l:'សេចក្ដីសម្រេចរបស់អង្គប្រជុំ',ty:'area',rows:4},{k:'ask',l:'សំណូមពររបស់គ្រូ',ty:'area',rows:4}]},
+    {k:'cand',t:'list',l:'បេក្ខជន និងសំឡេងឆ្នោត → តួនាទីស្វ័យប្រវត្តិ',add:'＋ បន្ថែមបេក្ខជន',sort:(a,b)=>(a.kid?1:0)-(b.kid?1:0)||(+b.v||0)-(+a.v||0),
+      fields:[{k:'n',l:'ឈ្មោះ',w:'150px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ប',sex:1,w:'55px'},{k:'v',l:'សំឡេងឆ្នោត',ty:'num',w:'80px'},{k:'kid',l:'ប្រធានថ្នាក់(សិស្ស)',ty:'chk',w:'70px'},
+        {k:'role',l:'តួនាទី (គណនា)',calc:(r,c)=>{const R=roles(c).get(r.id);return R?'<b style="color:var(--forest)">'+R.role+'</b>':'<span style="color:#999">មិនជាប់</span>'}},{k:'pct',l:'% សំឡេង',calc:(r,c)=>r.kid?'':K.pct(+r.v||0,c.data.cand.filter(x=>!x.kid).reduce((a,x)=>a+(+x.v||0),0),1)},
+        {k:'phone',l:'ទូរសព្ទ',w:'100px'},{k:'duty',l:'ភារកិច្ច (ទទេ = លំនាំដើម)',w:'200px'}],rerender:['v','kid']},
+    {k:'att',t:'list',l:'បញ្ជីវត្តមានមាតាបិតា',add:'＋ បន្ថែមអ្នកចូលរួម',fields:[{k:'n',l:'ឈ្មោះមាតាបិតា/អាណាព្យាបាល',w:'170px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ស',sex:1,w:'55px'},{k:'kid',l:'ឈ្មោះសិស្ស',w:'150px'},{k:'rel',l:'ត្រូវជា',ty:'sel',o:['ឪពុក','ម្ដាយ','អាណាព្យាបាល'],w:'110px'},{k:'phone',l:'ទូរសព្ទ',w:'110px'},{k:'here',l:'មក',ty:'chk',def:true,w:'50px'}],
+      foot:c=>{const A=c.data.att.filter(r=>r.here);return 'មកចូលរួម '+kh(A.length)+'/'+kh(c.data.att.length)+' នាក់ • ស្រី '+kh(A.filter(r=>r.s==='ស').length)}},
+    {k:'act',t:'list',l:'ផែនការសកម្មភាពប្រចាំឆ្នាំ (ថ្ងៃក្នុងខែ)',add:'＋ បន្ថែមសកម្មភាព',fields:[{k:'a',l:'សកម្មភាព',w:'230px'},...AM.map((m,i)=>({k:'m'+i,l:m,w:'52px'})),{k:'cnt',l:'ដង/ឆ្នាំ',calc:r=>kh(AM.filter((_,i)=>r['m'+i]).length)}]}],
+  tools:[{l:'👪 ចម្លងឈ្មោះសិស្សទៅបញ្ជីវត្តមាន',run:(c)=>{const R=K.roster();if(!R.length){K.toast('មិនមានបញ្ជីសិស្សក្នុងម៉ូឌុលផ្សេងទេ');return false}if(c.data.att.length&&!confirm('ជំនួសបញ្ជីវត្តមាន?'))return false;c.data.att=R.map(x=>({id:K.uid(),n:'',s:'ស',kid:x.n,rel:'ម្ដាយ',phone:'',here:true}));K.toast('បានបន្ថែម '+kh(R.length)+' ជួរ')}}],
+  calc:(c)=>{const E=elected(c),C=c.data.cand.filter(r=>!r.kid),V=C.reduce((a,r)=>a+(+r.v||0),0),A=c.data.att.filter(r=>r.here);const voters=+c.data.m.voters||A.length;
+    const acts=c.data.act.reduce((a,r)=>a+AM.filter((_,i)=>r['m'+i]).length,0);
+    return {cards:[['សមាជិក គ.គ.ថ',kh(E.length)+' នាក់','ស្រី '+kh(E.filter(r=>r.s==='ស').length)+' • '+K.pct(E.filter(r=>r.s==='ស').length,E.length)],['ប្រធាន',(E[0]||{}).n||'—',E[0]?kh(E[0].v)+' សំឡេង':'','#1f7a4a'],['អ្នកចូលរួមប្រជុំ',kh(A.length)+' នាក់','ស្រី '+kh(A.filter(r=>r.s==='ស').length)+' • '+K.pct(A.length,+c.info.tot||0)+' នៃសិស្ស','#2b579a'],['សន្លឹកឆ្នោតសរុប',kh(V),'អ្នកបោះឆ្នោត '+kh(voters),'#8a6516'],['សកម្មភាពប្រចាំឆ្នាំ',kh(acts)+' ដង',kh(c.data.act.length)+' សកម្មភាព','#7d2b91']],
+      html:'<div class="g2">'+K.bars('🗳️ លទ្ធផលបោះឆ្នោត',C.slice().sort((a,b)=>(+b.v||0)-(+a.v||0)).map(r=>[r.n,+r.v||0,roles(c).has(r.id)?'#1f7a4a':'#bbb']))+K.bars('📅 សកម្មភាពតាមខែ',AM.map((m,i)=>[m,c.data.act.filter(r=>r['m'+i]).length]))+'</div>'+
+        K.table('🏛️ សមាសភាព គ.គ.ថ',['ល.រ','ឈ្មោះ','ភេទ','សំឡេង','តួនាទី'],E.map((r,i)=>[kh(i+1),esc(r.n),r.s==='ស'?'ស្រី':'ប្រុស',kh(r.v??''),r.role]))}},
+  docs:[{id:'inv',l:'លិខិតអញ្ជើញ (២ ក្នុងមួយទំព័រ)',sheet:'លិខិតអញ្ជើញ',orient:'l',m:[1,1,1,1],build:c=>{const I=c.info,M=c.data.m;
+      const one=[{x:'ព្រះរាជាណាចក្រកម្ពុជា',f:'m',sz:11,al:'c'},{x:'ជាតិ សាសនា ព្រះមហាក្សត្រ',f:'m',sz:10.5,al:'c'},{x:I.school,f:'m',sz:10,al:'l'},{x:'លិខិតអញ្ជើញ',f:'m',sz:14,al:'c',color:'#c00000'},{x:'ខ្ញុំបាទ/នាងខ្ញុំឈ្មោះ '+I.tn+' ជា'+I.tt+' ថ្នាក់'+I.cls,f:'b',sz:10.5,al:'l'},
+        {x:'សូមគោរពអញ្ជើញ',f:'m',sz:11,al:'c'},{x:'មាតាបិតា អ្នកអាណាព្យាបាលសិស្សានុសិស្សថ្នាក់'+I.cls,f:'b',sz:10.5,al:'c'},{x:'ដើម្បីចូលរួម៖ '+M.topic+'។',f:'b',sz:10.5,al:'l'},{x:'កាលបរិច្ឆេទ៖ '+(M.mlunar||'')+' ត្រូវនឹង'+K.dateKh(M.mdate)+'។',f:'b',sz:10.5,al:'l'},
+        {x:'ពេលវេលា៖ '+M.time+'។',f:'b',sz:10.5,al:'l'},{x:'ទីកន្លែង៖ '+M.place+'។',f:'b',sz:10.5,al:'l'},...(M.note?[{x:'បញ្ជាក់៖ '+M.note,f:'b',sz:10.5,al:'l'}]:[]),{x:'សូម លោក លោកស្រី មេត្តាអញ្ជើញចូលរួមតាមកាលបរិច្ឆេទកុំបីខាន។',f:'b',sz:10.5,al:'l'},
+        {x:I.lunar||'',f:'b',sz:9.5,al:'r'},{x:K.dateLine(I),f:'b',sz:9.5,al:'r'},{x:I.tt,f:'m',sz:10.5,al:'r'},{x:'',sz:10},{x:'',sz:10},{x:I.tn,f:'m',sz:10.5,al:'r'}];
+      return [{t:'tbl',nb:0,w:[1,1],f:'b',sz:10.5,rows:[[{p:one,al:'l'},{p:one,al:'l'}]]}]}},
+    {id:'min',l:'កំណត់ហេតុប្រជុំ',sheet:'កំណត់ហេតុ',m:[1.5,1.5,1.5,2],build:c=>{const I=c.info,M=c.data.m,E=elected(c),A=c.data.att.filter(r=>r.here);const voters=+M.voters||A.length,vf=M.vfem!==''&&M.vfem!=null?+M.vfem:A.filter(r=>r.s==='ស').length;const L=s=>String(s||'').split('\n').filter(Boolean);
+      return [...K.hdr(I,{cluster:1}),K.title('កំណត់ហេតុប្រជុំ\nស្ដីពី\n'+M.topic),
+        {t:'p',x:(M.mlunar||'')+' ត្រូវនឹង'+K.dateKh(M.mdate)+' វេលា'+M.time+' នៅ'+I.school+' បានបើកអង្គប្រជុំមួយស្ដីពី '+M.topic+' ក្រោមការដឹកនាំរបស់លោក '+M.head+' នាយកសាលា និង '+I.tn+' ជា'+I.tt+'ថ្នាក់'+I.cls+'។',f:'b',sz:11.5,al:'j',ind:1,lh:1.85},
+        {t:'p',x:'សមាសភាពចូលរួម៖ មាតាបិតា អ្នកអាណាព្យាបាល '+kh(A.length)+' នាក់ ស្រី '+kh(A.filter(r=>r.s==='ស').length)+' នាក់ (បញ្ជីជូនភ្ជាប់)',f:'b',sz:11.5},
+        {t:'p',x:'របៀបវារៈ៖',f:'m',sz:11.5,mt:2},...L(M.agenda).map((x,i)=>({t:'p',x:kh(i+1)+'. '+x,f:'b',sz:11.5,ml:0.6})),
+        {t:'p',x:'ការបោះឆ្នោតជ្រើសរើសគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀនថ្មី មានសមាសភាពដូចខាងក្រោម៖',f:'b',sz:11.5,ind:1,mt:3},
+        {t:'tbl',nb:1,w:[1.6,4,3],f:'b',sz:11.5,rh:18,rows:E.map(r=>[{x:r.kid?'កុមារី/កុមារ':title(r),al:'l'},{x:r.n,al:'l'},{x:'ជា'+r.role+(r.kid?'':' ('+kh(r.v)+' សំឡេង)'),al:'l'}])},
+        {t:'p',x:'ការជ្រើសរើសធ្វើឡើងដោយការបោះឆ្នោត ដែលមានអ្នកចូលរួមបោះឆ្នោតសរុបចំនួន '+kh(voters)+' នាក់ ស្រី '+kh(vf)+' នាក់។',f:'b',sz:11.5,ind:1},
+        {t:'p',x:'អង្គប្រជុំទាំងមូលបានសម្រេចនូវផែនការដូចខាងក្រោម៖',f:'b',sz:11.5,ind:1},...L(M.decide).map(x=>({t:'p',x:'- '+x,f:'b',sz:11.5,ml:0.6})),
+        {t:'p',x:'ចុងក្រោយ សំណូមពររបស់គ្រូមានដូចជា៖',f:'b',sz:11.5,ind:1},...L(M.ask).map(x=>({t:'p',x:'- '+x,f:'b',sz:11.5,ml:0.6})),
+        {t:'p',x:'អង្គប្រជុំបានបញ្ចប់សព្វគ្រប់នៅ'+M.end+' នាថ្ងៃខែឆ្នាំដដែល ប្រកបដោយបរិយាកាសរីករាយ និងស្និទ្ធស្នាល។',f:'b',sz:11.5,ind:1,al:'j'},
+        {t:'sign',mt:6,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},'ប្រធានអង្គប្រជុំ',{x:M.head,gap:34}],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},'លេខាកត់ត្រា',{x:I.tn,gap:34}]]}]}},
+    {id:'att',l:'បញ្ជីវត្តមាន',sheet:'វត្តមាន',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,M=c.data.m,A=c.data.att.filter(r=>r.here);const R=A.length?A:Array.from({length:20},()=>({}));
+      return [...K.hdr(I,{cls:1}),K.title('បញ្ជីវត្តមាន\nស្តីពី\n'+M.topic),{t:'tbl',w:[1,4,1.2,3.4,2.2,2.6],hf:'m',f:'b',sz:11,rh:22,head:[['ល.រ','ឈ្មោះមាតាបិតា','ភេទ','ឈ្មោះសិស្ស','ទូរសព្ទ','ហត្ថលេខា']],rows:R.map((r,i)=>[kh(i+1),{x:r.n||'',al:'l'},r.s?(r.s==='ស'?'ស្រី':'ប្រុស'):'',{x:r.kid||'',al:'l'},kh(r.phone||''),''])},
+        {t:'p',x:'បញ្ឈប់បញ្ជីត្រឹមចំនួន '+(A.length?kh(A.length):dots(8))+' នាក់ ស្រី '+(A.length?kh(A.filter(r=>r.s==='ស').length):dots(5))+' នាក់។',f:'b',sz:11,mt:4},
+        {t:'sign',mt:6,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},'បានឃើញ និងឯកភាព','ប្រធានអង្គប្រជុំ',{x:M.head,gap:30}],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},'អ្នកធ្វើតារាង',{x:I.tn,gap:30}]]}]}},
+    {id:'order',l:'លិខិតបង្គាប់ការ គ.គ.ថ + ផែនការសកម្មភាព',sheet:'លិខិតបង្គាប់ការ',m:[1.5,1.5,1.5,2],build:c=>{const I=c.info,M=c.data.m,E=elected(c);
+      return [...K.hdr(I,{cluster:1}),K.title('លិខិតបង្គាប់ការ\nសម្រាប់គណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន ថ្នាក់'+I.cls),
+        {t:'p',x:'យោង៖ លទ្ធផលនៃការបោះឆ្នោតជ្រើសរើសគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន ថ្នាក់'+I.cls+' នៅ'+(M.mlunar||'')+' ត្រូវនឹង'+K.dateKh(M.mdate)+'។',f:'b',sz:11.5,al:'j',lh:1.8},
+        {t:'p',x:'គណៈកម្មការគ្រប់គ្រងសាលារៀន និងគណៈគ្រប់គ្រង'+I.school,f:'m',sz:11.5,al:'c',mt:4},{t:'p',x:'សម្រេច',f:'m',sz:13,al:'c'},
+        {t:'p',x:'តែងតាំងលោក លោកស្រី ជាមាតាបិតាស្ម័គ្រចិត្ត ដែលបានទទួលសំឡេងឆ្នោតជាសមាជិកគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន ដូចមានរាយនាមខាងក្រោម ដើម្បីសហការ និងគាំទ្រគ្រូបន្ទុកថ្នាក់ក្នុងការដោះស្រាយបញ្ហា និងឆ្លើយតបតម្រូវការសិក្សារបស់សិស្សបានទាន់ពេលវេលា។',f:'b',sz:11.5,al:'j',ind:1,lh:1.8},
+        {t:'p',x:'សមាសភាពក្នុងអាណត្តិឆ្នាំសិក្សា '+I.year+' មានរាយនាមដូចខាងក្រោម៖',f:'m',sz:11.5,mt:2},
+        {t:'tbl',w:[1,4,1.3,7],hf:'m',f:'b',sz:11,rh:20,head:[['ល.រ','គោត្តនាម និងនាម','ភេទ','តួនាទីក្នុង គ.គ.ថ']],rows:[...E.map((r,i)=>[kh(i+1),{x:(r.kid?'កុមារី/កុមារ ':title(r)+' ')+r.n,al:'l'},r.s==='ស'?'ស្រី':'ប្រុស',{x:r.role+' '+r.duty,al:'l'}]),[kh(E.length+1),{x:I.tn,al:'l'},'',{x:'លេខាធិការ ('+I.tt+')',al:'l'}]]},
+        {t:'pb'},K.title('តារាងផែនការសកម្មភាពប្រចាំឆ្នាំ'),{t:'tbl',w:[6,...AM.map(()=>1)],hf:'m',hsz:9.5,f:'b',sz:10,rh:20,head:[[{x:'សកម្មភាព',rs:2},{x:'កាលវិភាគ',cs:10}],AM],rows:c.data.act.map((r,i)=>[{x:kh(i+1)+'. '+r.a,al:'l'},...AM.map((_,j)=>kh(r['m'+j]||''))])},
+        {t:'sign',mt:10,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},'បានឃើញ និងឯកភាព','ប្រធាន គ.គ.ស.',{x:'',gap:30}],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},'នាយកសាលា',{x:M.head,gap:30}]]}]}},
+    {id:'struct',l:'រចនាសម្ព័ន្ធ គ.គ.ថ',sheet:'រចនាសម្ព័ន្ធ',on:false,m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,E=elected(c);const box=(r,bg)=>({x:r?(r.role+'\n'+(r.kid?'':title(r)+' ')+r.n):'',bg,f:'m',sz:10.5});
+      const top=E[0],v=E.slice(1,3),mem=E.slice(3);
+      return [...K.hdr(I,{cls:1}),K.title('រចនាសម្ព័ន្ធគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន ថ្នាក់'+I.cls+'\nឆ្នាំសិក្សា '+I.year),
+        {t:'tbl',nb:0,w:[1,3,1,3,1],rh:40,rows:[['',{...box(top,'#e2efda'),cs:3},''],['',box(v[0],'#fff2cc'),'',box(v[1],'#fff2cc'),'']]},{t:'sp',h:8},
+        {t:'tbl',w:Array(Math.max(1,mem.length)).fill(1),rh:48,rows:[mem.map(r=>box(r,'#ddebf7'))]},{t:'sp',h:8},{t:'tbl',w:[1,2,1],rh:36,nb:0,rows:[['',box({role:'លេខាធិការ',n:I.tn,s:'ប'},'#f2f2f2'),'']]},K.signStd(I)]}}]});
+function dots(n){return '.'.repeat(n)}
+
+});
+</script>
+</body>
+</html>

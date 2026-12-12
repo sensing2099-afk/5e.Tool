@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>បំណិនជីវិតមូលដ្ឋាន | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+Kit.app({key:'prey-ar-bamnin-v1',title:'បំណិនជីវិតមូលដ្ឋាន',icon:'🌱',short:'បំណិនជីវិតមូលដ្ឋាន',
+  infoFields:['school','office','cluster','cls','year','tot','fem','tn','tt','pt','pt2','place','lunar','date'],
+  info:{tt:'អ្នកធ្វើតារាង'},
+  seed:()=>({info:{lunar:'ថ្ងៃសុក្រ ២រោច ខែកត្តិក ឆ្នាំម្សាញ់ សប្ដស័ក ព.ស ២៥៦៩',date:'2025-11-07'},data:{plan:[{id:K.uid(),s1:'សុវត្ថិភាពចំណីអាហារ',s2:'អាហារប៉ះពាល់សុខភាព',tot:36,fem:20,h1:'',h2:'',note:''}]}}),
+  sections:[{k:'plan',t:'list',l:'ផែនការបំណិនជីវិតតាមឆមាស',add:'＋ បន្ថែមប្រធានបទ',
+    onNew:(r,c)=>{r.tot=c.info.tot;r.fem=c.info.fem},
+    fields:[{k:'s1',l:'ឆមាសទី១ (ប្រធានបទ)',w:'200px',wide:1},{k:'h1',l:'ម៉ោង ឆ១',ty:'num',w:'70px'},{k:'s2',l:'ឆមាសទី២ (ប្រធានបទ)',w:'200px',wide:1},{k:'h2',l:'ម៉ោង ឆ២',ty:'num',w:'70px'},
+      {k:'tot',l:'សិស្សសរុប',ty:'num',w:'80px'},{k:'fem',l:'ស្រី',ty:'num',w:'70px'},{k:'pct',l:'% ស្រី',calc:r=>K.pct(+r.fem||0,+r.tot||0)},{k:'note',l:'ផ្សេងៗ',w:'110px'}]}],
+  calc:(c)=>{const P=c.data.plan;const s1=P.filter(r=>r.s1).length,s2=P.filter(r=>r.s2).length;const h=P.reduce((a,r)=>a+(+r.h1||0)+(+r.h2||0),0);
+    const att=P.reduce((a,r)=>a+(+r.tot||0)*((r.s1?1:0)+(r.s2?1:0)),0),fa=P.reduce((a,r)=>a+(+r.fem||0)*((r.s1?1:0)+(r.s2?1:0)),0);
+    return {cards:[['ប្រធានបទសរុប',kh(s1+s2),'ឆ១: '+kh(s1)+' • ឆ២: '+kh(s2)],['ម៉ោងសរុប',kh(h)+' ម៉ោង','តាមផែនការ','#2b579a'],['សិស្សចូលរួម (នាក់ដង)',kh(att),'ស្រី '+kh(fa)+' ('+K.pct(fa,att)+')','#1f7a4a'],['សិស្សក្នុងថ្នាក់',kh(c.info.tot),'ស្រី '+kh(c.info.fem),'#8a6516']],
+      html:K.table('📋 សង្ខេបតាមប្រធានបទ',['ល.រ','ឆមាសទី១','ឆមាសទី២','សិស្ស','ស្រី','% ស្រី'],P.map((r,i)=>[kh(i+1),esc(r.s1),esc(r.s2),kh(r.tot??''),kh(r.fem??''),K.pct(+r.fem||0,+r.tot||0)]))}},
+  docs:[{id:'cover',l:'ក្របមុខ',sheet:'ក្របមុខ',m:[1.5,1.5,1.5,2.5],build:c=>K.cover(c.info,{lines:[{x:'បំណិនជីវិតមូលដ្ឋាន',sz:24}]}).filter(b=>b.t!=='pb')},
+    {id:'plan',l:'ផែនការបំណិនជីវិត',sheet:'ផែនការ',m:[1.8,1.5,1.5,1.8],build:c=>{const I=c.info;return [...K.hdr(I),K.title('ផែនការស្តីពីការអនុវត្តកម្មវិធីបំណិនជីវិតប្រចាំឆ្នាំសម្រាប់ថ្នាក់'+I.cls+'\nឆ្នាំសិក្សា'+I.year,{sz:11.5}),
+      {t:'tbl',w:[1.1,4.4,4.4,1.8,1.4,2],hf:'m',hsz:11,f:'s',sz:11,rh:28,head:[['ល.រ','ឆមាសទី១','ឆមាសទី២','សិស្សសរុប','ស្រី','ផ្សេងៗ']],rows:c.data.plan.map((r,i)=>[{x:kh(i+1),f:'m'},r.s1,r.s2,kh(r.tot??''),kh(r.fem??''),r.note||''])},K.signStd(I,{mt:16})]}}]});
+
+});
+</script>
+</body>
+</html>

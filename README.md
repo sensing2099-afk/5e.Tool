@@ -45,3 +45,23 @@ docker run -d --name prey-ar-school-tool -p 8080:80 --restart unless-stopped pre
 3. បើក Browser៖ **http://localhost/5e-tool/** (ឬ http://5e-tool.test ក្រោយចុច Reload ក្នុង Laragon)
 
 ឯកសារ `.htaccess` កំណត់ UTF-8 និងការពារឯកសារ Docker/config មិនឱ្យគេបើកមើលបាន។
+
+
+## ម៉ូឌុលទាំង ១៣ (v1.2)
+| ម៉ូឌុល | ឯកសារ | ការគណនា |
+|---|---|---|
+| សិស្សខ្ចីសៀវភៅរឿងនិទាន | apps/khchey-sievphov.html | ខ្ចី/សង ហួសកំណត់ |
+| ប្រកួតអំណាន | apps/sdandar-amnan.html | ពិន្ទុ ចំណាត់ថ្នាក់ |
+| ផែនការ ៤ មុខវិជ្ជា | apps/phenkar-4.html | ថ្ងៃប្រចាំសប្ដាហ៍ ចំនួនដង |
+| អាហារូបត្ថម្ភ | apps/ahara.html | អាយុ BMI រាប់ស្រី/សរុប |
+| ក្លឹបជួយសិស្សរៀនយឺត | apps/klub.html | បែងចែកក្លឹប % ជួយ/រម្លស់ |
+| សិស្សមានវិបត្តិ | apps/vibat.html | រាប់តាមប្រភេទ |
+| ប័ណ្ណសរសើរ | apps/bannsorser.html | ចំណាត់ថ្នាក់ពីមធ្យមភាគ |
+| កិច្ចការជាគម្រោង | apps/kechkar-kamrong.html | តាមដានប្រចាំខែ |
+| ទស្សនកិច្ចសិក្សា | apps/tosnakech.html | បង្វិលទីតាំង ស្ថិតិត្រីមាស |
+| កាលវិភាគ | apps/kalvipheak.html | ម៉ោងតាមស្តង់ដា ៣០ម៉ោង |
+| ក្រុមប្រឹក្សាកុមារ | apps/kromprekhsa.html | កំណត់ហេតុ |
+| ប្រជុំ គ.គ.ថ | apps/ggt.html | បោះឆ្នោត → តួនាទី |
+| បំណិនជីវិតមូលដ្ឋាន | apps/bamnin.html | ផែនការ |
+
+ម៉ូឌុលថ្មីប្រើម៉ាស៊ីនរួម `lib/5e-kit.js` / `lib/5e-kit.css` (Excel • Word • PDF ពីគំរូតែមួយ)។

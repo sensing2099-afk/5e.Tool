@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>ទស្សនកិច្ចសិក្សា | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const SEED={"tosna_plan": [["ត្រីមាសទី១", "ថ្នាក់ទី៤(ក)៖ទស្សនកិច្ច ទីកន្លែងសក្ការបូជា(វត្តព្រៃអារ)", "នាយកសាលា"], [null, "ថ្នាក់ទី៤(ខ)៖ទស្សននិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", "គ្រូប្រចាំថ្នាក់"], [null, "ថ្នាក់ទី៤(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមមាន់(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៤(ឃ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិត្រពាំងរាំង)", null], [null, "ថ្នាក់ទី៥(ក)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមក្ងាន(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៥(ខ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រី(កសិករភូមិត្រពាំងរាំង", null], [null, "ថ្នាក់ទី៥(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រចៀកកាំ(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៦(ក)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៦(ខ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមក្ងាន(កសិករភូមិអង្គញ់)", null], [null, "ដ្នាក់ទី៦(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិត្រពាំងរាំង)", null], ["ត្រីមាសទី២", "ថ្នាក់ទី៤(ក)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", "នាយកសាលា"], [null, "ថ្នាក់ទី៤(ខ)៖ទស្សននិច្ច កសិដ្ឋានចិញ្ចឹមមាន់(កសិករភូមិអង្គញ់)", "គ្រូប្រចាំថ្នាក់"], [null, "ថ្នាក់ទី៤(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិត្រពាំងរាំង)", null], [null, "ថ្នាក់ទី៤(ឃ)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(ក)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រី(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(ខ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រចៀកកាំ(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(គ)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៦(ក)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", null], [null, "ថ្នាក់ទី៦(ខ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិ", null], [null, "ដ្នាក់ទី៦(គ)៖ទស្សនកិច្ច ទីកន្លែងសក្ការបូជា(វត្តព្រៃអារ)", null], ["ត្រីមាសទី៣", "ថ្នាក់ទី៤(ក)៖ទស្សននិច្ច កសិដ្ឋានចិញ្ចឹមមាន់(កសិករភូមិ", "នាយកសាលា"], [null, "ថ្នាក់ទី៤(ខ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិ", "គ្រូប្រចាំថ្នាក់"], [null, "ថ្នាក់ទី៤(គ)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", null], [null, "ថ្នាក់ទី៤(ឃ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រី(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(ក)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រចៀកកាំ(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(ខ)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៥(គ)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", null], [null, "ថ្នាក់ទី៦(ក)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិ", null], [null, "ដ្នាក់ទី៦(ខ)៖ទស្សនកិច្ច ទីកន្លែងសក្ការបូជា(វត្តព្រៃអារ)", null], [null, "ថ្នាក់ទី៦(គ)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], ["ត្រីមាសទី៤", "ថ្នាក់ទី៤(ក)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិ", "នាយកសាលា"], [null, "ថ្នាក់ទី៤(ខ)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", "គ្រូប្រចាំថ្នាក់"], [null, "ថ្នាក់ទី៤(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រី(កសិករភូមិ", null], [null, "ថ្នាក់ទី៤(ឃ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមត្រចៀកកាំ(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(ក)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៥(ខ)៖ទស្សនកិច្ច ដំណាំត្រសក់(កសិករភូមិ", null], [null, "ថ្នាក់ទី៥(គ)៖ទស្សនកិច្ច កសិដ្ឋានចិញ្ចឹមជ្រូក(កសិករភូមិ", null], [null, "ដ្នាក់ទី៦(ក)៖ទស្សនកិច្ច ទីកន្លែងសក្ការបូជា(វត្តព្រៃអារ)", null], [null, "ថ្នាក់ទី៦(ខ)៖ទស្សនកិច្ច ដំណាំដូង(កសិករភូមិអង្គញ់)", null], [null, "ថ្នាក់ទី៤(គ)៖ទស្សននិច្ច កសិដ្ឋានចិញ្ចឹមមាន់(កសិករភូមិ", null]], "tosna_head": ["ផែនការទស្សនកិច្ចសិក្សានីក្នុងសហគមន៏", "សម្រាប់សិស្សថ្នាក់ទី៤,៥,ទី៦ នៅតាមត្រីមាសនីមួយៗ ឆ្នាំសិក្សា២០២៥~២០២៦"]};
+const Q=['ត្រីមាសទី១','ត្រីមាសទី២','ត្រីមាសទី៣','ត្រីមាសទី៤'];
+const QS=['ក.ខ្ញុំចង់ដឹងពីវិធីសាស្រ្តនៃ(ការដាំ, ការចិញ្ចឹម...និងរដូវកាល)','ខ.មុនពេលដាំ ឬ ចិញ្ចឹម','គ.ពេលអនុវត្តគេចាប់ផ្ដើមពី','ឃ.រយៈពេលនៃការលូតលាស់','ង.ពេលប្រមូលផល','ច.ការផ្ដល់ប្រយោជន៍ដល់គ្រួសារ សង្គមជាតិ','ឆ.ចំណាប់អារម្មណ៍ ឬចំណង់ចំណូលចិត្តរបស់យើង','ជ.សូមថ្លែងអំណរគុណដល់ម្ចាស់កសិដ្ឋាន និងជម្រានលា'];
+const parse=s=>{s=String(s||'').replace(/^ដ្នាក់/,'ថ្នាក់');const m=s.match(/^ថ្នាក់(ទី[០-៩]\([^)]+\))៖\s*ទស្សន[កន]ិច្ច\s*([^(]*)\(?([^)]*)\)?/);return m?{cls:m[1],site:m[2].trim(),host:m[3].trim()}:{cls:'',site:s,host:''}};
+const dots=n=>'.'.repeat(n);
+Kit.app({key:'prey-ar-tosnakech-v1',title:'ទស្សនកិច្ចសិក្សា',icon:'🚌',short:'ទស្សនកិច្ចសិក្សា',noCls:1,
+  infoFields:['school','office','cluster','year','tn','tt','pt','pt2','place','lunar','date'],infoLabels:{tn:'ឈ្មោះអ្នករៀបចំ',tt:'តួនាទីអ្នករៀបចំ'},info:{tt:'នាយិការង',tn:'ញ៉ឹប សុខា'},
+  seed:()=>{let q='';const plan=SEED.tosna_plan.map(r=>{if(r[0])q=r[0];return {id:K.uid(),q,...parse(r[1]),date:'',tot:'',fem:'',done:false}});
+    return {info:{year:'២០២៥-២០២៦',lunar:'ថ្ងៃ ចន្ទ ១២រោច ខែ ទុតិយាសាឍ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០',date:'2026-08-10'},data:{
+      cfg:{head:SEED.tosna_head[0],sub:SEED.tosna_head[1],respA:'នាយកសាលា',respB:'គ្រូប្រចាំថ្នាក់',commune:'ឃុំខ្វាវ ស្រុកសំរោង ខេត្តតាកែវ'},plan,
+      let:{fromLoc:'ភូមិអង្គញ់ ឃុំខ្វាវ ស្រុកសំរោង ខេត្តតាកែវ',to:'លោកនាយកសាលាបឋមសិក្សាដំរីយកទឹក',toLoc:'ភូមិ ស្រែតាសុខ ឃុំជំរះពេន ស្រុកសំរោង ខេត្តតាកែវ',host:'សាលាបឋមសិក្សាដំរីយកទឹក',vdate:'2026-08-13',time:'ម៉ោង ៨:៣០ នាទីព្រឹក',
+        topic:'ស្តង់ដាសាលាគំរូ',reason:'ចង់ដកយកបទពិសោធន៍ការងារគ្រប់គ្រងដឹកនាំ ការអភិវឌ្ឍសាលារបស់លោកនាយក និងលោកគ្រូអ្នកគ្រូ។',hostSign:'នាយកសាលាដំរីយកទឹក',tot:26,fem:15,
+        result:'ស្តង់ដាទី ១ មាន ៥សូចនាករ និង១២សូចនាករង មានឯកសារ រូបភាព\nស្តង់ដាទី ២ មាន ៩ សូចនាករ និង ២៩ សូចនាករង មានឯកសារ រូបភាព\nស្តង់ដាទី ៣ មាន ៣ សូចនាករ និង ៥ សូចនាករង មានឯកសារ រូបភាព\nស្តង់ដាទី ៤ មាន ៦ សូចនាករ និង ២០ សូចនាករង មានឯកសារ រូបភាព\nស្តង់ដាទី ៥ មាន ៣ សូចនាករ និង ៥ សូចនាកររង មានឯកសារ រូបភាព',
+        end:'ការសង្កេតឯកសារបានបញ្ចប់នៅម៉ោងដប់មួយគត់ ក្រោមបរិយាកាសស្និទ្ធស្នាល ហើយទទួលយកបទពិសោធន៍ សម្រាប់យកទៅអនុវត្តនៅសាលា។'},
+      prog:{cls:'ទី៤(គ)',pick:''}}}},
+  sections:[
+    {k:'cfg',t:'form',l:'ផែនការ',fields:[{k:'head',l:'ចំណងជើងផែនការ',wide:1},{k:'sub',l:'ចំណងជើងរង',wide:1},{k:'respA',l:'អ្នកទទួលខុសត្រូវទី១'},{k:'respB',l:'អ្នកទទួលខុសត្រូវទី២'},{k:'commune',l:'ឃុំ ស្រុក ខេត្ត (កម្មវិធី)'}]},
+    {k:'plan',t:'list',l:'ផែនការទស្សនកិច្ចតាមត្រីមាស',add:'＋ បន្ថែមទស្សនកិច្ច',onNew:(r,c)=>{const p=c.data.plan.slice(-1)[0]||{};r.q=p.q||Q[0]},
+      fields:[{k:'q',l:'ត្រីមាស',ty:'sel',o:Q,w:'110px'},{k:'cls',l:'ថ្នាក់',w:'85px'},{k:'site',l:'ទីតាំង/ប្រធានបទ',w:'210px'},{k:'host',l:'ម្ចាស់ទីតាំង (ភូមិ)',w:'170px'},{k:'date',l:'កាលបរិច្ឆេទ',ty:'date',w:'135px'},
+        {k:'tot',l:'សិស្សចូលរួម',ty:'num',w:'70px'},{k:'fem',l:'ស្រី',ty:'num',w:'60px'},{k:'done',l:'បានធ្វើ',ty:'chk',w:'55px'}]},
+    {k:'let',t:'form',l:'លិខិតសុំ និងរបាយការណ៍ទស្សនកិច្ចសាលា',fields:[{k:'fromLoc',l:'ទីតាំងសាលាយើង',wide:1},{k:'to',l:'គោរពជូន'},{k:'toLoc',l:'ទីតាំងសាលាទទួល',wide:1},{k:'host',l:'សាលាទទួល'},{k:'vdate',l:'ថ្ងៃទស្សនកិច្ច',ty:'date'},{k:'time',l:'ម៉ោង'},
+      {k:'topic',l:'ប្រធានបទ'},{k:'hostSign',l:'អ្នកឯកភាព (ខាងសាលាទទួល)'},{k:'tot',l:'អ្នកចូលរួមសរុប',ty:'num'},{k:'fem',l:'ស្រី',ty:'num'},{k:'male',l:'ប្រុស',calc:o=>kh(Math.max(0,(+o.tot||0)-(+o.fem||0)))+' នាក់'},
+      {k:'reason',l:'មូលហេតុ',ty:'area',rows:2},{k:'result',l:'លទ្ធផល (មួយបន្ទាត់មួយចំណុច)',ty:'area',rows:5},{k:'end',l:'សេចក្តីបញ្ចប់',ty:'area',rows:2}]},
+    {k:'prog',t:'form',l:'កម្មវិធីទស្សនកិច្ច (សន្លឹកសួរសិស្ស)',fields:[{k:'cls',l:'ថ្នាក់ (ក្រប)'},{k:'pick',l:'ចេញតែទស្សនកិច្ចនៃថ្នាក់ (ទទេ = ទាំងអស់ដែលមានកាលបរិច្ឆេទ)'}]}],
+  tools:[{l:'🔄 បង្កើតត្រីមាសបន្ទាប់ (បង្វិលទីតាំង)',pri:1,run:(c)=>{const P=c.data.plan;const qs=Q.filter(q=>P.some(r=>r.q===q));const last=qs[qs.length-1]||Q[0];const qi=Q.indexOf(last);if(qi>=3){K.toast('មានគ្រប់ ៤ ត្រីមាសហើយ');return false}
+      const cur=P.filter(r=>r.q===last);const sites=cur.map(r=>({site:r.site,host:r.host}));cur.forEach((r,i)=>{const s=sites[(i+1)%sites.length];P.push({id:K.uid(),q:Q[qi+1],cls:r.cls,site:s.site,host:s.host,date:'',tot:'',fem:'',done:false})});K.toast('បានបង្កើត '+Q[qi+1]+' ('+kh(cur.length)+' ថ្នាក់)')}},
+    {l:'✓ ពិនិត្យថ្នាក់ទៅទីតាំងដដែលៗ',run:(c)=>{const m={};let d=[];c.data.plan.forEach(r=>{const k=r.cls+'|'+r.site;if(m[k])d.push(r.cls+' → '+r.site);m[k]=1});alert(d.length?'ថ្នាក់ទៅទីតាំងដដែលច្រើនដង៖\n'+d.join('\n'):'ល្អ! គ្មានថ្នាក់ណាទៅទីតាំងដដែលឡើយ ✓');return false}}],
+  calc:(c)=>{const P=c.data.plan;const done=P.filter(r=>r.done);const st=done.reduce((a,r)=>a+(+r.tot||0),0),sf=done.reduce((a,r)=>a+(+r.fem||0),0);const sites=[...new Set(P.map(r=>r.site))];
+    return {cards:[['ទស្សនកិច្ចតាមផែនការ',kh(P.length),kh(new Set(P.map(r=>r.cls)).size)+' ថ្នាក់ • '+kh(sites.length)+' ទីតាំង'],['បានអនុវត្ត',kh(done.length),K.pct(done.length,P.length)+' នៃផែនការ','#1f7a4a'],['សិស្សចូលរួម',kh(st)+' នាក់','ស្រី '+kh(sf),'#2b579a'],['នៅសល់',kh(P.length-done.length),'មិនទាន់ធ្វើ','#b8322b']],
+      html:'<div class="g2">'+K.bars('📅 តាមត្រីមាស (បានធ្វើ/ផែនការ)',Q.map(q=>[q,P.filter(r=>r.q===q).length]),v=>kh(v))+K.bars('📍 ទីតាំងប្រើញឹកញាប់',sites.map(s=>[s,P.filter(r=>r.site===s).length]).sort((a,b)=>b[1]-a[1]))+'</div>'+
+        K.table('📋 ការអនុវត្តតាមត្រីមាស',['ត្រីមាស','ផែនការ','បានធ្វើ','%','សិស្ស','ស្រី'],Q.map(q=>{const A=P.filter(r=>r.q===q),D=A.filter(r=>r.done);return [q,kh(A.length),kh(D.length),K.pct(D.length,A.length),kh(D.reduce((a,r)=>a+(+r.tot||0),0)),kh(D.reduce((a,r)=>a+(+r.fem||0),0))]}))}},
+  docs:[{id:'plan',l:'ផែនការទស្សនកិច្ចសិក្សា',sheet:'ផែនការ',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,G=c.data.cfg;const rows=[];
+      Q.forEach(q=>{const A=c.data.plan.filter(r=>r.q===q);A.forEach((r,i)=>rows.push([...(i?[]:[{x:q,rs:A.length,f:'m'}]),{x:'ថ្នាក់'+r.cls+'៖ ទស្សនកិច្ច '+r.site+(r.host?' ('+r.host+')':'')+(r.date?' • '+K.fmtD(r.date):''),al:'l'},...(i?[]:[{x:G.respA+'\n'+G.respB,rs:A.length}])]))});
+      return [...K.hdr(I,{office:1,cluster:1}),K.title(G.head+'\n'+G.sub),{t:'tbl',w:[2,8,2.4],hf:'m',f:'b',sz:10.5,rh:19,head:[['ត្រីមាស','សកម្មភាព','អ្នកទទួលខុសត្រូវ']],rows},K.signStd(I)]}},
+    {id:'letter',l:'លិខិតសុំអនុញ្ញាតធ្វើទស្សនកិច្ច',sheet:'លិខិតសុំ',m:[1.5,1.5,1.5,2],build:c=>{const I=c.info,L=c.data.let;
+      return [{t:'motto',mb:2},{t:'p',x:I.school,f:'m',sz:11},K.title('លិខិតសុំអនុញ្ញាតធ្វើទស្សនកិច្ចសិក្សា',{mt:8}),
+        {t:'p',x:'នាយក'+I.school+' ស្ថិតនៅ'+L.fromLoc+'។',f:'b',sz:12,al:'c'},{t:'p',x:'សូមគោរពជូន',f:'m',sz:12,al:'c',mt:4},{t:'p',x:L.to+' ដែលស្ថិតនៅក្នុង'+L.toLoc+'។',f:'b',sz:12,al:'c'},
+        {t:'p',x:'កម្មវត្ថុ៖ សំណើសុំធ្វើទស្សនកិច្ចសិក្សា'+(L.topic?'ស្តីពី '+L.topic+' ':'')+'នៅ'+L.host+' '+K.dateKh(L.vdate)+'។',f:'b',sz:12,mt:8,lh:1.9},
+        {t:'p',x:'មូលហេតុ៖ '+L.reason,f:'b',sz:12,lh:1.9},{t:'p',x:'អាស្រ័យដូចបានគោរពជូន និងកម្មវត្ថុខាងលើ សូមលោកនាយកមេត្តាអនុញ្ញាតឱ្យគណៈប្រតិភូសាលាយើងខ្ញុំ ចំនួន '+kh(L.tot)+' នាក់ (ស្រី '+kh(L.fem)+' នាក់) បានមកធ្វើទស្សនកិច្ចសិក្សានៅសាលារបស់លោកនាយកដោយអនុគ្រោះ។',f:'b',sz:12,lh:1.9,ind:1,al:'j'},
+        {t:'p',x:'សូមលោកនាយក មេត្តាទទួលនូវការគោរពដ៏ខ្ពង់ខ្ពស់អំពីយើងខ្ញុំ។',f:'b',sz:12,ind:1},
+        {t:'sign',mt:10,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},I.pt||'បានឃើញនិងឯកភាព',{x:L.hostSign,f:'m'}],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},I.tt,{x:I.tn,gap:36}]]}]}},
+    {id:'report',l:'របាយការណ៍ទស្សនកិច្ចសិក្សា',sheet:'របាយការណ៍',m:[1.5,1.5,1.5,2],build:c=>{const I=c.info,L=c.data.let;const male=Math.max(0,(+L.tot||0)-(+L.fem||0));
+      return [{t:'motto',mb:2},{t:'p',x:I.school,f:'m',sz:11},K.title('របាយការណ៍ស្តីពីទស្សនកិច្ចសិក្សា'+(L.topic?' '+L.topic:''),{mt:8}),
+        {t:'p',x:K.dateKh(L.vdate)+' '+L.time+' នៅ'+L.host+' បានទទួលលោកគ្រូអ្នកគ្រូមកពី'+I.school+' ដឹកនាំដោយ '+I.tt+' '+I.tn+' និងសហការី សរុបចំនួន '+kh(L.tot)+' នាក់ ក្នុងនោះស្រីចំនួន '+kh(L.fem)+' នាក់ និងប្រុស '+kh(male)+' នាក់ ដើម្បីសង្កេត'+(L.topic||'')+' ដែលទទួលបានលទ្ធផលដូចខាងក្រោម៖',f:'b',sz:12,lh:1.9,ind:1,al:'j'},
+        ...String(L.result||'').split('\n').filter(Boolean).map(x=>({t:'p',x:'• '+x,f:'b',sz:12,lh:1.8,ml:0.5})),{t:'p',x:L.end,f:'b',sz:12,lh:1.9,ind:1,al:'j',mt:4},
+        {t:'sign',mt:10,w:[1,1.2],cols:[[{x:'',f:'b'},{x:'',f:'b'},I.pt||'បានឃើញនិងឯកភាព',I.pt2],[{x:I.lunar||'',f:'b',sz:10.5},{x:K.dateLine(I),f:'b',sz:10.5},'អ្នកធ្វើរបាយការណ៍',{x:I.tn,gap:36}]]}]}},
+    {id:'prog',l:'កម្មវិធីទស្សនកិច្ច (សន្លឹកសួរ) + ក្រប',sheet:'កម្មវិធី',on:false,m:[1.5,1.5,1.5,2],build:c=>{const I=c.info,G=c.data.cfg,P=c.data.prog;
+      const list=c.data.plan.filter(r=>P.pick?r.cls===P.pick:r.date);const out=[...K.cover({...I,cls:P.cls},{lines:[{x:'ទស្សនកិច្ចសិក្សា',sz:24},{x:'ថ្នាក់'+P.cls,sz:18}]})];
+      (list.length?list:[{site:'',host:'',date:'',cls:P.cls}]).forEach(r=>{out.push({t:'pb'},{t:'motto',mb:2},{t:'p',x:I.school,f:'m',sz:11},K.title('កម្មវិធីទស្សនកិច្ចសិក្សា ('+(r.site||'ប្រធានបទ')+')',{mt:6}),
+        {t:'p',x:'១. បង្ហាញកាលបរិច្ឆេទ៖ '+(r.date?K.dateKh(r.date):'ថ្ងៃទី'+dots(10)+'ខែ'+dots(8)+'ឆ្នាំ'+dots(8)),f:'b',sz:12,lh:1.9},{t:'p',x:'២. ទីតាំងត្រូវចុះ៖ '+(r.host||'ភូមិ'+dots(30))+' '+G.commune,f:'b',sz:12,lh:1.9},
+        {t:'p',x:'៣. បង្ហាញឈ្មោះ ឬអង្គភាព ទៅកាន់ម្ចាស់កសិដ្ឋាន',f:'b',sz:12,lh:1.9},{t:'p',x:'៤. បង្ហាញពីគោលបំណងដែលត្រូវសម្ភាសន៍ ឬសាកសួរព័ត៌មាន',f:'b',sz:12,lh:1.9},
+        ...QS.flatMap(q=>[{t:'p',x:q+dots(Math.max(10,95-q.length)),f:'b',sz:11.5,lh:1.9,ml:0.4},{t:'p',x:dots(118),f:'b',sz:11.5,lh:1.9,ml:0.4}]))});
+      return out}}]});
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>សិស្សមានវិបត្តិផ្លូវចិត្ត | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/5e-kit.css">
+</head>
+<body>
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script src="../lib/5e-kit.js"></script>
+<script>
+"use strict";
+addEventListener('DOMContentLoaded',()=>{
+const K=Kit,kh=K.kh,esc=K.esc,KM=K.KM;
+const SEED={"vibat": [["ខុន សុម៉ាលី", "ស", 0], ["ខុន ដារីយ៉ា", "ស", 0], ["ខុម គីមឈៀង", "ប", 0], ["ខេមរ៉ា​ តារាសុម៉ាលី", "ស", 0], ["គង់ សុវណ្ណវណ្ណៈ", "ប", 0], ["ឃឺន បញ្ញាបុត្រ", "ប", 0], ["ឃឺន សុខលាប", "ស", 0], ["ង៉ែត ម៉ានិត", "ប", 0], ["ឆន មុនីរាជ", "ប", 0], ["ឆិល មករា", "ស", 0], ["ឆុំ លីហុង", "ប", 0], ["ឌុល រក្សា", "ស", 0], ["ណាត វណ្ណាចត្រាវុធ", "ប", 0], ["ណាត វណ្ណាមុន្នីរីន", "ស", 0], ["ណុប វុត្ថា", "ប", 0], ["ណុប សារីលីមប៉", "ប", 0], ["តាប់ សូដានីតា", "ស", 0], ["តុន ផានិត", "ប", 0], ["តុន រតនា", "ប", 0], ["តេម ទិព្វត្រា", "ប", 0], ["ថុល ធារិទ្ធ", "ប", 0], ["និត សុវណ្ណ", "ប", 0], ["នៅ វីលីន", "ប", 0], ["ប៊ុនរ៉ុង រតនៈ", "ប", 0], ["ផេង គន្ធហ្វេម", "ប", 0], ["មិ ចិត្រា", "ប", 0], ["មឿន ពន្លឺ", "ប", 0], ["យ៉ន ចាន់ថា", "ប", 0], ["យ៉ន វណ្ណារ៉ា", "ប", 0], ["យ៉ុង ធីរិកា", "ស", 0], ["រស្មី បេឡា", "ស", 0], ["រឹម គឹមឈីង", "ប", 0], ["លី រតនៈ", "ប", 0], ["សុគន្ធា ដារ៉ូ", "ប", 0], ["សុនសុខា មុន្នីយាតី", "ស", 0], ["សួង សំអូន", "ប", 0], ["ហាក់ សុនេត្រ្តា", "ស", 0], ["ហុក ណៃហៀក", "ស", 0], ["ហុង សុខអាន", "ប", 0], ["ហួន ម៉ាជីង", "ប", 0], ["ហេវ សុបញ្ញា", "ប", 0], ["ឡេង សេរីទេពី", "ស", 0], ["អូន វិសាល", "ប", 0]]};
+const ST=['គ្មានហិង្សា','ហិង្សា','វិបត្តិផ្លូវចិត្ត'];
+Kit.app({key:'prey-ar-vibat-v1',title:'សិស្សមានវិបត្តិផ្លូវចិត្ត',icon:'💚',short:'បញ្ជីសិស្សករណីហិង្សា ឬវិបត្តិផ្លូវចិត្ត',
+  infoFields:['school','cls','year','tn','tt','pt','pt2','place','lunar','date'],
+  seed:()=>({info:{cls:'ទី១(ខ)',lunar:'ថ្ងៃចន្ទ ៨រោច ខែជេស្ឋ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០',date:'2026-06-08'},data:{stu:SEED.vibat.map(([n,s,st])=>({id:K.uid(),n,s,st:ST[st],note:'',act:''}))}}),
+  sections:[{k:'stu',t:'list',l:'បញ្ជីសិស្ស',add:'＋ បន្ថែមសិស្ស',roster:{n:'n',s:'s'},sort:'n',
+    fields:[{k:'n',l:'គោត្តនាម~នាម',w:'170px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ប',sex:1,w:'60px'},{k:'st',l:'ស្ថានភាព',ty:'sel',o:ST,def:ST[0],w:'140px'},
+      {k:'note',l:'ផ្សេងៗ / សេចក្ដីលម្អិត',w:'160px'},{k:'act',l:'វិធានការតាមដាន',w:'160px'}],
+    foot:c=>{const S=c.data.stu;return 'បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី '+kh(S.length)+' នាក់ ស្រី '+kh(S.filter(r=>r.s==='ស').length)+' នាក់ • ហិង្សា '+kh(S.filter(r=>r.st===ST[1]).length)+' • វិបត្តិផ្លូវចិត្ត '+kh(S.filter(r=>r.st===ST[2]).length)}}],
+  calc:(c)=>{const S=c.data.stu;const cnt=st=>S.filter(r=>r.st===st).length,cf=st=>S.filter(r=>r.st===st&&r.s==='ស').length;const cases=S.filter(r=>r.st!==ST[0]);
+    return {cards:[['សិស្សសរុប',kh(S.length)+' នាក់','ស្រី '+kh(S.filter(r=>r.s==='ស').length)],['គ្មានហិង្សា',kh(cnt(ST[0])),K.pct(cnt(ST[0]),S.length)+' • ស្រី '+kh(cf(ST[0])),'#1f7a4a'],['ហិង្សា',kh(cnt(ST[1])),K.pct(cnt(ST[1]),S.length)+' • ស្រី '+kh(cf(ST[1])),'#b8322b'],['វិបត្តិផ្លូវចិត្ត',kh(cnt(ST[2])),K.pct(cnt(ST[2]),S.length)+' • ស្រី '+kh(cf(ST[2])),'#7d2b91']],
+      html:'<div class="g2">'+K.bars('📊 ស្ថានភាពសិស្ស',ST.map((s,i)=>[s,cnt(s),['#1f7a4a','#b8322b','#7d2b91'][i]]))+K.bars('👧 ស្រី',ST.map((s,i)=>[s,cf(s),['#1f7a4a','#b8322b','#7d2b91'][i]]))+'</div>'+
+        K.table('🔎 ករណីត្រូវតាមដាន ('+kh(cases.length)+')',['ល.រ','ឈ្មោះ','ភេទ','ស្ថានភាព','លម្អិត','វិធានការ'],cases.map((r,i)=>[kh(i+1),esc(r.n),r.s,r.st,esc(r.note),esc(r.act)]))}},
+  docs:[{id:'list',l:'បញ្ជីឈ្មោះសិស្សករណីហិង្សា ឬវិបត្តិផ្លូវចិត្ត',sheet:'បញ្ជីឈ្មោះ',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,S=c.data.stu;const ck=(r,i)=>r.st===ST[i]?{x:'√',f:'b',sz:12}:'';
+    return [...K.hdr(I,{cls:1}),K.title('បញ្ជីឈ្មោះសិស្សករណីហិង្សា ឬវិបត្តិផ្លូវចិត្ត'),
+      {t:'tbl',w:[1.1,4,1.2,2.2,1.8,2.6,2.4],hf:'m',hsz:10.5,f:'s',sz:10.5,rh:19,head:[['ល.រ','គោត្តនាម~នាម','ភេទ','គ្មានហិង្សា','ហិង្សា','វិបត្តិផ្លូវចិត្ត','ផ្សេងៗ']],
+       rows:[...S.map((r,i)=>[kh(i+1),{x:r.n,al:'l'},r.s,ck(r,0),ck(r,1),ck(r,2),r.note||'']),[{x:'សរុប',cs:3,f:'m'},{x:kh(S.filter(r=>r.st===ST[0]).length),f:'m'},{x:kh(S.filter(r=>r.st===ST[1]).length),f:'m'},{x:kh(S.filter(r=>r.st===ST[2]).length),f:'m'},'']]},
+      {t:'p',x:'បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី '+kh(S.length)+' នាក់ ស្រី '+kh(S.filter(r=>r.s==='ស').length)+' នាក់ ។',f:'s',sz:11,mt:6},K.signStd(I,{mt:6})]}}]});
+
+});
+</script>
+</body>
+</html>
