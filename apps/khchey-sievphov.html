@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../assets/icon-128.png" type="image/png">
+<title>បញ្ជីសិស្សខ្ចីសៀវភៅរឿងនិទាន | សាលាបឋមសិក្សាព្រៃអារ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10281f;--forest:#0f3d2e;--forest2:#165a43;--leaf:#2f8f5b;
+  --gold:#e0b04a;--gold2:#f6d77e;--cream:#fbf6e9;--paper:#fffdf6;
+  --mu:#5d6b63;--bd:#e6dfc8;--sky:#dff1ea;--red:#c0392b;--amber:#b7791f;
+  --shadow:0 12px 32px rgba(15,61,46,.12);
+  --f-siem:'Khmer OS Siemreap','Siemreap','Kantumruy Pro',sans-serif;
+  --f-batt:'Khmer OS Battambang','Battambang','Kantumruy Pro',sans-serif;
+  --f-moul:'Khmer OS Muol Light','Kh Muol','Moul',serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ===== TOP BAR ===== */
+.top{position:sticky;top:0;z-index:30;color:#fff;
+  background:radial-gradient(600px 200px at 90% -40%,rgba(246,215,126,.3),transparent 60%),linear-gradient(160deg,var(--forest),var(--forest2));
+  box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.2)}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand h1{margin:0;font:400 clamp(14px,2vw,18px)/1.6 'Moul',serif;color:var(--gold2)}
+.brand small{display:block;color:#cfe8dc;font-size:12.5px}
+.saved{font-size:12px;color:#cfe8dc;white-space:nowrap}
+.xbar{display:flex;gap:8px;flex-wrap:wrap}
+.xb{border:0;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;min-height:40px;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .15s,filter .15s}
+.xb:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.xb:disabled{opacity:.6;cursor:wait}
+.x-xl{background:#1f7a4a;color:#fff}.x-wd{background:#2b579a;color:#fff}.x-pdf{background:#b8322b;color:#fff}.x-pr{background:var(--gold);color:#3b2a05}
+.xb svg{width:16px;height:16px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.card{background:var(--paper);border:1px solid var(--bd);border-radius:16px;box-shadow:0 2px 10px rgba(15,61,46,.05)}
+
+/* ===== CONTEXT BAR ===== */
+.ctx{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mu)}
+.fld input,.fld select,.fld textarea{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 10px;font-size:14.5px;color:var(--ink);min-height:40px;outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,176,74,.25)}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--gold);background:#fffaf0}
+.btn.pri{background:var(--forest2);border-color:var(--forest2);color:#fff}
+.btn.pri:hover{background:var(--forest)}
+.btn.dng{color:var(--red)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.sp{flex:1}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.st{background:var(--paper);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.st::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--leaf))}
+.st span{font-size:12.5px;color:var(--mu);display:block}
+.st b{display:block;font:400 21px/1.6 'Moul',serif;color:var(--c,var(--forest2))}
+.st small{display:block;font-size:12px;color:var(--mu)}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:#efe8d3;border-radius:14px;margin-bottom:14px;scrollbar-width:none}
+.tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:10px;padding:9px 16px;font-weight:600;color:var(--mu);white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest);box-shadow:0 2px 8px rgba(15,61,46,.1)}
+.pane{display:none}.pane.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* ===== TOOLS ===== */
+details.tool{margin-bottom:12px}
+details.tool summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--forest);list-style:none;display:flex;align-items:center;gap:8px}
+details.tool summary::before{content:"▸";transition:transform .2s;color:var(--gold)}
+details.tool[open] summary::before{transform:rotate(90deg)}
+.tool-body{padding:0 16px 16px;display:grid;gap:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.trow{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;font-size:13px;background:#fbf8ee;border:1px dashed var(--bd);border-radius:10px;padding:8px}
+.trow input{border:1px solid var(--bd);border-radius:8px;padding:5px 6px;font-size:13px;background:#fff}
+.hint{font-size:12.5px;color:var(--mu)}
+.box{border:1px solid var(--bd);border-radius:12px;padding:12px;background:#fff}
+.box h4{margin:0 0 8px;font-size:14.5px;color:var(--forest)}
+
+/* ===== ENTRY LIST ===== */
+.lhead{display:grid;grid-template-columns:270px 1fr;gap:0;padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--forest);background:#efe8d3;border-radius:12px 12px 0 0;border:1px solid var(--bd)}
+.lhead .r{display:grid;grid-template-columns:28px 150px 150px 1fr 120px;gap:8px}
+.stu{display:grid;grid-template-columns:270px 1fr;border:1px solid var(--bd);border-top:0;background:var(--paper);transition:background .2s}
+.stu:last-child{border-radius:0 0 12px 12px}
+.stu:hover{background:#fffaf0}
+.sh{padding:10px 12px;display:grid;grid-template-columns:34px 1fr 62px;gap:6px;align-content:start;border-right:1px solid var(--bd)}
+.no{width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--forest2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.sh input,.sh select{border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;font-weight:600;font-size:15px;outline:none;width:100%}
+.sh input:hover,.sh select:hover{border-color:var(--bd)}
+.sh input:focus,.sh select:focus{border-color:var(--gold);background:#fff}
+.sh .meta{grid-column:2/4;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu)}
+.sh .acts{margin-left:auto;display:flex;gap:2px;opacity:.45;transition:opacity .2s}
+.stu:hover .acts,.stu:focus-within .acts{opacity:1}
+.ico{border:0;background:transparent;border-radius:6px;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;color:var(--mu)}
+.ico:hover{background:var(--sky);color:var(--forest)}
+.ico.del:hover{background:#fde8e6;color:var(--red)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-ok{background:#dcf3e5;color:#1d6b40}.p-on{background:#fdf1d6;color:#8a6516}.p-late{background:#fde3df;color:#a23223}.p-err{background:#f3e1f7;color:#7d2b91}.p-no{background:#eee;color:#888}
+.slots{display:grid}
+.sl{display:grid;grid-template-columns:28px 150px 150px 1fr 120px;gap:8px;padding:5px 12px;align-items:center;border-bottom:1px dashed #ece5cf}
+.sl:last-child{border-bottom:0}
+.sl .k{font-size:12px;color:var(--mu);text-align:center}
+.sl input{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 8px;font-size:14px;width:100%;outline:none;min-height:34px}
+.sl input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,176,74,.2)}
+.sl input[type=date]{font-size:13.5px}
+.sl .st2{text-align:right}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+
+@media(max-width:900px){
+  .lhead{display:none}
+  .stu{grid-template-columns:1fr;border-radius:14px!important;border-top:1px solid var(--bd);margin-bottom:10px}
+  .sh{border-right:0;border-bottom:1px solid var(--bd)}
+  .sl{grid-template-columns:22px 1fr 1fr;grid-template-areas:"k b r" "k t t" "k s s";row-gap:6px;padding:8px 10px}
+  .sl .k{grid-area:k}.sl .fb{grid-area:b}.sl .fr{grid-area:r}.sl .ft{grid-area:t}.sl .st2{grid-area:s;text-align:left}
+  .sh .acts{opacity:1}
+}
+
+/* ===== TABLES (stats) ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left}
+.tbl th{background:#efe8d3;color:var(--forest);font-weight:700;font-size:13px;position:sticky;top:0}
+.tbl td.n,.tbl th.n{text-align:center}
+.tscroll{overflow:auto;max-height:520px;border:1px solid var(--bd);border-radius:12px;background:#fff}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 2fr 34px;gap:8px;align-items:center;font-size:13px}
+.bar .tr{height:12px;border-radius:6px;background:#efe8d3;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+.bar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== PREVIEW / PAGES ===== */
+.pv{background:#d9d4c3;border-radius:14px;padding:16px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pv .page{box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#stage{position:fixed;left:-10000px;top:0;pointer-events:none}
+.page{width:210mm;height:297mm;background:#fff;padding:0.75in 0.7in;color:#000;position:relative;overflow:hidden}
+.pin{height:100%;overflow:hidden}
+.d-h1{font:11pt/1.75 var(--f-moul);text-align:center}
+.d-sch{font:12pt/1.8 var(--f-siem);margin-top:2pt}
+.d-tt{font:12pt/1.75 var(--f-batt);text-align:center}
+.d-mo{font:12pt/1.9 var(--f-batt);text-align:center;margin-bottom:3pt}
+.dt{width:100%;border-collapse:collapse;table-layout:fixed;font:11pt/1.35 var(--f-siem)}
+.dt th,.dt td{border:.75pt solid #000;padding:1pt 4pt;height:22.8pt;vertical-align:middle}
+.dt th{font-weight:700;text-align:center}
+.dt td.c{text-align:center}
+.dt tr.blank td{height:14pt}
+.d-foot{font:11pt/1.8 var(--f-siem);margin-top:12pt}
+.d-sign{display:grid;grid-template-columns:1fr 1fr;margin-top:4pt;font:11pt/2 var(--f-moul);text-align:center}
+.d-sign .nm{font-family:var(--f-siem);font-size:11.5pt;margin-top:30pt}
+.d-sign .r{font-size:12pt}
+
+/* ===== MISC ===== */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--forest);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .3s;z-index:90;font-size:14px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.busy{position:fixed;inset:0;background:rgba(15,61,46,.45);backdrop-filter:blur(2px);display:none;place-items:center;z-index:80;color:#fff;font-weight:600}
+.busy.on{display:grid}
+.busy div{background:var(--forest);padding:18px 26px;border-radius:14px;display:flex;gap:12px;align-items:center}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.3);border-top-color:var(--gold2);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.warn{background:#fff5e0;border:1px solid #f0d79c;color:#7a5a12;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
+.warn.on{display:block}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;color:var(--mu);font-size:13.5px;cursor:pointer;transition:.2s}
+.drop:hover,.drop.ov{border-color:var(--gold);background:#fffaf0;color:var(--forest)}
+
+@media(max-width:640px){
+  .top-in{gap:8px}.brand small{display:none}.saved{display:none}
+  .xbar{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .xb{justify-content:center;padding:8px 6px;font-size:13px}
+  .wrap{padding:12px 10px}
+  .ctx .fld{flex:1 1 140px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st{padding:8px 12px}.st b{font-size:17px}.st small{font-size:11px}
+}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#stage){display:none!important}
+  #stage{position:static;left:auto}
+  #stage .page{page-break-after:always;break-after:page;box-shadow:none}
+  #stage .page:last-child{page-break-after:auto;break-after:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="../index.html">← ទំព័រដើម</a>
+    <div class="brand">
+      <img src="../assets/icon-128.png" alt="">
+      <div><h1>បញ្ជីសិស្សខ្ចីសៀវភៅរឿងនិទាន</h1><small id="subT"></small></div>
+    </div>
+    <span class="saved" id="saved">✓ បានរក្សាទុក</span>
+    <div class="xbar">
+      <button class="xb x-xl" id="bXl" title="នាំចេញ Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Excel</button>
+      <button class="xb x-wd" id="bWd" title="នាំចេញ Word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8l2 8 3-6 3 6 2-8"/></svg>Word</button>
+      <button class="xb x-pdf" id="bPdf" title="នាំចេញ PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF</button>
+      <button class="xb x-pr" id="bPr" title="បោះពុម្ព"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>បោះពុម្ព</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="card ctx">
+    <label class="fld">ថ្នាក់<select id="cSel"></select></label>
+    <label class="fld">ខែ<select id="mSel"></select></label>
+    <label class="fld">ឆ្នាំ (គ.ស)<select id="ySel"></select></label>
+    <button class="btn" id="bNewCls">＋ ថ្នាក់ថ្មី</button>
+    <span class="sp"></span>
+    <label class="btn" style="cursor:pointer">📥 នាំចូល Excel<input type="file" id="fImp" accept=".xlsx" hidden></label>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-t="entry" class="on">📝 បញ្ជីខ្ចី-សង</button>
+    <button data-t="stats">📊 គណនា & ស្ថិតិ</button>
+    <button data-t="books">📚 សៀវភៅ</button>
+    <button data-t="set">⚙️ ព័ត៌មានឯកសារ</button>
+    <button data-t="pv">👁️ មើលមុនបោះពុម្ព</button>
+  </nav>
+
+  <!-- ENTRY -->
+  <section class="pane on" id="p-entry">
+    <details class="card tool">
+      <summary>⚡ ឧបករណ៍បញ្ចូលរហ័ស</summary>
+      <div class="tool-body">
+        <div class="box">
+          <h4>📅 កំណត់ថ្ងៃខ្ចី-សង រួមសម្រាប់សិស្សទាំងអស់</h4>
+          <div class="tgrid" id="bulkDates"></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <label class="chk"><input type="checkbox" id="bdOver"> សរសេរជាន់លើថ្ងៃដែលមានរួច</label>
+            <button class="btn pri sm" id="bApplyDates">អនុវត្តថ្ងៃ</button>
+          </div>
+        </div>
+        <div class="box">
+          <h4>🔄 បែងចែកសៀវភៅស្វ័យប្រវត្តិ (វេនគ្នាតាមក្រុម)</h4>
+          <div class="hint">សិស្សត្រូវបានចែកជាក្រុមៗ (តាមចំនួនដងខ្ចី) ហើយក្រុមនីមួយៗទទួលសៀវភៅមួយឈុត ដោយប្ដូរវេនគ្នា ដូច្នេះសិស្សម្នាក់ៗបានអានគ្រប់ក្បាល ហើយគ្មានសិស្សពីរនាក់ខ្ចីក្បាលដូចគ្នាក្នុងពេលតែមួយ (ប្រើបញ្ជីក្នុងផ្ទាំង «សៀវភៅ»)។</div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <label class="chk"><input type="checkbox" id="asOver"> សរសេរជាន់លើឈ្មោះសៀវភៅដែលមានរួច</label>
+            <button class="btn pri sm" id="bAuto">បែងចែកឥឡូវ</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="bCopyPrev">📋 ចម្លងសៀវភៅពីខែមុន</button>
+          <button class="btn sm dng" id="bClearMonth">🧹 សម្អាតទិន្នន័យខែនេះ</button>
+        </div>
+      </div>
+    </details>
+    <div class="warn" id="impWarn"></div>
+    <div class="lhead"><div>ល.រ • ឈ្មោះសិស្ស • ភេទ</div><div class="r"><span>#</span><span>ថ្ងៃខែឆ្នាំខ្ចី</span><span>ថ្ងៃខែឆ្នាំសង</span><span>ឈ្មោះសៀវភៅ</span><span style="text-align:right">ស្ថានភាព</span></div></div>
+    <div id="list"></div>
+    <div class="addbar">
+      <button class="btn pri" id="bAdd">＋ បន្ថែមសិស្ស</button>
+      <button class="btn" id="bSort">🔤 តម្រៀបតាមឈ្មោះ</button>
+      <button class="btn" id="bBulk">📋 បិទភ្ជាប់បញ្ជីឈ្មោះ</button>
+    </div>
+    <div class="card" id="bulkBox" style="display:none;margin-top:12px;padding:14px">
+      <label class="fld">បិទភ្ជាប់ឈ្មោះ (មួយបន្ទាត់មួយនាក់ — «ឈ្មោះ [Tab] ភេទ» ឧ. ចាន់ ស្រីល័ក្ខ	ស)
+        <textarea id="bulkTxt" rows="6"></textarea></label>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri sm" id="bBulkAdd">បន្ថែមទៅបញ្ជី</button><button class="btn sm" id="bBulkX">បិទ</button></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="pane" id="p-stats">
+    <div class="g2">
+      <div class="card" style="padding:14px"><h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">🏆 សៀវភៅដែលខ្ចីច្រើនជាងគេ (ខែនេះ)</h3><div class="bars" id="topBooks"></div></div>
+      <div class="card" style="padding:14px"><h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">📈 ចំនួនខ្ចីតាមខែ (ថ្នាក់នេះ)</h3><div class="bars" id="byMonth"></div></div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:14px">
+      <h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">⏰ សៀវភៅមិនទាន់សង / សងយឺត</h3>
+      <div id="lateList"></div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:14px">
+      <h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">👧👦 លទ្ធផលតាមសិស្សម្នាក់ៗ</h3>
+      <div class="tscroll"><table class="tbl" id="perStu"></table></div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="pane" id="p-books">
+    <div class="g2">
+      <div class="card" style="padding:14px">
+        <h3 style="margin:0 0 6px;color:var(--forest);font-size:16px">📚 បញ្ជីសៀវភៅរឿងនិទាន</h3>
+        <div class="hint" style="margin-bottom:8px">មួយបន្ទាត់មួយក្បាល — ប្រើសម្រាប់ជ្រើសរើសរហ័ស និងបែងចែកស្វ័យប្រវត្តិ (លំដាប់មានន័យ៖ ក្រុមទី១ ប្រើក្បាល ១-៤ ក្រុមទី២ ប្រើក្បាល ៥-៨ ...)។</div>
+        <textarea id="bookTxt" rows="16" style="width:100%;border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:14.5px;line-height:1.8"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn pri sm" id="bBookSave">រក្សាទុកបញ្ជី</button><button class="btn sm" id="bBookFromData">ទាញពីទិន្នន័យដែលមាន</button><span class="hint" id="bookCnt"></span></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <h3 style="margin:0 0 10px;color:var(--forest);font-size:16px">📊 ស្ថិតិសៀវភៅ (គ្រប់ខែ)</h3>
+        <div class="tscroll"><table class="tbl" id="bookStat"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="pane" id="p-set">
+    <div class="card" style="padding:16px">
+      <div class="g2">
+        <label class="fld">ឈ្មោះសាលា<input id="sSchool"></label>
+        <label class="fld">ថ្នាក់ (ឧ. ទី ៤ (ក))<input id="sCls"></label>
+        <label class="fld">ឆ្នាំសិក្សា (ឧ. ២០២៥ - ២០២៦)<input id="sYear"></label>
+        <label class="fld">ចំនួនដងខ្ចីក្នុងមួយខែ (ជួរ/សិស្ស)<select id="sSlots"></select></label>
+        <label class="fld">រយៈពេលខ្ចីអតិបរមា (ថ្ងៃ) — លើសនេះចាត់ទុកថា «ហួសកំណត់»<input id="sDue" type="number" min="1" max="60"></label>
+        <label class="fld">ទម្រង់លេខកាលបរិច្ឆេទ<select id="sDig"><option value="latin">12/12/2025</option><option value="khmer">១២/១២/២០២៥</option></select></label>
+        <label class="fld">តួនាទីខាងឆ្វេង<input id="sPT"></label>
+        <label class="fld">ឈ្មោះនាយក (ទុកទទេបាន)<input id="sPN"></label>
+        <label class="fld">តួនាទីខាងស្ដាំ<input id="sTT"></label>
+        <label class="fld">ឈ្មោះគ្រូប្រចាំថ្នាក់<input id="sTN"></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--bd);padding-top:14px">
+        <button class="btn" id="bBackup">💾 បម្រុងទុក (JSON)</button>
+        <label class="btn" style="cursor:pointer">♻️ ស្ដារពីឯកសារបម្រុង<input type="file" id="fRestore" accept=".json" hidden></label>
+        <button class="btn dng" id="bDelCls">🗑 លុបថ្នាក់នេះ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="pane" id="p-pv">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <span class="hint">ទម្រង់ A4 បញ្ឈរ — ដូចឯកសារដែលនឹងនាំចេញ PDF / បោះពុម្ព</span><span class="sp"></span>
+      <span class="hint" id="pgCnt"></span>
+    </div>
+    <div class="pv" id="pv"></div>
+  </section>
+</div>
+
+<div id="stage"></div>
+<datalist id="dlBooks"></datalist>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy"><div><span class="spin"></span><span id="busyT">កំពុងរៀបចំ...</span></div></div>
+
+<script src="../lib/exceljs.min.js" defer></script>
+<script src="../lib/docx.umd.js" defer></script>
+<script src="../lib/html2canvas.min.js" defer></script>
+<script src="../lib/jspdf.umd.min.js" defer></script>
+<script>
+"use strict";
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const KD='០១២៣៤៥៦៧៨៩',kh=n=>String(n).replace(/\d/g,d=>KD[d]);
+const unkh=s=>String(s).replace(/[០-៩]/g,c=>KD.indexOf(c));
+const KM=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const DAY=864e5;
+const toD=iso=>{if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const todayUTC=()=>{const t=new Date();return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())};
+let tt;function toast(m,ms=2600){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
+function busy(on,txt){$('busy').classList.toggle('on',!!on);if(txt)$('busyT').textContent=txt}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const safeName=s=>String(s).replace(/[^\p{L}\p{M}\p{N}_\-]/gu,'');
+
+/* ================= DATA ================= */
+const SEED=[{"n":"ឃុន ស្រីមាស","s":"ស","b":["ដំរីស","តាចាស់និងប្រពន្ធក្មេង","តាជូជក","តាភោគនិងក្មេងវត្ត"]},{"n":"ឃៀង ស្រីណេ","s":"ស","b":["តាចាស់និងប្រពន្ធក្មេង","ដំរីស","តាភោគនិងក្មេងវត្ត","តាជូជក"]},{"n":"ចូច បូនី","s":"ប","b":["តាភោគនិងក្មេងវត្ត","តាជូជក","ដំរីស","តាចាស់និងប្រពន្ធក្មេង"]},{"n":"ចេន លីហៀង","s":"ស","b":["តាជូជក","តាភោគនិងក្មេងវត្ត","តាចាស់និងប្រពន្ធក្មេង","ដំរីស"]},{"n":"ឆាំ នីតា","s":"ស","b":["តាម៉ៅនិងកូន","តាម៉ាល័យយាយមាណ","តើមនុស្សត្រូវការដីទំហំប៉ុន្មាន?","តើមានខ្លាឃ្មុំនៅអាព្រិចទេ?"]},{"n":"ជា វីសាល","s":"ប","b":["តាម៉ាល័យយាយមាណ","តាម៉ៅនិងកូន","តើមានខ្លាឃ្មុំនៅអាព្រិចទេ?","តើមនុស្សត្រូវការដីទំហំប៉ុន្មាន"]},{"n":"ជឿង ធារី","s":"ស","b":["តើមានខ្លាឃ្មុំនៅអាព្រិចទេ?","តើមនុស្សត្រូវការដីទំហំប៉ុន្មាន?","តាម៉ៅនិងកូន","តាម៉ាល័យយាយមាណ"]},{"n":"ជៀន រតនា","s":"ប","b":["តើមនុស្សត្រូវការដីទំហំប៉ុន្មាន?","តើមានខ្លាឃ្មុំនៅអាព្រិចទេ?","តាម៉ាល័យយាយមាណ","តាម៉ៅនិងកូន"]},{"n":"ញឹម សុភក្ត្រា","s":"ស","b":["តើឯងឈ្មោះអី?","ក្មេងឃ្វាលចៀមនិងចចក","ទេ ទេអត់ទេ","ទេពអប្សរតូច"]},{"n":"ឌីម សៀវណាន","s":"ស","b":["ក្មេងឃ្វាលចៀមនិងចចក","តើឯងឈ្មោះអី?","ទេពអប្សរតូច","ទេ ទេអត់ទេ"]},{"n":"ថុល ភារម្យ","s":"ប","b":["ទេពអប្សរតូច","ទេ ទេអត់ទេ","តើឯងឈ្មោះអី?","ក្មេងឃ្វាលចៀមនិងចចក"]},{"n":"ទឹម ចំរើន","s":"ប","b":["ទេ ទេអត់ទេ","ទេពអប្សរតូច","ក្មេងឃ្វាលចៀមនិងចចក","តើឯងឈ្មោះអី?"]},{"n":"នួន ចាន់ឌី","s":"ស","b":["ទៅលេងទីក្រុង","ទំពាំងទូលដី","ធនញ្ជ័យ","ធម្មជាតិស្រុកយើង"]},{"n":"ប៉េវ ស្រីពេជ្រ","s":"ស","b":["ទំពាំងទូលដី","ទៅលេងទីក្រុង","ធម្មជាតិស្រុកយើង","ធនញ្ជ័យ"]},{"n":"ប៉េវ ស្រីរដ្ឋ","s":"ស","b":["ធម្មជាតិស្រុកយើង","ធនញ្ជ័យ","ទៅលេងទីក្រុង","ទំពាំងទូលដី"]},{"n":"ប៊ិន ស្រីនិច្ច","s":"ស","b":["ធនញ្ជ័យ","ធម្មជាតិស្រុកយើង","ទំពាំងទូលដី","ទៅលេងទីក្រុង"]},{"n":"ប្រាង ពេជ្ជរ៉ា","s":"ស","b":["ត្រីក្នុងត្រី","ថ្ងៃចូលរៀនដំបូង","ថ្ងៃដែលសាលារៀនហោះ","ថ្ងៃដ៏មមាញឹករបស់ស្រីកែវ"]},{"n":"ភាព វីរៈ","s":"ប","b":["ថ្ងៃចូលរៀនដំបូង","ត្រីក្នុងត្រី","ថ្ងៃដ៏មមាញឹករបស់ស្រីកែវ","ថ្ងៃដែលសាលារៀនហោះ"]},{"n":"ភឿន ប៊ីលី","s":"ប","b":["ថ្ងៃដ៏មមាញឹករបស់ស្រីកែវ","ថ្ងៃដែលសាលារៀនហោះ","ត្រីក្នុងត្រី","ថ្ងៃចូលរៀនដំបូង"]},{"n":"ភឿន ឧត្តម","s":"ប","b":["ថ្ងៃដែលសាលារៀនហោះ","ថ្ងៃដ៏មមាញឹករបស់ស្រីកែវ","ថ្ងៃចូលរៀនដំបូង","ត្រីក្នុងត្រី"]},{"n":"ម៉ៅ នីសៃ","s":"ប","b":["ទន្សាយនិងទេវតារក្សាព្រៃភ្នំ","ទន្សាយនិងខ្លា","ទន្សាយនិងអ្នកលក់ក្រូចថ្លុង","ទន្សាយជាប់គូទបឹងគល់ត្រាច"]},{"n":"យ៉ន ចាន់ធា","s":"ស","b":["ទន្សាយនិងខ្លា","ទន្សាយនិងទេវតារក្សាព្រៃភ្នំ","ទន្សាយជាប់គូទបឹងគល់ត្រាច","ទន្សាយនិងអ្នកលក់ក្រូចថ្លុង"]},{"n":"យ៉ន តុលា","s":"ប","b":["ទន្សាយជាប់គូទបឹងគល់ត្រាច","ទន្សាយនិងអ្នកលក់ក្រូចថ្លុង","ទន្សាយនិងទេវតារក្សាព្រៃភ្នំ","ទន្សាយនិងខ្លា"]},{"n":"វ៉ាន់ ស្រីពីន","s":"ស","b":["ទន្សាយនិងអ្នកលក់ក្រូចថ្លុង","ទន្សាយជាប់គូទបឹងគល់ត្រាច","ទន្សាយនិងខ្លា","ទន្សាយនិងទេវតារក្សាព្រៃភ្នំ"]},{"n":"សន ស្រីនឿន","s":"ស","b":["បាល់ក្នុងស្មៅព្រៅ","រឿងក្រុងសុភមិត្រ","រឿងជំងឺគ្រុនរបស់ស្ដេចសិង្ហ","ទន្សាយបកស្រាយពីសិទ្ធិកុមារ"]},{"n":"សល់ លីហ្សា","s":"ស","b":["រឿងក្រុងសុភមិត្រ","បាល់ក្នុងស្មៅព្រៅ","ទន្សាយបកស្រាយពីសិទ្ធិកុមារ","រឿងជំងឺគ្រុនរបស់ស្ដេចសិង្ហ"]},{"n":"សល់ សុភោវុត្តី","s":"ស","b":["ទន្សាយបកស្រាយពីសិទ្ធិកុមារ","រឿងជំងឺគ្រុនរបស់ស្ដេចសិង្ហ","បាល់ក្នុងស្មៅព្រៅ","រឿងក្រុងសុភមិត្រ"]},{"n":"ស៊ន លីហួរ","s":"ប","b":["រឿងជំងឺគ្រុនរបស់ស្ដេចសិង្ហ","ទន្សាយបកស្រាយពីសិទ្ធិកុមារ","រឿងក្រុងសុភមិត្រ","បាល់ក្នុងស្មៅព្រៅ"]},{"n":"ស៊ឹម រចណៃ","s":"ស","b":["ធីតាក្ដាមបាត់ទៅណា","នាងមច្ឆាតូច","នាយតក់ក្ដាមនិងក្រៀល","បក្សីតូច"]},{"n":"សាយ ល័ក្ខណ៍","s":"ស","b":["នាងមច្ឆាតូច","ធីតាក្ដាមបាត់ទៅណា","បក្សីតូច","នាយតក់ក្ដាមនិងក្រៀល"]},{"n":"សុខ សំណាង","s":"ប","b":["បក្សីតូច","នាយតក់ក្ដាមនិងក្រៀល","ធីតាក្ដាមបាត់ទៅណា","នាងមច្ឆាតូច"]},{"n":"ហ៊ុយ រិទ្ធីស័ក","s":"ប","b":["នាយតក់ក្ដាមនិងក្រៀល","បក្សីតូច","នាងមច្ឆាតូច","ធីតាក្ដាមបាត់ទៅណា"]},{"n":"ហុក លីហាក់","s":"ប","b":["បក្សីលៀងអារក្ស","បងប្អូនទាំងពីរ","បន្តិចម្ដងៗ","បណ្ណាល័យភូមិខ្ញុំ"]},{"n":"ឡូត ចាន់បញ្ញា","s":"ប","b":["បងប្អូនទាំងពីរ","បក្សីលៀងអារក្ស","បណ្ណាល័យភូមិខ្ញុំ","បន្តិចម្ដងៗ"]},{"n":"អាត ពិសិត","s":"ប","b":["បន្តិចម្ដងៗ","បណ្ណាល័យភូមិខ្ញុំ","បក្សីលៀងអារក្ស","បងប្អូនទាំងពីរ"]},{"n":"ឃៀន សុម៉ាលី","s":"ស","b":["បណ្ណាល័យភូមិខ្ញុំ","បន្តិចម្ដងៗ","បងប្អូនទាំងពីរ","បក្សីលៀងអារក្ស"]}];
+const KEY='prey-ar-khchey-sievphov-v1';
+let DB;
+function seedDB(){
+  const id='c'+uid();
+  const students=SEED.map(s=>({id:uid(),n:s.n,s:s.s}));
+  const D=[['2025-12-03','2025-12-08'],['2025-12-08','2025-12-13'],['2025-12-13','2025-12-17'],['2025-12-17','2025-12-24']];
+  const rows={};students.forEach((st,i)=>rows[st.id]=SEED[i].b.map((t,k)=>({b:D[k][0],r:D[k][1],t})));
+  const books=[];SEED.forEach(s=>s.b.forEach(b=>{if(!books.includes(b))books.push(b)}));
+  return {v:1,cur:id,classes:{[id]:{id,school:'សាលាបឋមសិក្សាព្រៃអារ',cls:'ទី ៤ (ក)',year:'២០២៥ - ២០២៦',slots:4,due:7,dig:'latin',
+    pt:'នាយក',pn:'',tt:'គ្រូប្រចាំថ្នាក់',tn:'ញ៉ឹក ដានី',students,books,months:{'2025-12':{rows}},cm:'2025-12'}}};
+}
+function blankClass(name){const id='c'+uid();const t=new Date();
+  return {id,school:C()?.school||'សាលាបឋមសិក្សាព្រៃអារ',cls:name,year:C()?.year||'',slots:4,due:7,dig:'latin',pt:'នាយក',pn:C()?.pn||'',tt:'គ្រូប្រចាំថ្នាក់',tn:'',students:[],books:[...(C()?.books||[])],months:{},cm:t.getFullYear()+'-'+pad(t.getMonth()+1)}}
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.classes||!Object.keys(DB.classes).length)DB=seedDB();
+const C=()=>DB&&DB.classes[DB.cur];
+const M=()=>{const c=C();if(!c.months[c.cm])c.months[c.cm]={rows:{}};return c.months[c.cm]};
+function slotsOf(sid,cls=C(),mk=cls.cm){
+  const mo=cls.months[mk]||{rows:{}};const a=(mo.rows[sid]||[]).slice(0,cls.slots);
+  while(a.length<cls.slots)a.push({b:'',r:'',t:''});return a;
+}
+function setSlot(sid,k,f,v){const mo=M();if(!mo.rows[sid])mo.rows[sid]=[];const a=mo.rows[sid];while(a.length<=k)a.push({b:'',r:'',t:''});a[k][f]=v}
+let saveT;
+function save(){$('saved').textContent='… កំពុងរក្សាទុក';clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));$('saved').textContent='✓ បានរក្សាទុក'}catch(e){$('saved').textContent='⚠ រក្សាទុកមិនបាន'}},350)}
+
+/* ================= FORMAT ================= */
+function fmtD(iso,cls=C()){if(!iso)return '';const [y,m,d]=iso.split('-');const s=+d+'/'+(+m)+'/'+y;return cls.dig==='khmer'?kh(s):s}
+const monthName=mk=>KM[+mk.split('-')[1]-1];
+const titleLine=(c=C())=>'បញ្ជីរាយនាមសិស្សខ្ចីសៀវភៅរឿងនិទានថ្នាក់'+c.cls;
+const yearLine=(c=C())=>'ឆ្នាំសិក្សា '+c.year;
+const monthLine=(c=C(),mk=c.cm)=>'ប្រចាំខែ '+monthName(mk)+' ឆ្នាំសិក្សា '+c.year.replace(/\s/g,'');
+function footLine(c=C()){const n=c.students.length,f=c.students.filter(s=>s.s==='ស').length;return 'បញ្ចប់បញ្ជីត្រឹមលេខរៀង '+kh(n)+'នាក់ ស្រី '+kh(f)+'នាក់ ៕'}
+
+/* ================= CALC ================= */
+function status(sl,c=C()){
+  if(!sl.t&&!sl.b&&!sl.r)return {k:'no',txt:'—'};
+  const b=toD(sl.b),r=toD(sl.r);
+  if(b&&r&&r<b)return {k:'err',txt:'ថ្ងៃសងមុនថ្ងៃខ្ចី'};
+  if(!sl.t)return {k:'err',txt:'ខ្វះឈ្មោះសៀវភៅ'};
+  if(r){const d=b?Math.round((r-b)/DAY):null;return d!=null&&d>c.due?{k:'late',txt:'សងយឺត '+kh(d)+'ថ្ងៃ',d}:{k:'ok',txt:'បានសង'+(d!=null?' • '+kh(d)+'ថ្ងៃ':''),d}}
+  if(b){const d=Math.round((todayUTC()-b)/DAY);if(d<0)return {k:'on',txt:'គ្រោងខ្ចី'};return d>c.due?{k:'late',txt:'ហួសកំណត់ '+kh(d)+'ថ្ងៃ',d}:{k:'on',txt:'កំពុងខ្ចី '+kh(d)+'ថ្ងៃ',d}}
+  return {k:'on',txt:'មិនទាន់កត់ថ្ងៃ'};
+}
+function compute(c=C(),mk=c.cm){
+  const R={n:c.students.length,f:0,m:0,borrow:0,ret:0,pend:0,late:0,err:0,days:0,dn:0,active:0,full:0,fBorrow:0,books:{},per:[],lates:[]};
+  c.students.forEach((s,i)=>{
+    if(s.s==='ស')R.f++;else R.m++;
+    const sl=slotsOf(s.id,c,mk);let cnt=0,rt=0,pd=0,ds=0,dn=0;
+    sl.forEach((x,k)=>{if(!x.t)return;cnt++;R.borrow++;if(s.s==='ស')R.fBorrow++;
+      R.books[x.t]=(R.books[x.t]||0)+1;
+      const st=status(x,c);
+      if(x.r){rt++;R.ret++}else{pd++;R.pend++}
+      if(st.k==='late'){R.late++;R.lates.push({i,s,k,x,st})}
+      if(st.k==='err')R.err++;
+      if(x.r&&x.b&&toD(x.r)>=toD(x.b)){const d=(toD(x.r)-toD(x.b))/DAY;ds+=d;dn++;R.days+=d;R.dn++}
+      else if(!x.r&&x.b&&st.k!=='late'&&toD(x.b)<=todayUTC()){/* in progress */}
+      if(!x.r&&x.b&&st.k!=='late')R.lates.push({i,s,k,x,st,pending:true});
+    });
+    if(cnt)R.active++;if(cnt>=c.slots)R.full++;
+    R.per.push({i,s,cnt,rt,pd,avg:dn?ds/dn:null});
+  });
+  R.avg=R.dn?R.days/R.dn:0;
+  return R;
+}
+
+/* ================= RENDER: CONTEXT ================= */
+function renderCtx(){
+  const c=C();
+  $('cSel').innerHTML=Object.values(DB.classes).map(x=>`<option value="${x.id}" ${x.id===DB.cur?'selected':''}>ថ្នាក់${esc(x.cls)}</option>`).join('');
+  const [y,m]=c.cm.split('-').map(Number);
+  $('mSel').innerHTML=KM.map((n,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${n}</option>`).join('');
+  const ys=[];for(let k=y-3;k<=y+2;k++)ys.push(k);
+  $('ySel').innerHTML=ys.map(k=>`<option ${k===y?'selected':''}>${k}</option>`).join('');
+  $('subT').textContent=c.school+' • ថ្នាក់'+c.cls+' • ខែ'+monthName(c.cm)+' '+kh(y);
+  $('dlBooks').innerHTML=c.books.map(b=>`<option value="${esc(b)}">`).join('');
+}
+function renderStats(){
+  const R=compute();
+  const pct=(a,b)=>b?kh(Math.round(a*100/b))+'%':'០%';
+  const T=[
+    ['សិស្សសរុប',kh(R.n)+' នាក់','ស្រី '+kh(R.f)+' • ប្រុស '+kh(R.m),'var(--forest2)'],
+    ['ចំនួនខ្ចីសរុប',kh(R.borrow)+' ដង','ស្រីខ្ចី '+kh(R.fBorrow)+' ដង','#2b579a'],
+    ['បានសង',kh(R.ret)+' ដង',pct(R.ret,R.borrow)+' នៃចំនួនខ្ចី','#1f7a4a'],
+    ['មិនទាន់សង',kh(R.pend)+' ដង','រួមទាំងកំពុងខ្ចី','var(--amber)'],
+    ['ហួសកំណត់/សងយឺត',kh(R.late)+' ដង','លើស '+kh(C().due)+' ថ្ងៃ','var(--red)'],
+    ['សិស្សបានខ្ចី',kh(R.active)+' នាក់',pct(R.active,R.n)+' • ខ្ចីគ្រប់ '+kh(R.full)+' នាក់','#7d2b91'],
+    ['រយៈពេលខ្ចីមធ្យម',kh(R.avg.toFixed(1))+' ថ្ងៃ','ក្នុងមួយក្បាល','#8a6516'],
+    ['ចំនួនក្បាលខុសគ្នា',kh(Object.keys(R.books).length)+' ក្បាល','ដែលបានខ្ចីក្នុងខែ','#0e7490'],
+  ];
+  $('stats').innerHTML=T.map(([a,b,s,c])=>`<div class="st" style="--c:${c}"><span>${a}</span><b>${b}</b><small>${s}</small></div>`).join('');
+  return R;
+}
+
+/* ================= RENDER: ENTRY ================= */
+function slotHTML(s,k,x){
+  const st=status(x);
+  return `<div class="sl" data-sid="${s.id}" data-k="${k}">
+    <span class="k">${kh(k+1)}</span>
+    <input class="fb" type="date" data-f="b" value="${esc(x.b)}" aria-label="ថ្ងៃខ្ចី">
+    <input class="fr" type="date" data-f="r" value="${esc(x.r)}" aria-label="ថ្ងៃសង">
+    <input class="ft" list="dlBooks" data-f="t" value="${esc(x.t)}" placeholder="ឈ្មោះសៀវភៅ..." aria-label="ឈ្មោះសៀវភៅ">
+    <span class="st2"><span class="pill p-${st.k}">${st.txt}</span></span></div>`;
+}
+function stuMeta(s){const sl=slotsOf(s.id);const c=sl.filter(x=>x.t).length;return `ខ្ចី ${kh(c)}/${kh(C().slots)} ក្បាល`}
+function renderList(){
+  const c=C();
+  if(!c.students.length){$('list').innerHTML='<div class="empty card">មិនទាន់មានសិស្សទេ — ចុច «បន្ថែមសិស្ស» ឬ «បិទភ្ជាប់បញ្ជីឈ្មោះ» ឬ «នាំចូល Excel»</div>';return}
+  $('list').innerHTML=c.students.map((s,i)=>`<div class="stu" data-sid="${s.id}">
+    <div class="sh"><span class="no">${kh(i+1)}</span>
+      <input data-sf="n" value="${esc(s.n)}" placeholder="ឈ្មោះសិស្ស">
+      <select data-sf="s"><option value="ប" ${s.s!=='ស'?'selected':''}>ប</option><option value="ស" ${s.s==='ស'?'selected':''}>ស</option></select>
+      <div class="meta"><span class="mc">${stuMeta(s)}</span>
+        <span class="acts"><button class="ico" data-a="up" title="ឡើងលើ">↑</button><button class="ico" data-a="dn" title="ចុះក្រោម">↓</button><button class="ico del" data-a="del" title="លុប">✕</button></span></div>
+    </div>
+    <div class="slots">${slotsOf(s.id).map((x,k)=>slotHTML(s,k,x)).join('')}</div></div>`).join('');
+}
+$('list').addEventListener('input',e=>{
+  const el=e.target,c=C();
+  const stu=el.closest('.stu');if(!stu)return;const s=c.students.find(x=>x.id===stu.dataset.sid);
+  if(el.dataset.sf){s[el.dataset.sf]=el.value;if(el.dataset.sf==='s')renderStats();save();return}
+  const sl=el.closest('.sl');if(!sl||!el.dataset.f)return;
+  const k=+sl.dataset.k;setSlot(s.id,k,el.dataset.f,el.dataset.f==='t'?el.value.trim():el.value);
+  const x=slotsOf(s.id)[k];const st=status(x);
+  sl.querySelector('.st2').innerHTML=`<span class="pill p-${st.k}">${st.txt}</span>`;
+  stu.querySelector('.mc').textContent=stuMeta(s);
+  renderStats();save();
+});
+$('list').addEventListener('change',e=>{if(e.target.dataset.f==='t'){const v=e.target.value.trim();const c=C();if(v&&!c.books.includes(v)){c.books.push(v);renderCtx();save()}}});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const c=C();
+  const i=c.students.findIndex(x=>x.id===b.closest('.stu').dataset.sid);
+  if(b.dataset.a==='del'){if(!confirm('លុបសិស្ស «'+c.students[i].n+'» និងទិន្នន័យខ្ចីរបស់គាត់?'))return;const [s]=c.students.splice(i,1);Object.values(c.months).forEach(m=>delete m.rows[s.id])}
+  if(b.dataset.a==='up'&&i>0)[c.students[i-1],c.students[i]]=[c.students[i],c.students[i-1]];
+  if(b.dataset.a==='dn'&&i<c.students.length-1)[c.students[i+1],c.students[i]]=[c.students[i],c.students[i+1]];
+  renderList();renderStats();save();
+});
+$('bAdd').onclick=()=>{C().students.push({id:uid(),n:'',s:'ប'});renderList();renderStats();save();const ins=$('list').querySelectorAll('.stu input[data-sf=n]');ins[ins.length-1].focus()};
+$('bSort').onclick=()=>{if(!confirm('តម្រៀបសិស្សតាមលំដាប់អក្សរ?'))return;C().students.sort((a,b)=>a.n.localeCompare(b.n,'km'));renderList();save()};
+$('bBulk').onclick=()=>{$('bulkBox').style.display='block';$('bulkTxt').focus()};
+$('bBulkX').onclick=()=>$('bulkBox').style.display='none';
+$('bBulkAdd').onclick=()=>{
+  const lines=$('bulkTxt').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);let n=0;
+  lines.forEach(l=>{const p=l.split(/\t|,|\s{2,}/).map(x=>x.trim()).filter(Boolean);let name=p[0],sex='ប';
+    const last=p[p.length-1];if(p.length>1&&/^(ស|ប|ស្រី|ប្រុស|F|M)$/i.test(last)){sex=/^(ស|ស្រី|F)$/i.test(last)?'ស':'ប';name=p.slice(0,-1).join(' ')}
+    else if(/\s(ស|ប)$/.test(l)){sex=l.slice(-1);name=l.slice(0,-2).trim()}
+    name=name.replace(/^[\d០-៩]+[.)\s]+/,'');if(name){C().students.push({id:uid(),n:name,s:sex});n++}});
+  $('bulkTxt').value='';$('bulkBox').style.display='none';renderList();renderStats();save();toast('បានបន្ថែមសិស្ស '+kh(n)+' នាក់');
+};
+
+/* ---- Quick tools ---- */
+function renderBulkDates(){
+  const c=C();const first=c.students[0]?slotsOf(c.students[0].id):[];
+  $('bulkDates').innerHTML=Array.from({length:c.slots},(_,k)=>`<div class="trow"><b>ដង ${kh(k+1)}</b><input type="date" data-bd="b" data-k="${k}" value="${esc(first[k]?.b||'')}" title="ថ្ងៃខ្ចី"><input type="date" data-bd="r" data-k="${k}" value="${esc(first[k]?.r||'')}" title="ថ្ងៃសង"></div>`).join('');
+}
+$('bApplyDates').onclick=()=>{
+  const c=C(),over=$('bdOver').checked;let n=0;
+  $('bulkDates').querySelectorAll('input').forEach(inp=>{const v=inp.value;if(!v)return;const k=+inp.dataset.k,f=inp.dataset.bd;
+    c.students.forEach(s=>{const cur=slotsOf(s.id)[k][f];if(!cur||over){setSlot(s.id,k,f,v);n++}})});
+  renderList();renderStats();save();toast('បានកំណត់ថ្ងៃ '+kh(n)+' ក្រឡា');
+};
+$('bAuto').onclick=()=>{
+  const c=C(),B=c.books.filter(Boolean),S=c.slots,over=$('asOver').checked;
+  if(!B.length)return toast('សូមបញ្ចូលបញ្ជីសៀវភៅក្នុងផ្ទាំង «សៀវភៅ» ជាមុនសិន');
+  if(!c.students.length)return toast('មិនទាន់មានសិស្ស');
+  let n=0;
+  c.students.forEach((s,i)=>{const g=Math.floor(i/S),j=i%S;
+    for(let k=0;k<S;k++){const t=B[(g*S+((j+k)%S))%B.length];const cur=slotsOf(s.id)[k].t;if(!cur||over){setSlot(s.id,k,'t',t);n++}}});
+  renderList();renderStats();save();toast('បានបែងចែកសៀវភៅ '+kh(n)+' ក្រឡា');
+};
+$('bCopyPrev').onclick=()=>{
+  const c=C();const [y,m]=c.cm.split('-').map(Number);const pk=m===1?(y-1)+'-12':y+'-'+pad(m-1);
+  if(!c.months[pk])return toast('មិនមានទិន្នន័យខែ'+KM[(m+10)%12]+'ទេ');
+  c.students.forEach(s=>slotsOf(s.id,c,pk).forEach((x,k)=>{if(x.t&&!slotsOf(s.id)[k].t)setSlot(s.id,k,'t',x.t)}));
+  renderList();renderStats();save();toast('បានចម្លងឈ្មោះសៀវភៅពីខែមុន');
+};
+$('bClearMonth').onclick=()=>{if(!confirm('សម្អាតថ្ងៃ និងឈ្មោះសៀវភៅទាំងអស់សម្រាប់ខែ'+monthName(C().cm)+'?'))return;C().months[C().cm]={rows:{}};renderList();renderStats();renderBulkDates();save()};
+
+/* ================= RENDER: STATS TAB ================= */
+function renderStatsTab(){
+  const c=C(),R=compute();
+  const top=Object.entries(R.books).sort((a,b)=>b[1]-a[1]).slice(0,10);const mx=top[0]?.[1]||1;
+  $('topBooks').innerHTML=top.length?top.map(([t,n])=>`<div class="bar"><span class="lb" title="${esc(t)}">${esc(t)}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><b>${kh(n)}</b></div>`).join(''):'<div class="hint">មិនទាន់មានទិន្នន័យ</div>';
+  const ms=Object.keys(c.months).sort().map(k=>[k,compute(c,k).borrow]).filter(x=>x[1]);const mm=Math.max(1,...ms.map(x=>x[1]));
+  $('byMonth').innerHTML=ms.length?ms.map(([k,n])=>`<div class="bar"><span class="lb">${monthName(k)} ${kh(k.split('-')[0])}</span><span class="tr"><i style="width:${n/mm*100}%"></i></span><b>${kh(n)}</b></div>`).join(''):'<div class="hint">មិនទាន់មានទិន្នន័យ</div>';
+  const L=R.lates.sort((a,b)=>(a.pending?1:0)-(b.pending?1:0));
+  $('lateList').innerHTML=L.length?`<div class="tscroll"><table class="tbl"><tr><th class="n">ល.រ</th><th>ឈ្មោះសិស្ស</th><th>សៀវភៅ</th><th>ថ្ងៃខ្ចី</th><th>ថ្ងៃសង</th><th>ស្ថានភាព</th></tr>${L.map(o=>`<tr><td class="n">${kh(o.i+1)}</td><td>${esc(o.s.n)}</td><td>${esc(o.x.t)}</td><td>${fmtD(o.x.b)}</td><td>${fmtD(o.x.r)||'—'}</td><td><span class="pill p-${o.st.k}">${o.st.txt}</span></td></tr>`).join('')}</table></div>`:'<div class="hint">✓ គ្មានសៀវភៅហួសកំណត់ ឬមិនទាន់សងទេ</div>';
+  $('perStu').innerHTML=`<tr><th class="n">ល.រ</th><th>ឈ្មោះសិស្ស</th><th class="n">ភេទ</th><th class="n">ខ្ចី</th><th class="n">បានសង</th><th class="n">មិនទាន់សង</th><th class="n">ថ្ងៃខ្ចីមធ្យម</th></tr>`+
+   R.per.map(p=>`<tr><td class="n">${kh(p.i+1)}</td><td>${esc(p.s.n)}</td><td class="n">${p.s.s}</td><td class="n">${kh(p.cnt)}</td><td class="n">${kh(p.rt)}</td><td class="n">${p.pd?'<b style="color:var(--amber)">'+kh(p.pd)+'</b>':'០'}</td><td class="n">${p.avg!=null?kh(p.avg.toFixed(1)):'—'}</td></tr>`).join('')+
+   `<tr style="font-weight:700;background:#fbf8ee"><td></td><td>សរុប</td><td class="n">ស ${kh(R.f)}</td><td class="n">${kh(R.borrow)}</td><td class="n">${kh(R.ret)}</td><td class="n">${kh(R.pend)}</td><td class="n">${kh(R.avg.toFixed(1))}</td></tr>`;
+}
+/* ================= BOOKS TAB ================= */
+function renderBooks(){
+  const c=C();$('bookTxt').value=c.books.join('\n');$('bookCnt').textContent=kh(c.books.length)+' ក្បាល';
+  const A={};Object.keys(c.months).forEach(mk=>c.students.forEach(s=>slotsOf(s.id,c,mk).forEach(x=>{if(x.t){A[x.t]=A[x.t]||{n:0,f:0,ms:new Set()};A[x.t].n++;if(s.s==='ស')A[x.t].f++;A[x.t].ms.add(mk)}})));
+  const L=Object.entries(A).sort((a,b)=>b[1].n-a[1].n);
+  $('bookStat').innerHTML='<tr><th class="n">ល.រ</th><th>ឈ្មោះសៀវភៅ</th><th class="n">ខ្ចីសរុប</th><th class="n">ស្រីខ្ចី</th><th class="n">ចំនួនខែ</th></tr>'+(L.length?L.map(([t,o],i)=>`<tr><td class="n">${kh(i+1)}</td><td>${esc(t)}</td><td class="n">${kh(o.n)}</td><td class="n">${kh(o.f)}</td><td class="n">${kh(o.ms.size)}</td></tr>`).join(''):'<tr><td colspan="5" class="n">មិនទាន់មានទិន្នន័យ</td></tr>');
+}
+$('bBookSave').onclick=()=>{const c=C();c.books=[...new Set($('bookTxt').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];renderCtx();renderBooks();save();toast('បានរក្សាទុកបញ្ជីសៀវភៅ '+kh(c.books.length)+' ក្បាល')};
+$('bBookFromData').onclick=()=>{const c=C();Object.keys(c.months).forEach(mk=>c.students.forEach(s=>slotsOf(s.id,c,mk).forEach(x=>{if(x.t&&!c.books.includes(x.t))c.books.push(x.t)})));renderCtx();renderBooks();save()};
+
+/* ================= SETTINGS ================= */
+const SF={sSchool:'school',sCls:'cls',sYear:'year',sSlots:'slots',sDue:'due',sDig:'dig',sPT:'pt',sPN:'pn',sTT:'tt',sTN:'tn'};
+function renderSet(){const c=C();$('sSlots').innerHTML=[1,2,3,4,5,6,8].map(n=>`<option value="${n}">${kh(n)} ដង</option>`).join('');Object.entries(SF).forEach(([id,k])=>$(id).value=c[k])}
+Object.entries(SF).forEach(([id,k])=>$(id).addEventListener('input',()=>{const c=C();let v=$(id).value;if(k==='slots'||k==='due')v=Math.max(1,+v||1);c[k]=v;renderCtx();renderStats();save();if(k==='slots'||k==='dig'||k==='due'){renderList();renderBulkDates()}}));
+$('bBackup').onclick=()=>download(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),'backup_khchey_sievphov_'+new Date().toISOString().slice(0,10)+'.json');
+$('fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.classes)throw 0;if(!confirm('ស្ដារទិន្នន័យពីឯកសារបម្រុង? ទិន្នន័យបច្ចុប្បន្ននឹងត្រូវជំនួស។'))return;DB=d;save();all();toast('បានស្ដារទិន្នន័យ')}catch(_){toast('ឯកសារមិនត្រឹមត្រូវ')}e.target.value=''};
+$('bDelCls').onclick=()=>{const ids=Object.keys(DB.classes);if(ids.length<2)return toast('ត្រូវមានយ៉ាងហោចណាស់មួយថ្នាក់');if(!confirm('លុបថ្នាក់'+C().cls+' និងទិន្នន័យទាំងអស់?'))return;delete DB.classes[DB.cur];DB.cur=Object.keys(DB.classes)[0];save();all()};
+$('bNewCls').onclick=()=>{const n=prompt('ឈ្មោះថ្នាក់ថ្មី (ឧ. ទី ៤ (ខ))');if(!n)return;const c=blankClass(n.trim());DB.classes[c.id]=c;DB.cur=c.id;save();all();toast('បានបង្កើតថ្នាក់'+c.cls)};
+$('cSel').onchange=e=>{DB.cur=e.target.value;save();all()};
+const setMonth=()=>{C().cm=$('ySel').value+'-'+pad($('mSel').value);save();all()};
+$('mSel').onchange=setMonth;$('ySel').onchange=setMonth;
+
+/* ================= TABS ================= */
+let tab='entry';
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));renderTab()};
+function renderTab(){if(tab==='stats')renderStatsTab();if(tab==='books')renderBooks();if(tab==='set')renderSet();if(tab==='pv')renderPreview()}
+function all(){renderCtx();renderStats();renderList();renderBulkDates();renderTab()}
+
+/* ================= DOCUMENT PAGES (Preview / PDF / Print) ================= */
+const COLW=[6.22,15.33,6.22,10.33,10.66,26.64,8.88];
+async function fontsReady(){try{await Promise.all(['11pt Siemreap','12pt Battambang','11pt Moul','bold 11pt Siemreap'].map(f=>document.fonts.load(f,'ក')));await document.fonts.ready}catch(e){}}
+function tableHead(){const tot=COLW.reduce((a,b)=>a+b);
+  return `<colgroup>${COLW.map(w=>`<col style="width:${(w/tot*100).toFixed(3)}%">`).join('')}</colgroup><thead><tr><th>លរ</th><th>ឈ្មោះសិស្ស</th><th>ភេទ</th><th>ថ្ងៃខែឆ្នាំខ្ចី</th><th>ថ្ងៃខែឆ្នាំសង</th><th>ឈ្មោះសៀវភៅ</th><th>ហត្ថលេខា</th></tr></thead>`}
+function stuBody(s,i,c){const sl=slotsOf(s.id,c);
+  return '<tbody>'+sl.map((x,k)=>`<tr>${k===0?`<td class="c" rowspan="${sl.length}">${kh(i+1)}</td><td class="c" rowspan="${sl.length}">${esc(s.n)}</td><td class="c" rowspan="${sl.length}">${esc(s.s)}</td>`:''}<td>${fmtD(x.b,c)}</td><td>${fmtD(x.r,c)}</td><td>${esc(x.t)}</td><td></td></tr>`).join('')+'</tbody>'}
+function headerHTML(c){return `<div class="d-h1">ព្រះរាជាណាចក្រកម្ពុជា<br>ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="d-sch">${esc(c.school)}</div><div class="d-tt">${esc(titleLine(c))}<br>${esc(yearLine(c))}</div><div class="d-mo">${esc(monthLine(c))}</div>`}
+function footHTML(c){return `<div class="d-foot">${esc(footLine(c))}</div><div class="d-sign"><div>បានឃើញ និង ឯកភាព<br>${esc(c.pt)}<div class="nm">${esc(c.pn)||'&nbsp;'}</div></div><div class="r">រៀបចំដោយ<br>${esc(c.tt)}<div class="nm">${esc(c.tn)||'&nbsp;'}</div></div></div>`}
+async function buildPages(target){
+  await fontsReady();
+  const c=C();const stage=$('stage');stage.innerHTML='';
+  const pages=[];
+  const newPage=first=>{const p=document.createElement('div');p.className='page';p.innerHTML=`<div class="pin">${first?headerHTML(c):''}<table class="dt">${tableHead()}${first?'<tbody><tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>':''}</table></div>`;stage.appendChild(p);pages.push(p);return p};
+  let p=newPage(true);
+  const over=pg=>{const pin=pg.querySelector('.pin');return pin.scrollHeight>pin.clientHeight+1};
+  c.students.forEach((s,i)=>{
+    const tb=document.createElement('tbody');p.querySelector('table').appendChild(tb);tb.outerHTML=stuBody(s,i,c);
+    if(over(p)){p.querySelector('table').lastElementChild.remove();p=newPage(false);p.querySelector('table').insertAdjacentHTML('beforeend',stuBody(s,i,c))}
+  });
+  const f=document.createElement('div');f.innerHTML=footHTML(c);p.querySelector('.pin').append(...f.childNodes);
+  if(over(p)){const pin=p.querySelector('.pin');const sign=pin.querySelector('.d-sign'),ft=pin.querySelector('.d-foot');sign.remove();ft.remove();
+    const np=document.createElement('div');np.className='page';np.innerHTML='<div class="pin"></div>';np.firstChild.append(ft,sign);stage.appendChild(np);pages.push(np)}
+  if(target){target.innerHTML='';pages.forEach(pg=>target.appendChild(pg.cloneNode(true)))}
+  return pages;
+}
+async function renderPreview(){
+  const pv=$('pv');pv.innerHTML='<div class="hint">កំពុងរៀបចំទំព័រ...</div>';
+  const pages=await buildPages(pv);$('pgCnt').textContent='សរុប '+kh(pages.length)+' ទំព័រ';
+  fitPreview();
+}
+function fitPreview(){const pv=$('pv');const w=pv.clientWidth-32;const pw=210*3.7795;const z=Math.min(1,w/pw);pv.querySelectorAll('.page').forEach(p=>p.style.zoom=z)}
+addEventListener('resize',()=>{if(tab==='pv')fitPreview()});
+
+/* ---- PDF ---- */
+$('bPdf').onclick=async()=>{
+  if(!window.html2canvas||!window.jspdf)return toast('បណ្ណាល័យ PDF មិនទាន់ផ្ទុករួច សូមព្យាយាមម្ដងទៀត');
+  busy(1,'កំពុងបង្កើត PDF...');
+  try{
+    const pages=await buildPages();const stg=$('stage');stg.style.left='0';stg.style.zIndex='70';const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    for(let i=0;i<pages.length;i++){$('busyT').textContent='កំពុងបង្កើត PDF... ទំព័រ '+kh(i+1)+'/'+kh(pages.length);
+      const cv=await html2canvas(pages[i],{scale:2.5,backgroundColor:'#fff',useCORS:true,logging:false});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297,undefined,'FAST')}
+    stg.style.left='';stg.style.zIndex='';download(pdf.output('blob'),fileBase()+'.pdf');toast('✓ បាននាំចេញ PDF ('+kh(pages.length)+' ទំព័រ)');
+  }catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត PDF')}
+  $('stage').style.left='';$('stage').style.zIndex='';
+  busy(0);
+};
+$('bPr').onclick=async()=>{busy(1,'កំពុងរៀបចំបោះពុម្ព...');await buildPages();busy(0);setTimeout(()=>window.print(),100)};
+function fileBase(c=C()){return 'បញ្ជីសិស្សខ្ចីសៀវភៅរឿងនិទាន_ថ្នាក់'+safeName(c.cls)+'_ខែ'+monthName(c.cm)+c.cm.split('-')[0]}
+
+/* ================= EXCEL EXPORT (template format) ================= */
+const THIN={style:'thin',color:{argb:'FF000000'}};const BOX={top:THIN,left:THIN,bottom:THIN,right:THIN};
+function sheetName(c,mk,multi){return ('ខែ'+monthName(mk)+(multi?' '+mk.split('-')[0]:'')).slice(0,31)}
+function writeListSheet(wb,c,mk,multi){
+  const ws=wb.addWorksheet(sheetName(c,mk,multi),{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,
+    margins:{left:0.7,right:0.7,top:0.75,bottom:0.75,header:0.3,footer:0.3},printTitlesRow:'5:5'},views:[{showGridLines:true}]});
+  [6.21875,15.33203125,6.21875,10.33203125,10.6640625,8.88,8.88,8.88,8.88].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  const F=(name,size,bold)=>({name,size,bold:!!bold,charset:1});
+  const put=(addr,v,font,al)=>{const cl=ws.getCell(addr);cl.value=v;cl.font=font;if(al)cl.alignment=al;return cl};
+  ws.mergeCells('A1:I1');put('A1','ព្រះរាជាណាចក្រកម្ពុជា\nជាតិ សាសនា ព្រះមហាក្សត្រ',F('Kh Muol',11),{horizontal:'center',vertical:'middle',wrapText:true});ws.getRow(1).height=42;
+  ws.mergeCells('A2:C2');put('A2',c.school,F('Khmer OS Siemreap',12),{horizontal:'left',vertical:'middle',wrapText:false});ws.getRow(2).height=24.6;
+  ws.mergeCells('A3:I3');put('A3',titleLine(c)+'\n'+yearLine(c),F('Khmer OS Battambang',12),{horizontal:'center',vertical:'middle',wrapText:true});ws.getRow(3).height=44;
+  ws.mergeCells('A4:I4');put('A4',monthLine(c,mk),F('Khmer OS Battambang',12),{horizontal:'center',vertical:'middle',wrapText:true});ws.getRow(4).height=24.6;
+  const H=['លរ','ឈ្មោះសិស្ស','ភេទ','ថ្ងៃខែឆ្នាំខ្ចី','ថ្ងៃខែឆ្នាំសង','ឈ្មោះសៀវភៅ','','','ហត្ថលេខា'];
+  ws.mergeCells('F5:H5');
+  H.forEach((h,i)=>{const cl=ws.getCell(5,i+1);if(h)cl.value=h;cl.font=F('Khmer OS Siemreap',11,true);cl.alignment={horizontal:'center',vertical:'middle'};cl.border=BOX});
+  ws.getRow(5).height=22.8;
+  for(let i=1;i<=9;i++)ws.getCell(6,i).border=BOX;
+  let r=7;const S=c.slots;
+  c.students.forEach((s,i)=>{
+    const sl=slotsOf(s.id,c,mk);
+    if(S>1){ws.mergeCells(r,1,r+S-1,1);ws.mergeCells(r,2,r+S-1,2);ws.mergeCells(r,3,r+S-1,3)}
+    const a=ws.getCell(r,1);a.value=i+1;a.numFmt='[$-12000425]0';
+    ws.getCell(r,2).value=s.n;ws.getCell(r,3).value=s.s;
+    sl.forEach((x,k)=>{const rr=r+k;ws.mergeCells(rr,6,rr,8);
+      ws.getCell(rr,4).value=fmtD(x.b,c)||null;ws.getCell(rr,5).value=fmtD(x.r,c)||null;ws.getCell(rr,6).value=x.t||null;
+      for(let col=1;col<=9;col++){const cl=ws.getCell(rr,col);cl.border=BOX;cl.font=F('Khmer OS Siemreap',11);
+        cl.alignment=col<=3?{horizontal:'center',vertical:'middle'}:col===6?{horizontal:'left',vertical:'middle',wrapText:true}:{horizontal:'left',vertical:'middle'}}
+      ws.getRow(rr).height=22.8});
+    r+=S;
+  });
+  r+=1;
+  put('A'+r,footLine(c),F('Kh Siemreap',11),{vertical:'middle'});ws.getRow(r).height=24.6;r+=1;
+  ws.mergeCells(r,1,r,4);ws.mergeCells(r,6,r,9);
+  put(ws.getCell(r,1).address,'បានឃើញ និង ឯកភាព',F('Khmer OS Muol Light',11),{horizontal:'center'});
+  put(ws.getCell(r,6).address,'រៀបចំដោយ',F('Khmer OS Muol Light',12),{horizontal:'center'});r+=1;
+  ws.mergeCells(r,1,r,4);ws.mergeCells(r,6,r,9);
+  put(ws.getCell(r,1).address,c.pt,F('Khmer OS Muol Light',11),{horizontal:'center'});
+  put(ws.getCell(r,6).address,c.tt,F('Khmer OS Muol Light',12),{horizontal:'center'});r+=3;
+  ws.mergeCells(r,1,r,4);ws.mergeCells(r,6,r,9);
+  put(ws.getCell(r,1).address,c.pn||'',F('Khmer OS Siemreap',11),{horizontal:'center'});
+  put(ws.getCell(r,6).address,c.tn||'',F('Khmer OS Siemreap',11),{horizontal:'center'});
+  ws.pageSetup.printArea='A1:I'+r;
+  return ws;
+}
+function writeStatSheet(wb,c,mk,multi){
+  const R=compute(c,mk);const ws=wb.addWorksheet(('ស្ថិតិ '+monthName(mk)+(multi?' '+mk.split('-')[0]:'')).slice(0,31),{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  const F=(b,sz=11)=>({name:'Khmer OS Siemreap',size:sz,bold:!!b});
+  [6,22,7,9,9,12,12].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  ws.mergeCells('A1:G1');Object.assign(ws.getCell('A1'),{value:'ស្ថិតិសិស្សខ្ចីសៀវភៅរឿងនិទាន ថ្នាក់'+c.cls+' — '+monthLine(c,mk),font:{name:'Khmer OS Muol Light',size:12},alignment:{horizontal:'center',vertical:'middle',wrapText:true}});ws.getRow(1).height=40;
+  const sum=[['សិស្សសរុប',R.n],['សិស្សស្រី',R.f],['ចំនួនខ្ចីសរុប',R.borrow],['បានសង',R.ret],['មិនទាន់សង',R.pend],['ហួសកំណត់/សងយឺត',R.late],['សិស្សបានខ្ចីយ៉ាងហោចណាស់១ក្បាល',R.active],['រយៈពេលខ្ចីមធ្យម (ថ្ងៃ)',+R.avg.toFixed(1)]];
+  let r=3;sum.forEach(([a,b])=>{ws.mergeCells(r,1,r,3);const x=ws.getCell(r,1);x.value=a;x.font=F(true);const y=ws.getCell(r,4);y.value=b;y.font=F();y.alignment={horizontal:'center'};[1,2,3,4].forEach(cc=>ws.getCell(r,cc).border=BOX);r++});
+  r++;const hd=['លរ','ឈ្មោះសិស្ស','ភេទ','ខ្ចី','បានសង','មិនទាន់សង','ថ្ងៃខ្ចីមធ្យម'];
+  hd.forEach((h,i)=>{const x=ws.getCell(r,i+1);x.value=h;x.font=F(true);x.alignment={horizontal:'center',vertical:'middle'};x.border=BOX;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEFE8D3'}}});r++;
+  R.per.forEach(p=>{[p.i+1,p.s.n,p.s.s,p.cnt,p.rt,p.pd,p.avg!=null?+p.avg.toFixed(1):'—'].forEach((v,i)=>{const x=ws.getCell(r,i+1);x.value=v;x.font=F();x.border=BOX;x.alignment={horizontal:i===1?'left':'center'}});r++});
+  r++;['លរ','ឈ្មោះសៀវភៅ','','','ចំនួនខ្ចី'].forEach((h,i)=>{const x=ws.getCell(r,i+1);x.value=h||null;x.font=F(true);x.border=BOX;x.alignment={horizontal:'center'};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEFE8D3'}}});ws.mergeCells(r,2,r,4);r++;
+  Object.entries(R.books).sort((a,b)=>b[1]-a[1]).forEach(([t,n],i)=>{ws.mergeCells(r,2,r,4);[i+1,t,null,null,n].forEach((v,j)=>{const x=ws.getCell(r,j+1);if(v!=null)x.value=v;x.font=F();x.border=BOX;x.alignment={horizontal:j===1?'left':'center'}});r++});
+}
+$('bXl').onclick=async()=>{
+  if(!window.ExcelJS)return toast('បណ្ណាល័យ Excel មិនទាន់ផ្ទុករួច');
+  const c=C();const mks=Object.keys(c.months).filter(k=>compute(c,k).borrow).sort();
+  let multi=false;
+  if(mks.length>1&&!(mks.length===1&&mks[0]===c.cm))multi=confirm('ថ្នាក់នេះមានទិន្នន័យ '+kh(mks.length)+' ខែ។\n\nចុច OK = នាំចេញគ្រប់ខែ (មួយខែមួយ Sheet)\nចុច Cancel = នាំចេញតែខែ'+monthName(c.cm));
+  busy(1,'កំពុងបង្កើត Excel...');
+  try{
+    const wb=new ExcelJS.Workbook();wb.creator='សាលាបឋមសិក្សាព្រៃអារ';
+    const list=multi?mks:[c.cm];
+    list.forEach(mk=>writeListSheet(wb,c,mk,multi));
+    list.forEach(mk=>writeStatSheet(wb,c,mk,multi));
+    const buf=await wb.xlsx.writeBuffer();
+    download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),(multi?'បញ្ជីសិស្សខ្ចីសៀវភៅរឿងនិទាន_ថ្នាក់'+safeName(c.cls)+'_គ្រប់ខែ':fileBase())+'.xlsx');
+    toast('✓ បាននាំចេញ Excel');
+  }catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត Excel')}
+  busy(0);
+};
+
+/* ================= WORD EXPORT ================= */
+$('bWd').onclick=async()=>{
+  if(!window.docx)return toast('បណ្ណាល័យ Word មិនទាន់ផ្ទុករួច');
+  busy(1,'កំពុងបង្កើត Word...');
+  try{
+    const D=window.docx,c=C();
+    const SIEM='Khmer OS Siemreap',BATT='Khmer OS Battambang',MUOL='Khmer OS Muol Light';
+    const run=(text,font,size,o={})=>new D.TextRun({text,font,size:size*2,bold:!!o.bold,break:o.br?1:undefined});
+    const para=(runs,al,o={})=>new D.Paragraph({children:runs,alignment:al,keepNext:!!o.kn,spacing:{before:0,after:o.after??0,line:o.line??276}});
+    const CTR=D.AlignmentType.CENTER,LEFT=D.AlignmentType.LEFT;
+    const W=9890,tot=COLW.reduce((a,b)=>a+b);const cw=COLW.map(w=>Math.round(w/tot*W));
+    const bd={style:D.BorderStyle.SINGLE,size:4,color:'000000'};const BD={top:bd,bottom:bd,left:bd,right:bd};
+    const cell=(text,i,o={})=>new D.TableCell({width:{size:cw[i],type:D.WidthType.DXA},verticalAlign:D.VerticalAlign.CENTER,verticalMerge:o.vm,borders:BD,
+      margins:{left:60,right:60,top:0,bottom:0},children:[para([run(text||'',SIEM,11,{bold:o.bold})],o.al||LEFT,{line:240,kn:o.kn})]});
+    const rows=[];
+    rows.push(new D.TableRow({tableHeader:true,cantSplit:true,height:{value:456,rule:D.HeightRule.ATLEAST},
+      children:['លរ','ឈ្មោះសិស្ស','ភេទ','ថ្ងៃខែឆ្នាំខ្ចី','ថ្ងៃខែឆ្នាំសង','ឈ្មោះសៀវភៅ','ហត្ថលេខា'].map((h,i)=>cell(h,i,{bold:true,al:CTR}))}));
+    rows.push(new D.TableRow({height:{value:288,rule:D.HeightRule.ATLEAST},children:cw.map((_,i)=>cell('',i))}));
+    c.students.forEach((s,i)=>{const sl=slotsOf(s.id,c);sl.forEach((x,k)=>{
+      const kn=k<sl.length-1;const vm=sl.length>1?(k===0?D.VerticalMergeType.RESTART:D.VerticalMergeType.CONTINUE):undefined;
+      rows.push(new D.TableRow({cantSplit:true,height:{value:456,rule:D.HeightRule.ATLEAST},children:[
+        cell(k===0?kh(i+1):'',0,{vm,al:CTR,kn}),cell(k===0?s.n:'',1,{vm,al:CTR,kn}),cell(k===0?s.s:'',2,{vm,al:CTR,kn}),
+        cell(fmtD(x.b,c),3,{kn}),cell(fmtD(x.r,c),4,{kn}),cell(x.t,5,{kn}),cell('',6,{kn})]}))})});
+    const table=new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:cw,layout:D.TableLayoutType.FIXED,rows});
+    const nob={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};const NB={top:nob,bottom:nob,left:nob,right:nob,insideHorizontal:nob,insideVertical:nob};
+    const sc=(lines)=>new D.TableCell({width:{size:W/2,type:D.WidthType.DXA},borders:{top:nob,bottom:nob,left:nob,right:nob},children:lines});
+    const sign=new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:[W/2,W/2],borders:NB,rows:[new D.TableRow({children:[
+      sc([para([run('បានឃើញ និង ឯកភាព',MUOL,11)],CTR,{line:360}),para([run(c.pt,MUOL,11)],CTR,{line:360,after:900}),para([run(c.pn||'',SIEM,11)],CTR)]),
+      sc([para([run('រៀបចំដោយ',MUOL,12)],CTR,{line:360}),para([run(c.tt,MUOL,12)],CTR,{line:360,after:900}),para([run(c.tn||'',SIEM,11)],CTR)])]})]});
+    const doc=new D.Document({creator:'សាលាបឋមសិក្សាព្រៃអារ',title:titleLine(c),
+      styles:{default:{document:{run:{font:SIEM,size:22}}}},
+      sections:[{properties:{page:{size:{width:11906,height:16838,orientation:D.PageOrientation.PORTRAIT},margin:{top:1080,bottom:1080,left:1008,right:1008,header:432,footer:432}}},
+      children:[
+        para([run('ព្រះរាជាណាចក្រកម្ពុជា',MUOL,11),run('ជាតិ សាសនា ព្រះមហាក្សត្រ',MUOL,11,{br:true})],CTR,{line:300}),
+        para([run(c.school,SIEM,12)],LEFT,{line:300}),
+        para([run(titleLine(c),BATT,12),run(yearLine(c),BATT,12,{br:true})],CTR,{line:300}),
+        para([run(monthLine(c),BATT,12)],CTR,{line:300,after:80}),
+        table,
+        new D.Paragraph({spacing:{before:200,after:60},children:[run(footLine(c),SIEM,11)]}),
+        sign]}]});
+    const blob=await D.Packer.toBlob(doc);download(blob,fileBase()+'.docx');toast('✓ បាននាំចេញ Word');
+  }catch(e){console.error(e);toast('មានបញ្ហាក្នុងការបង្កើត Word')}
+  busy(0);
+};
+
+/* ================= EXCEL IMPORT ================= */
+const fImp=$('fImp');
+fImp.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!window.ExcelJS)return toast('បណ្ណាល័យ Excel មិនទាន់ផ្ទុករួច');
+  busy(1,'កំពុងអានឯកសារ Excel...');
+  try{await importXlsx(await f.arrayBuffer())}catch(err){console.error(err);toast('មិនអាចអានឯកសារនេះបានទេ')}
+  busy(0)};
+function dateVal(v){if(v instanceof Date)return v;if(v&&typeof v==='object'&&v.result instanceof Date)return v.result;return cellText(v)}
+function cellText(v){if(v==null)return '';if(typeof v==='object'){if(v instanceof Date)return '';if(v.richText)return v.richText.map(t=>t.text).join('');if(v.text!=null)return String(v.text);if(v.result!=null)return cellText(v.result);return ''}return String(v)}
+function parseDate(v,mon,yr,log){
+  if(v==null||v==='')return '';
+  if(v instanceof Date){let d=v.getUTCDate(),m=v.getUTCMonth()+1,y=v.getUTCFullYear();
+    if(mon&&m!==mon&&d===mon&&m<=31){const t=d;d=m;m=t;log.swap++}
+    if(mon&&m!==mon)log.out++;
+    return y+'-'+pad(m)+'-'+pad(d)}
+  const s=unkh(String(v)).trim();if(!s)return '';
+  if(/^\d{4,6}(\.\d+)?$/.test(s)){const dt=new Date(Date.UTC(1899,11,30)+Number(s)*DAY);return parseDate(dt,mon,yr,log)}
+  const mt=s.match(/^(\d{1,2})\D+(\d{1,3})\D+(\d{2,4})$/);
+  if(mt){let d=+mt[1],m=+mt[2],y=+mt[3];if(y<100)y+=2000;
+    if(m>12){const ms=mt[2];let fix=null;for(let i=0;i<ms.length;i++){const t=+(ms.slice(0,i)+ms.slice(i+1));if(mon&&t===mon){fix=t;break}}
+      if(fix){m=fix;log.fix++}else if(d<=12&&m<=31){const t=d;d=m;m=t}else{log.bad++;return ''}}
+    if(m>=1&&m<=12&&d>=1&&d<=31){if(mon&&m!==mon)log.out++;return y+'-'+pad(m)+'-'+pad(d)}}
+  log.bad++;return '';
+}
+async function importXlsx(buf){
+  const wb=new ExcelJS.Workbook();await wb.xlsx.load(buf);
+  const log={swap:0,fix:0,bad:0,out:0,sheets:0,stu:0};
+  let cls=null;
+  for(const ws of wb.worksheets){
+    let hr=0;for(let r=1;r<=15&&!hr;r++){for(let cc=1;cc<=9;cc++){if(cellText(ws.getCell(r,cc).value).includes('ឈ្មោះសិស្ស')){hr=r;break}}}
+    if(!hr)continue;
+    // detect header columns
+    const col={};for(let cc=1;cc<=12;cc++){const hc=ws.getCell(hr,cc);if(hc.isMerged&&hc.master.address!==hc.address)continue;const t=cellText(hc.value);const set=(k)=>{if(!col[k])col[k]=cc};if(/លរ|ល\.រ/.test(t))set('no');else if(t.includes('ឈ្មោះសិស្ស'))set('n');else if(t.includes('ភេទ'))set('s');else if(t.includes('ខ្ចី'))set('b');else if(t.includes('សង'))set('r');else if(t.includes('សៀវភៅ'))set('t')}
+    if(!col.n||!col.t)continue;col.no=col.no||1;
+    const top=[1,2,3,4].map(r=>[1,2,3].map(cc=>cellText(ws.getCell(r,cc).value)).join(' ')).concat(ws.name);
+    let mon=0;KM.forEach((n,i)=>{if(top.some(t=>t.includes(n)))mon=i+1});
+    const yrTxt=unkh(top.join(' '));const yy=(yrTxt.match(/(20\d\d)\s*-\s*(20\d\d)/)||[]);
+    if(!cls){cls=C();if(cls.students.length&&!confirm('នាំចូលទៅក្នុងថ្នាក់'+cls.cls+' (បច្ចុប្បន្ន)?\nOK = បញ្ចូលក្នុងថ្នាក់នេះ (ធ្វើបច្ចុប្បន្នភាពខែដែលមានក្នុងឯកសារ)\nCancel = បង្កើតថ្នាក់ថ្មី')){cls=blankClass('ថ្មី');DB.classes[cls.id]=cls;DB.cur=cls.id}
+      const sc=cellText(ws.getCell('A2').value).trim();if(sc&&!/ព្រះរាជាណាចក្រ/.test(sc))cls.school=sc;
+      const t3=cellText(ws.getCell('A3').value);const mc=t3.match(/ថ្នាក់\s*(ទី[^\n]+)/);if(mc)cls.cls=mc[1].trim();
+      if(yy[1])cls.year=kh(yy[1])+' - '+kh(yy[2]);}
+    const students=[];let cur=null;
+    for(let r=hr+1;r<=ws.rowCount;r++){
+      const nc=ws.getCell(r,col.n);const no=cellText(ws.getCell(r,col.no).value);
+      if(/បញ្ចប់|បញ្ឃប់|បានឃើញ|រៀបចំដោយ/.test(no+cellText(nc.value)))break;
+      const isCont=nc.isMerged&&nc.master.address!==nc.address;
+      const name=isCont?'':cellText(nc.value).trim();
+      const t=cellText(ws.getCell(r,col.t).value).trim();
+      const bv=col.b?ws.getCell(r,col.b).value:null,rv=col.r?ws.getCell(r,col.r).value:null;
+      if(name){cur={n:name,s:/ស/.test(cellText(ws.getCell(r,col.s||3).value))?'ស':'ប',sl:[]};students.push(cur)}
+      if(!cur)continue;
+      if(!name&&!isCont&&!t&&!bv&&!rv)continue;
+      const bvT=dateVal(bv),rvT=dateVal(rv);
+      cur.sl.push({b:parseDate(bvT,mon,0,log),r:parseDate(rvT,mon,0,log),t});
+    }
+    if(!students.length)continue;
+    let y=0;students.some(s=>s.sl.some(x=>{if(x.b){y=+x.b.slice(0,4);return true}}));
+    if(!y)y=yy[1]?(mon>=10?+yy[1]:+yy[2]):new Date().getFullYear();if(!mon)mon=new Date().getMonth()+1;
+    const mk=y+'-'+pad(mon);cls.months[mk]={rows:{}};
+    const maxS=Math.max(...students.map(s=>s.sl.length));if(maxS>cls.slots)cls.slots=maxS;
+    students.forEach(s=>{let st=cls.students.find(x=>x.n===s.n);if(!st){st={id:uid(),n:s.n,s:s.s};cls.students.push(st)}else st.s=s.s;
+      cls.months[mk].rows[st.id]=s.sl.map(x=>({...x}));s.sl.forEach(x=>{if(x.t&&!cls.books.includes(x.t))cls.books.push(x.t)})});
+    // teacher name
+    tnSearch:for(let r=1;r<=ws.rowCount;r++){for(let cc=1;cc<=9;cc++){if(cellText(ws.getCell(r,cc).value).includes('គ្រូប្រចាំថ្នាក់')){for(let rr=r+1;rr<=r+4;rr++){for(let c2=1;c2<=9;c2++){const v=cellText(ws.getCell(rr,c2).value).replace(/[\u200b\s]+/g,' ').trim();if(v){cls.tn=v;break tnSearch}}}break tnSearch}}}
+    cls.cm=mk;log.sheets++;log.stu=Math.max(log.stu,students.length);
+  }
+  if(!log.sheets){toast('រកមិនឃើញតារាងដែលមានក្បាល «ឈ្មោះសិស្ស» ទេ');return}
+  save();all();
+  const w=[];if(log.swap)w.push('កែថ្ងៃ-ខែដែល Excel អានច្រឡំ '+kh(log.swap)+' ក្រឡា');if(log.fix)w.push('កែថ្ងៃវាយខុស (ឧ. 8/102/2025 → 8/12/2025) '+kh(log.fix)+' ក្រឡា');if(log.out)w.push('ថ្ងៃនៅក្រៅខែរបស់បញ្ជី '+kh(log.out)+' ក្រឡា (អាចវាយខុស សូមពិនិត្យ)');if(log.bad)w.push('ថ្ងៃមិនអាចអានបាន '+kh(log.bad)+' ក្រឡា (ទុកទទេ សូមពិនិត្យ)');
+  $('impWarn').innerHTML='📥 បាននាំចូល '+kh(log.sheets)+' ខែ • សិស្ស '+kh(log.stu)+' នាក់'+(w.length?'<br>• '+w.join('<br>• '):'');$('impWarn').classList.add('on');
+  toast('✓ នាំចូលបានជោគជ័យ');
+}
+
+/* ================= INIT ================= */
+all();
+</script>
+</body>
+</html>

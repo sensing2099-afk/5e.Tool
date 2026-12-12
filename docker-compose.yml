@@ -1,0 +1,8 @@
+services:
+  school-tool:
+    build: .
+    image: prey-ar-school-tool:latest
+    container_name: prey-ar-school-tool
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -1,0 +1,37 @@
+# 5e.Tool — ប្រព័ន្ធឯកសារសកម្មភាពសិក្សា
+
+ឧបករណ៍ជំនួយសម្រាប់លោកគ្រូ អ្នកគ្រូ សាលាបឋមសិក្សាព្រៃអារ
+
+- `index.html` — ទំព័រដើម (ម៉ូឌុលទាំង ១៣)
+- `apps/khchey-sievphov.html` — សិស្សខ្ចីសៀវភៅរឿងនិទាន (បញ្ចូល • គណនា • នាំចេញ Excel/Word/PDF)
+- `lib/` — ExcelJS, docx, html2canvas, jsPDF (ដំណើរការ offline)
+- `assets/` — ឡូហ្គោសាលា
+
+ដាក់ថតទាំងមូលលើ GitHub/Vercel ឬបើក `index.html` ផ្ទាល់ក្នុង Browser។
+ទិន្នន័យរក្សាទុកក្នុង localStorage របស់ Browser — ប្រើ «បម្រុងទុក (JSON)» ដើម្បីរក្សាទុកបន្ថែម។
+
+## ដាក់ដំណើរការដោយ Docker
+
+ត្រូវការ៖ Docker Desktop (Windows/Mac) ឬ Docker Engine (Linux)។ បើកថតនេះក្នុង Terminal រួចវាយ៖
+
+```bash
+docker compose up -d --build
+```
+
+បើកក្នុង Browser៖ http://localhost:8080  (ពីកុំព្យូទ័រផ្សេងក្នុងបណ្ដាញតែមួយ៖ http://IP-របស់-server:8080)
+
+| ការងារ | ពាក្យបញ្ជា |
+|---|---|
+| មើលស្ថានភាព | `docker compose ps` |
+| មើល log | `docker compose logs -f` |
+| បញ្ឈប់ | `docker compose down` |
+| ធ្វើបច្ចុប្បន្នភាពក្រោយកែឯកសារ | `docker compose up -d --build` |
+| ប្ដូរ port (ឧ. 80) | កែ `"8080:80"` ទៅ `"80:80"` ក្នុង docker-compose.yml |
+
+គ្មាន docker compose? ប្រើ៖
+```bash
+docker build -t prey-ar-school-tool .
+docker run -d --name prey-ar-school-tool -p 8080:80 --restart unless-stopped prey-ar-school-tool
+```
+
+ចំណាំ៖ ទិន្នន័យសិស្សរក្សាទុកក្នុង Browser របស់អ្នកប្រើម្នាក់ៗ (localStorage) មិនមែនលើ server ទេ — គ្រូម្នាក់ៗគួរចុច «បម្រុងទុក (JSON)» ជាប្រចាំ។
