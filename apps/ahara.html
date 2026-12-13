@@ -63,15 +63,6 @@ Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ �
   tools:[{l:'🎯 ចាត់ថ្នាក់អាហារូបត្ថម្ភពី BMI ទាំងអស់',pri:1,run:(c)=>{let n=0,miss=0;c.data.stu.forEach(r=>{if(r.nutM){r.nutM='';n++}if(!autoNut(r,c))miss++});K.toast('បានចាត់ថ្នាក់ពី BMI '+kh(c.data.stu.length-miss)+' នាក់'+(miss?' • ខ្វះទិន្នន័យ '+kh(miss)+' នាក់':'')+(n?' • លុបការកែដោយដៃ '+kh(n):''),4000)}},
     {l:'📅 ដាក់ថ្ងៃពិនិត្យ ថ្នាក់ បន្ទប់ ឱ្យគ្រប់គ្នា',run:(c)=>{const G=c.data.cfg;c.data.stu.forEach(r=>{r.date=G.mdate||r.date;if(G.g)r.g=G.g;if(G.room)r.room=G.room});K.toast('បានកំណត់ '+kh(c.data.stu.length)+' នាក់')}}],
   importers:[
-    {l:'នាំចូលបញ្ជីសិស្ស (ឈ្មោះ ភេទ ថ្ងៃខែឆ្នាំកំណើត)',accept:'.xlsx',run:async(f,c)=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const G=c.data.cfg;
-      let best=null;wb.worksheets.forEach(ws=>{for(let r=1;r<=Math.min(25,ws.rowCount);r++){const col={};for(let j=1;j<=Math.min(40,ws.columnCount);j++){const t=String(K.cellText(ws.getCell(r,j).value)||'').toLowerCase();if(!t)continue;
-        if(col.n==null&&/ឈ្មោះ|name|គោត្តនាម/.test(t)&&!/សាលា|school/.test(t))col.n=j;else if(col.s==null&&/ភេទ|sex|gender/.test(t))col.s=j;else if(col.d==null&&/កំណើត|birth|dob/.test(t))col.d=j;else if(col.g==null&&/^ថ្នាក់|grade/.test(t))col.g=j;else if(col.r==null&&/បន្ទប់|class/.test(t))col.r=j}
-        if(col.n&&col.s&&(!best||col.d&&!best.col.d)){best={ws,r,col};}}});
-      if(!best)throw new Error('រកមិនឃើញជួរចំណងជើង «ឈ្មោះ» និង «ភេទ»');const {ws,r:hr,col}=best;let add=0,upd=0,blank=0;
-      for(let r=hr+1;r<=ws.rowCount;r++){const v=j=>j?K.cellText(ws.getCell(r,j).value):'';const n=String(v(col.n)||'').replace(/\s+/g,' ').trim();if(!n||/^(no|name|sex)$/i.test(n)||/^[A-Za-z ]+\(/.test(n)){if(++blank>5&&add+upd)break;continue}blank=0;
-        if(/^ល\.?រ|^សរុប|^ស្រី$/.test(n))continue;const s=sexOf(v(col.s)),dob=K.parseDate(v(col.d));const ex=c.data.stu.find(x=>x.n.replace(/\s+/g,'')===n.replace(/\s+/g,''));
-        if(ex){ex.s=s;if(dob)ex.dob=dob;upd++}else{c.data.stu.push({id:K.uid(),date:G.mdate||today(),g:String(v(col.g)||G.g||''),room:String(v(col.r)||G.room||''),n,s,dob,h:'',w:'',nutM:'',er:'',el:'',ea:'',rr:'',rl:'',ra:''});add++}}
-      if(!add&&!upd)throw new Error('none');return '📥 បន្ថែមសិស្សថ្មី '+kh(add)+' នាក់ • ធ្វើបច្ចុប្បន្នភាព '+kh(upd)+' នាក់'}},
     {l:"នាំចូលតារាងពេញ (Students' Data)",accept:'.xlsx',run:async(f,c)=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const ws=wb.worksheets[0];const out=[];
       for(let r=8;r<=ws.rowCount;r++){const v=c2=>K.cellText(ws.getCell(r,c2).value);const nm=String(v(5)||'').trim();if(!nm)continue;const flags=[];for(let k=12;k<=34;k++)flags.push(+String(v(k)||0)||0);
         out.push({id:K.uid(),date:K.parseDate(v(2)),g:String(v(3)||''),room:String(v(4)||''),n:nm.replace(/\s+/g,' '),s:sexOf(v(6)),dob:K.parseDate(v(7)),h:K.num(v(9)),w:K.num(v(10)),nutM:'',...fromFlags(flags)})}
