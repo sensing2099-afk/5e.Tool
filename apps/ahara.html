@@ -8,14 +8,14 @@
 <title>អាហារូបត្ថម្ភ | សាលាបឋមសិក្សាព្រៃអារ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../lib/5e-kit.css?v=08d0461e">
+<link rel="stylesheet" href="../lib/5e-kit.css?v=5b8f9e02">
 </head>
 <body>
 <script src="../lib/exceljs.min.js" defer></script>
 <script src="../lib/docx.umd.js" defer></script>
 <script src="../lib/html2canvas.min.js" defer></script>
 <script src="../lib/jspdf.umd.min.js" defer></script>
-<script src="../lib/5e-kit.js?v=08d0461e"></script>
+<script src="../lib/5e-kit.js?v=5b8f9e02"></script>
 <script>
 "use strict";
 addEventListener('DOMContentLoaded',()=>{
@@ -30,7 +30,9 @@ const NCOL=['#8a6516','#e0b04a','#1f7a4a','#e07b00','#b8322b'];
 const hm=h=>{h=+h;if(!h)return null;return h>3?h/100:h};
 const bmi=r=>{const h=hm(r.h),w=+r.w;return h&&w?w/(h*h):null};
 /* age in completed months at measurement date */
-const ageM=r=>{const b=K.parseDate(r.dob),d=r.date||new Date().toISOString().slice(0,10);if(!b)return null;const [y1,m1,d1]=b.split('-').map(Number),[y2,m2,d2]=d.split('-').map(Number);let m=(y2-y1)*12+(m2-m1);if(d2<d1)m--;return m+Math.max(0,(d2-d1+(d2<d1?30.4375:0)))/30.4375};
+const ageM=r=>{const b=K.parseDate(r.dob),d=r.date||new Date().toISOString().slice(0,10);if(!b)return null;const ms=Date.parse(d+'T00:00:00Z')-Date.parse(b+'T00:00:00Z');return ms>=0?ms/864e5/30.4375:null};
+const yrs=r=>{const b=K.parseDate(r.dob),d=r.date;if(!b||!d)return null;let y=+d.slice(0,4)-+b.slice(0,4);if(d.slice(5)<b.slice(5))y--;return y};
+const clsGR=c=>{const m=String(c.info.cls||'').match(/ទី\s*([០-៩\d]+)\s*\(?\s*([\u1780-\u17FF])?/);return m?{g:K.unkh(m[1]),room:m[2]||''}:{g:'',room:''}};
 /* WHO 2007 BMI-for-age z-score, with WHO's adjustment beyond ±3 SD */
 const zbfa=r=>{const b=bmi(r),a=ageM(r);if(!b||a==null||a<60||a>=229)return null;const T=WHO_BFA[r.s==='ស'?2:1];const lo=Math.floor(a)-60,f=a-Math.floor(a);const p0=T[lo],p1=T[Math.min(lo+1,T.length-1)];
   const [L,M,S]=[0,1,2].map(i=>p0[i]+f*(p1[i]-p0[i]));const sd=k=>M*Math.pow(1+L*S*k,1/L);let z=(Math.pow(b/M,L)-1)/(S*L);
@@ -42,16 +44,52 @@ const fromFlags=f=>{const pick=(a,off)=>a.findIndex((_,k)=>f[off+k]);const er=pi
   return {er:er>=0?EYE[er]:'',el:el>=0?EYE[el]:'',ea:ea>=0?EYEA[ea+1]:'',rr:f[15]?'ជាប់':f[16]?'ធ្លាក់':'',rl:f[17]?'ជាប់':f[18]?'ធ្លាក់':'',ra:(i=>i>=0?EARA[i+1]:'')([19,20,21,22].findIndex(k=>f[k]))}};
 const sexOf=v=>{v=String(v??'').trim();return /^(ស|ស្រី|f|female|1)$/i.test(v)?'ស':'ប'};
 const today=()=>new Date().toISOString().slice(0,10);
+let XLPOS=null;
+const XLS=(c,S)=>(ws,{d0})=>{if(!XLPOS)return;const P=XLPOS,sh="'"+P.sheet.replace(/'/g,"''")+"'!";const L=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  const rg=col=>sh+'$'+col+'$'+P.d0+':$'+col+'$'+P.d1;const F=(r,col,formula,nf)=>{const cl=ws.getCell(r,col);const old=cl.value;cl.value={formula,result:typeof old==='number'?old:undefined};if(nf)cl.numFmt=nf};
+  const flagCol=k=>L(11+k);const rows=[{t:`COUNTA(${rg('E')})`,f:`COUNTIF(${rg('F')},"ស")`}];
+  [0,1,2,3,4].forEach(k=>rows.push({t:`${sh}${flagCol(k)}${P.Tr}`,f:`${sh}${flagCol(k)}${P.Fr}`}));[11,12,13,14].forEach(k=>rows.push({t:`${sh}${flagCol(k)}${P.Tr}`,f:`${sh}${flagCol(k)}${P.Fr}`}));
+  const eye=`((${rg('R')}+${rg('S')}+${rg('U')}+${rg('V')})>0)`,ear=`((${rg('AB')}+${rg('AD')})>0)`;rows.push({t:`SUMPRODUCT(--${eye})`,f:`SUMPRODUCT(--(${rg('F')}="ស"),--${eye})`});rows.push({t:`SUMPRODUCT(--${ear})`,f:`SUMPRODUCT(--(${rg('F')}="ស"),--${ear})`});
+  rows.forEach((x,i)=>{const r=d0+i;F(r,3,x.t);F(r,4,x.f);F(r,5,`IF($C$${d0}=0,"",C${r}/$C$${d0})`,'0.0%')});XLPOS=null};
+const XL=(c,S)=>(ws,{r0,d0,d1,wb})=>{const G=c.data.cfg;const L=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  /* reference sheet: WHO 2007 BMI-for-age LMS + cut-offs */
+  const W=wb.getWorksheet('WHO_BMI')||wb.addWorksheet('WHO_BMI',{state:'hidden'});XLPOS={sheet:ws.name,Fr:r0+3,Tr:r0+4,d0,d1};W.getRow(1).values=['key (sex*1000+month)','L','M','S','','cut-off','z'];
+  let rr=2;[1,2].forEach(sx=>WHO_BFA[sx].forEach((p,i)=>{W.getRow(rr++).values=[sx*1000+60+i,...p]}));
+  [['ធាត់ >',+G.ob],['លើសទម្ងន់ >',+G.ov],['ស្គម <',+G.th],['ស្គមខ្លាំង <',+G.sv]].forEach(([l,v],i)=>{W.getCell(2+i,6).value=l;W.getCell(2+i,7).value=v});
+  W.getCell(7,6).value='ប្រភព៖ WHO 2007 BMI-for-age (AnthroPlus) • sex 1=ប្រុស 2=ស្រី';[22,10,10,10,3,16,8].forEach((w,i)=>W.getColumn(i+1).width=w);
+  const helper=['ខែ','L','M','S','z0','z-score'];const H0=36;/* AJ.. */helper.forEach((h,i)=>{const cl=ws.getCell(r0+2,H0+i);cl.value=h;cl.font={name:'Khmer OS Battambang',size:8}});
+  const D=iso=>{if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+  S.forEach((r,i)=>{const row=d0+i;const A=x=>L(x)+row;const f=(col,formula,result,nf)=>{const cl=ws.getCell(row,col+1);cl.value={formula,result:result===''||result==null?undefined:result};if(nf)cl.numFmt=nf};
+    // real dates
+    [[1,r.date],[6,r.dob]].forEach(([col,iso])=>{const d=D(K.parseDate(iso));if(d){const cl=ws.getCell(row,col+1);cl.value=d;cl.numFmt='dd/mm/yyyy'}});
+    const b=bmi(r),a=ageM(r),z=zbfa(r);
+    f(7,`IF(OR(${A(1)}="",${A(6)}=""),"",DATEDIF(${A(6)},${A(1)},"y"))`,yrs(r));
+    f(10,`IF(OR(${A(8)}="",${A(9)}="",${A(8)}=0),"",${A(9)}/(IF(${A(8)}>3,${A(8)}/100,${A(8)})^2))`,b?+b.toFixed(4):'','0.00');
+    const mo=L(H0-1)+row,Lc=L(H0)+row,Mc=L(H0+1)+row,Sc=L(H0+2)+row,z0=L(H0+3)+row,zz=L(H0+4)+row;const sx=`IF(${A(5)}="ស",2,1)`;
+    f(H0-1,`IF(OR(${A(1)}="",${A(6)}=""),"",(${A(1)}-${A(6)})/30.4375)`,a);
+    const lms=k=>{const lo=`VLOOKUP(${sx}*1000+INT(${mo}),WHO_BMI!$A:$D,${k},0)`,hi=`IFERROR(VLOOKUP(${sx}*1000+INT(${mo})+1,WHO_BMI!$A:$D,${k},0),${lo})`;return `IF(OR(${mo}="",${mo}<60,${mo}>=229),"",${lo}+(${mo}-INT(${mo}))*(${hi}-${lo}))`};
+    f(H0,lms(2));f(H0+1,lms(3));f(H0+2,lms(4));
+    f(H0+3,`IF(OR(${Lc}="",${A(10)}=""),"",((${A(10)}/${Mc})^${Lc}-1)/(${Sc}*${Lc}))`);
+    const SD=k=>`${Mc}*(1+${Lc}*${Sc}*(${k}))^(1/${Lc})`;
+    f(H0+4,`IF(${z0}="","",IF(${z0}>3,3+(${A(10)}-${SD(3)})/(${SD(3)}-${SD(2)}),IF(${z0}<-3,-3+(${A(10)}-${SD(-3)})/(${SD(-2)}-${SD(-3)}),${z0})))`,z==null?'':+z.toFixed(4),'0.00');
+    if(!r.nutM){const T=k=>`WHO_BMI!$G$${k}`,ok=`${zz}<>""`,fl=FLAGS(r,c);
+      [`IF(AND(${ok},N(${zz})>${T(2)}),1,0)`,`IF(AND(${ok},N(${zz})>${T(3)},N(${zz})<=${T(2)}),1,0)`,`IF(AND(${ok},N(${zz})<=${T(3)},N(${zz})>=${T(4)}),1,0)`,`IF(AND(${ok},N(${zz})<${T(4)},N(${zz})>=${T(5)}),1,0)`,`IF(AND(${ok},N(${zz})<${T(5)}),1,0)`]
+        .forEach((fx,k)=>f(11+k,fx,fl[k]))}});
+  // female / total rows (header rows 4 and 5)
+  const fem=FLAGS,Fr=r0+3,Tr=r0+4;for(let k=0;k<23;k++){const col=L(11+k);const fv=S.filter(x=>x.s==='ស').reduce((a,x)=>a+FLAGS(x,c)[k],0),tv=S.reduce((a,x)=>a+FLAGS(x,c)[k],0);
+    ws.getCell(Fr,12+k).value={formula:`COUNTIFS($F$${d0}:$F$${d1},"ស",${col}$${d0}:${col}$${d1},1)`,result:fv};ws.getCell(Tr,12+k).value={formula:`SUM(${col}${d0}:${col}${d1})`,result:tv}}
+  for(let i=-1;i<5;i++)ws.getColumn(H0+i+1).hidden=true;
+};
 Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ និងពិនិត្យសុខភាពសិស្ស',icon:'🎓',short:'អាហារូបត្ថម្ភ',
   infoFields:['school','cls','year','tot','fem','tn','tt','pt','pt2','place','lunar','date'],
   seed:()=>({info:{cls:'ទី៥(ខ)',tot:40},data:{cfg:{en:'Prey Ar Primary School',mdate:'2026-07-12',g:'5',room:'ខ',ob:2,ov:1,th:-2,sv:-3},
     stu:SEED.ahara.rows.map(r=>({id:K.uid(),date:r.date,g:String(r.g),room:r.r,n:r.n.replace(/\s+/g,' '),s:r.s==='ស'?'ស':'ប',dob:r.dob,h:r.h,w:r.w,nutM:'',...fromFlags(r.flags)}))}}),
   sections:[
-    {k:'cfg',t:'form',l:'ការកំណត់ការពិនិត្យ',fields:[{k:'en',l:'Name of School (អក្សរឡាតាំង)',def:'Prey Ar Primary School'},{k:'mdate',l:'ថ្ងៃពិនិត្យ (លំនាំដើមសម្រាប់សិស្សថ្មី)',ty:'date'},{k:'g',l:'ថ្នាក់ទី (លំនាំដើម)'},{k:'room',l:'បន្ទប់ (លំនាំដើម)'},
+    {k:'cfg',t:'form',l:'ការកំណត់ការពិនិត្យ',fields:[{k:'en',l:'Name of School (អក្សរឡាតាំង)',def:'Prey Ar Primary School'},{k:'mdate',l:'ថ្ងៃពិនិត្យ (លំនាំដើមសម្រាប់សិស្សថ្មី)',ty:'date'},{k:'g',l:'ថ្នាក់ទី (ទទេ = យកពីឈ្មោះថ្នាក់)'},{k:'room',l:'បន្ទប់ (ទទេ = យកពីឈ្មោះថ្នាក់)'},
       {k:'ob',l:'ធាត់ ៖ z-score លើស',ty:'num',def:2},{k:'ov',l:'លើសទម្ងន់ ៖ z-score លើស',ty:'num',def:1},{k:'th',l:'ស្គម ៖ z-score ក្រោម',ty:'num',def:-2},{k:'sv',l:'ស្គមខ្លាំង ៖ z-score ក្រោម',ty:'num',def:-3},
       {k:'note',l:'វិធីគណនា',calc:()=>'BMI = ទម្ងន់ ÷ កម្ពស់² • z-score តាមតារាង WHO 2007 (BMI-for-age ៥–១៩ឆ្នាំ) តាមភេទ និងអាយុគិតជាខែ'}]},
     {k:'stu',t:'list',l:'ទិន្នន័យសិស្ស (កម្ពស់ ទម្ងន់ ភ្នែក ត្រចៀក)',add:'＋ បន្ថែមសិស្ស',roster:{n:'n',s:'s'},rerender:['h','w','dob','s','date','nutM'],
-      onNew:(r,c)=>{const G=c.data.cfg;r.date=G.mdate||today();r.g=G.g||'';r.room=G.room||'';r.nutM=''},
+      onNew:(r,c)=>{const G=c.data.cfg,X=clsGR(c);r.date=G.mdate||today();r.g=G.g||X.g;r.room=G.room||X.room;r.nutM=''},
       fields:[{k:'date',l:'កាលបរិច្ឆេទ',ty:'date',w:'135px'},{k:'g',l:'ថ្នាក់ទី',w:'50px'},{k:'room',l:'បន្ទប់',w:'50px'},{k:'n',l:'ឈ្មោះ',w:'150px'},{k:'s',l:'ភេទ',ty:'sel',o:['ប','ស'],def:'ប',sex:1,w:'55px'},
         {k:'dob',l:'ថ្ងៃខែឆ្នាំកំណើត',ty:'date',w:'135px'},{k:'age',l:'អាយុ',calc:r=>{const a=ageM(r);return a==null?'':kh(Math.floor(a/12))+'ឆ្នាំ '+kh(Math.floor(a%12))+'ខែ'}},
         {k:'h',l:'កម្ពស់ (m ឬ cm)',ty:'num',w:'70px'},{k:'w',l:'ទម្ងន់ (kg)',ty:'num',w:'70px'},{k:'bmi',l:'BMI',calc:r=>{const b=bmi(r);return b?kh(b.toFixed(2)):''}},
@@ -61,7 +99,7 @@ Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ �
         {k:'er',l:'ភ្នែកស្ដាំ',ty:'sel',o:['',...EYE],w:'70px'},{k:'el',l:'ភ្នែកឆ្វេង',ty:'sel',o:['',...EYE],w:'70px'},{k:'ea',l:'តាមដានភ្នែក',ty:'sel',o:EYEA,w:'130px'},
         {k:'rr',l:'ត្រចៀកស្ដាំ',ty:'sel',o:['',...EAR],w:'70px'},{k:'rl',l:'ត្រចៀកឆ្វេង',ty:'sel',o:['',...EAR],w:'70px'},{k:'ra',l:'តាមដានត្រចៀក',ty:'sel',o:EARA,w:'130px'}]}],
   tools:[{l:'🎯 ចាត់ថ្នាក់អាហារូបត្ថម្ភពី BMI ទាំងអស់',pri:1,run:(c)=>{let n=0,miss=0;c.data.stu.forEach(r=>{if(r.nutM){r.nutM='';n++}if(!autoNut(r,c))miss++});K.toast('បានចាត់ថ្នាក់ពី BMI '+kh(c.data.stu.length-miss)+' នាក់'+(miss?' • ខ្វះទិន្នន័យ '+kh(miss)+' នាក់':'')+(n?' • លុបការកែដោយដៃ '+kh(n):''),4000)}},
-    {l:'📅 ដាក់ថ្ងៃពិនិត្យ ថ្នាក់ បន្ទប់ ឱ្យគ្រប់គ្នា',run:(c)=>{const G=c.data.cfg;c.data.stu.forEach(r=>{r.date=G.mdate||r.date;if(G.g)r.g=G.g;if(G.room)r.room=G.room});K.toast('បានកំណត់ '+kh(c.data.stu.length)+' នាក់')}}],
+    {l:'📅 ដាក់ថ្ងៃពិនិត្យ ថ្នាក់ បន្ទប់ ឱ្យគ្រប់គ្នា',run:(c)=>{const G=c.data.cfg;const X=clsGR(c);c.data.stu.forEach(r=>{r.date=G.mdate||r.date;r.g=G.g||X.g||r.g;r.room=G.room||X.room||r.room});K.toast('បានកំណត់ '+kh(c.data.stu.length)+' នាក់')}}],
   importers:[
     {l:"នាំចូលតារាងពេញ (Students' Data)",accept:'.xlsx',run:async(f,c)=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const ws=wb.worksheets[0];const out=[];
       for(let r=8;r<=ws.rowCount;r++){const v=c2=>K.cellText(ws.getCell(r,c2).value);const nm=String(v(5)||'').trim();if(!nm)continue;const flags=[];for(let k=12;k<=34;k++)flags.push(+String(v(k)||0)||0);
@@ -86,12 +124,12 @@ Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ �
         [...NUT,...EYEL,...EYEL].map(x=>H(x)).concat([H('បានជួបគ្រូពេទ្យផ្នែកភ្នែក',{cs:3}),H('មិនបានទៅ ជួបពេទ្យ',{rs:2}),H('ជាប់',{rs:2}),H('ធ្លាក់',{rs:2}),H('ជាប់',{rs:2}),H('ធ្លាក់',{rs:2}),H('បានជួបគ្រូពេទ្យផ្នែកត្រចៀក',{cs:3}),H('មិនបានទៅ ជួបពេទ្យ',{rs:2})]),
         [...['No','Date (dd/mm/yyyy)','Grade','Class','Name','Sex (0=M, 1=F)','Date of Birth (dd/mm/yyyy)','Age','Height (cm)','Weight (kg)','BMI'].map(x=>H(x,{rs:3,f:'k'})),...NUTSD,...EYEC,...EYEC,'គ្មានបញ្ហា','ទទួលវ៉ែនតា','ព្យាបាលជំងឺភ្នែក','គ្មានបញ្ហា','ឧបករណ៍ជំនួយ','ព្យាបាលត្រចៀក'].map(x=>typeof x==='string'?H(x):x),
         Array.from({length:23},(_,k)=>H(String(ffem(k)),{bg:'#daf2f3',sz:9})),Array.from({length:23},(_,k)=>H(String(fsum(k)),{bg:'#90d8dd',sz:9,b:1}))];
-      const rows=S.map((r,i)=>{const b=bmi(r),a=ageM(r);return [v(i+1),{x:K.fmtD(r.date),sz:7},v(r.g),v(r.room),{x:r.n,al:'l',sz:8.5},v(r.s),{x:K.fmtD(r.dob),sz:7},v(a==null?'':Math.floor(a/12)),v(r.h??''),v(r.w??''),v(b?b.toFixed(2):''),...fl[i].map(x=>({x:String(x),sz:8,color:x?'#000000':'#9a9a9a',b:x?1:0}))]});
-      return [{t:'p',x:'ឈ្មោះសាលា ៖ '+I.school,f:'m',sz:11},{t:'p',x:'Name of School :  '+(c.data.cfg.en||''),f:'m',sz:10,mb:2},{t:'tbl',w:W,hf:'b',hsz:7,f:'b',sz:8,rh:19,head,rows}]}},
+      const rows=S.map((r,i)=>{const b=bmi(r),a=ageM(r);return [v(i+1),{x:K.fmtD(r.date),sz:7},v(r.g),v(r.room),{x:r.n,al:'l',sz:8.5},v(r.s),{x:K.fmtD(r.dob),sz:7},v(yrs(r)??''),v(r.h??''),v(r.w??''),v(b?b.toFixed(2):''),...fl[i].map(x=>({x:String(x),sz:8,color:x?'#000000':'#9a9a9a',b:x?1:0}))]});
+      return [{t:'p',x:'ឈ្មោះសាលា ៖ '+I.school,f:'m',sz:11},{t:'p',x:'Name of School :  '+(c.data.cfg.en||''),f:'m',sz:10,mb:2},{t:'tbl',w:W,hf:'b',hsz:7,f:'b',sz:8,rh:19,head,rows,xl:XL(c,S)}]}},
     {id:'sum',l:'របាយការណ៍សង្ខេប',sheet:'សង្ខេប',m:[1.5,1.5,1.5,1.8],build:c=>{const I=c.info,S=c.data.stu,F=S.filter(r=>r.s==='ស');const cN=(x,A=S)=>A.filter(r=>nutOf(r,c)===x).length;const cnt=(k,x,A=S)=>A.filter(r=>r[k]===x).length;
       const eye=A=>A.filter(r=>(r.er&&r.er!=='1.0')||(r.el&&r.el!=='1.0')).length,ear=A=>A.filter(r=>r.rr==='ធ្លាក់'||r.rl==='ធ្លាក់').length;
       return [...K.hdr(I,{cls:1}),K.title('របាយការណ៍សង្ខេបការពិនិត្យអាហារូបត្ថម្ភ ភ្នែក និងត្រចៀករបស់សិស្ស\nឆ្នាំសិក្សា '+I.year),
-        {t:'tbl',w:[1,6,2,2,2],hf:'m',hsz:10.5,f:'b',sz:10.5,rh:19,head:[['ល.រ','សូចនាករ','សរុប','ស្រី','ភាគរយ']],
+        {t:'tbl',w:[1,6,2,2,2],hf:'m',hsz:10.5,f:'b',sz:10.5,rh:19,xl:XLS(c,S),head:[['ល.រ','សូចនាករ','សរុប','ស្រី','ភាគរយ']],
           rows:[['១',{x:'សិស្សបានពិនិត្យ',al:'l'},kh(S.length),kh(F.length),'១០០%'],...NUT.map((x,i)=>[kh(i+2),{x:'អាហារូបត្ថម្ភ៖ '+x+' ('+NUTSD[i]+')',al:'l'},kh(cN(x)),kh(cN(x,F)),K.pct(cN(x),S.length,1)]),
             ...EYEA.slice(1).map((x,i)=>[kh(i+7),{x:'ភ្នែក៖ '+x,al:'l'},kh(cnt('ea',x)),kh(cnt('ea',x,F)),K.pct(cnt('ea',x),S.length,1)]),
             ['១១',{x:'ភ្នែកថយចុះ (ម្ខាង ឬទាំងពីរ)',al:'l'},kh(eye(S)),kh(eye(F)),K.pct(eye(S),S.length,1)],['១២',{x:'ត្រចៀកធ្លាក់ (ម្ខាង ឬទាំងពីរ)',al:'l'},kh(ear(S)),kh(ear(F)),K.pct(ear(S),S.length,1)]]},
