@@ -51,7 +51,7 @@ const makeDemo=(c)=>{let seed=20261213;const rnd=()=>{seed=(seed*1103515245+1234
   const SUR=['សុខ','ចាន់','កែវ','លី','ហេង','ម៉ៅ','យិន','តាន់','អ៊ុំ','ពៅ','សេង','ឈឹម','ណុប','រស់','ភួង','ខៀវ','វង្ស'],GB=['ដារ៉ា','វិបុល','សុភ័ក្រ','រតនៈ','វិសាល','បូរ៉ា','សុវណ្ណ','ពិសិដ្ឋ','មករា','សីហា','ចន្ទា','វឌ្ឍនា','សំណាង','ពិសី'],GG=['ស្រីពៅ','សុភា','ចន្ទធី','ម៉ានី','ស្រីនាង','សុខា','ធីតា','លីដា','ស្រីមុំ','រចនា','បុប្ផា','សុគន្ធា','ស្រីល័ក្ខ','សុជាតា'];
   const G=c.data.cfg,grade=+G.g||5,today=G.mdate||new Date().toISOString().slice(0,10);const used=new Set();
   /* realistic class: ~87% normal BMI, a few thin / overweight; heights follow WHO height-for-age, slightly below median as common in rural Cambodia */
-  const ZB=[...Array(26).fill(0).map(()=>clip(-0.3+nrm()*0.65,-1.8,0.9)),-2.2,-2.4,1.2,1.4];
+  const ZB=[...Array(30).fill(0).map(()=>clip(-0.3+nrm()*0.6,-1.6,0.75))];
   for(let i=ZB.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ZB[i],ZB[j]]=[ZB[j],ZB[i]]}
   const target=z=>z>+G.ob?0:z>+G.ov?1:z<+G.sv?4:z<+G.th?3:2;
   return ZB.map(zb=>{const s=rnd()<0.5?'ស':'ប';let n;do{n=SUR[Math.floor(rnd()*SUR.length)]+' '+(s==='ស'?GG:GB)[Math.floor(rnd()*GG.length)]}while(used.has(n));used.add(n);
@@ -60,8 +60,7 @@ const makeDemo=(c)=>{let seed=20261213;const rnd=()=>{seed=(seed*1103515245+1234
     const hcm=Math.round(val(lms(WHO_HFA[sx],a),clip(-0.6+nrm()*0.8,-2,1.5)));r.h=hcm/100;
     let w=Math.round(val(lms(WHO_BFA[sx],a),zb)*r.h*r.h*2)/2;r.w=w;const want=target(zb);
     for(let k=0;k<6&&NUT.indexOf(autoNut(r,c))!==want;k++){const now=NUT.indexOf(autoNut(r,c));r.w=w+=now<want?-0.5:0.5}
-    const e=rnd();r.er=e<0.9?'1.0':e<0.97?'0.7':'0.3';r.el=rnd()<0.92?r.er:'1.0';r.ea=r.er!=='1.0'||r.el!=='1.0'?(rnd()<0.6?'ទទួលវ៉ែនតា':'មិនបានទៅជួបពេទ្យ'):'';
-    r.rr=rnd()<0.97?'ជាប់':'ធ្លាក់';r.rl=rnd()<0.98?'ជាប់':'ធ្លាក់';r.ra=r.rr==='ធ្លាក់'||r.rl==='ធ្លាក់'?'ព្យាបាលត្រចៀក':'';return r})};
+    r.er='1.0';r.el='1.0';r.ea='';r.rr='ជាប់';r.rl='ជាប់';r.ra='';return r})};
 let XLPOS=null;
 const XLS=(c,S)=>(ws,{d0})=>{if(!XLPOS)return;const P=XLPOS,sh="'"+P.sheet.replace(/'/g,"''")+"'!";const L=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
   const rg=col=>sh+'$'+col+'$'+P.d0+':$'+col+'$'+P.d1;const F=(r,col,formula,nf)=>{const cl=ws.getCell(r,col);const old=cl.value;cl.value={formula,result:typeof old==='number'?old:undefined};if(nf)cl.numFmt=nf};
@@ -116,7 +115,7 @@ Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ �
         {k:'nutM',l:'កែដោយដៃ',ty:'sel',o:[['','— ស្វ័យប្រវត្តិ —'],...NUT],w:'120px'},
         {k:'er',l:'ភ្នែកស្ដាំ',ty:'sel',o:['',...EYE],w:'70px'},{k:'el',l:'ភ្នែកឆ្វេង',ty:'sel',o:['',...EYE],w:'70px'},{k:'ea',l:'តាមដានភ្នែក',ty:'sel',o:EYEA,w:'130px'},
         {k:'rr',l:'ត្រចៀកស្ដាំ',ty:'sel',o:['',...EAR],w:'70px'},{k:'rl',l:'ត្រចៀកឆ្វេង',ty:'sel',o:['',...EAR],w:'70px'},{k:'ra',l:'តាមដានត្រចៀក',ty:'sel',o:EARA,w:'130px'}]}],
-  tools:[{l:'🧪 បង្កើតទិន្នន័យសាកល្បង',run:(c)=>{if(!confirm('បង្កើតឯកសារថ្មីឈ្មោះ «សាកល្បង» ដែលមានសិស្សក្លែងក្លាយ ៣០ នាក់ សម្រាប់សាកល្បងកម្មវិធី?\n\nទិន្នន័យពិតរបស់ថ្នាក់បច្ចុប្បន្ន មិនត្រូវប៉ះពាល់ទេ។'))return false;
+  tools:[{l:'🧪 បង្កើតទិន្នន័យសាកល្បង',run:(c)=>{if(!confirm('បង្កើតឯកសារថ្មីឈ្មោះ «សាកល្បង» ដែលមានសិស្សក្លែងក្លាយ ៣០ នាក់ (ទម្ងន់ធម្មតា ភ្នែក ត្រចៀកធម្មតាទាំងអស់) សម្រាប់សាកល្បងកម្មវិធី?\n\nទិន្នន័យពិតរបស់ថ្នាក់បច្ចុប្បន្ន មិនត្រូវប៉ះពាល់ទេ។'))return false;
       const X=clsGR(c);const cfg={...c.data.cfg,g:c.data.cfg.g||X.g||'5',room:c.data.cfg.room||X.room||'ក'};const tmp={data:{cfg}};const stu=makeDemo(tmp);K.addClass({info:{...c.info,cls:'សាកល្បង',tot:stu.length,fem:stu.filter(x=>x.s==='ស').length},data:{__demo:true,cfg,stu}});K.toast('🧪 បានបង្កើតឯកសារសាកល្បង '+kh(stu.length)+' នាក់',4000);return false}},{l:'🎯 ចាត់ថ្នាក់អាហារូបត្ថម្ភពី BMI ទាំងអស់',pri:1,run:(c)=>{let n=0,miss=0;c.data.stu.forEach(r=>{if(r.nutM){r.nutM='';n++}if(!autoNut(r,c))miss++});K.toast('បានចាត់ថ្នាក់ពី BMI '+kh(c.data.stu.length-miss)+' នាក់'+(miss?' • ខ្វះទិន្នន័យ '+kh(miss)+' នាក់':'')+(n?' • លុបការកែដោយដៃ '+kh(n):''),4000)}},
     {l:'📅 ដាក់ថ្ងៃពិនិត្យ ថ្នាក់ បន្ទប់ ឱ្យគ្រប់គ្នា',run:(c)=>{const G=c.data.cfg;const X=clsGR(c);c.data.stu.forEach(r=>{r.date=G.mdate||r.date;r.g=G.g||X.g||r.g;r.room=G.room||X.room||r.room});K.toast('បានកំណត់ '+kh(c.data.stu.length)+' នាក់')}}],
   importers:[
