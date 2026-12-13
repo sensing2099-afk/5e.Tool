@@ -8,14 +8,14 @@
 <title>អាហារូបត្ថម្ភ | សាលាបឋមសិក្សាព្រៃអារ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&family=Battambang:wght@400;700&family=Content&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../lib/5e-kit.css?v=1a57974d">
+<link rel="stylesheet" href="../lib/5e-kit.css?v=1c40ff45">
 </head>
 <body>
 <script src="../lib/exceljs.min.js" defer></script>
 <script src="../lib/docx.umd.js" defer></script>
 <script src="../lib/html2canvas.min.js" defer></script>
 <script src="../lib/jspdf.umd.min.js" defer></script>
-<script src="../lib/5e-kit.js?v=1a57974d"></script>
+<script src="../lib/5e-kit.js?v=1c40ff45"></script>
 <script>
 "use strict";
 addEventListener('DOMContentLoaded',()=>{
@@ -46,12 +46,12 @@ const fromFlags=f=>{const pick=(a,off)=>a.findIndex((_,k)=>f[off+k]);const er=pi
   return {er:er>=0?EYE[er]:'',el:el>=0?EYE[el]:'',ea:ea>=0?EYEA[ea+1]:'',rr:f[15]?'ជាប់':f[16]?'ធ្លាក់':'',rl:f[17]?'ជាប់':f[18]?'ធ្លាក់':'',ra:(i=>i>=0?EARA[i+1]:'')([19,20,21,22].findIndex(k=>f[k]))}};
 const sexOf=v=>{v=String(v??'').trim();return /^(ស|ស្រី|f|female|1)$/i.test(v)?'ស':'ប'};
 const today=()=>new Date().toISOString().slice(0,10);
-const makeDemo=(c)=>{let seed=20261213;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};const nrm=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const makeDemo=(c,CNT)=>{let seed=(Date.now()%2147483647)||1;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};const nrm=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
   const clip=(x,a,b)=>Math.max(a,Math.min(b,x));const lms=(T,a)=>{const i=clip(Math.floor(a)-60,0,T.length-2),f=a-Math.floor(a);return [0,1,2].map(k=>T[i][k]+f*(T[i+1][k]-T[i][k]))};const val=([L,M,S],z)=>M*Math.pow(1+L*S*z,1/L);
   const SUR=['សុខ','ចាន់','កែវ','លី','ហេង','ម៉ៅ','យិន','តាន់','អ៊ុំ','ពៅ','សេង','ឈឹម','ណុប','រស់','ភួង','ខៀវ','វង្ស'],GB=['ដារ៉ា','វិបុល','សុភ័ក្រ','រតនៈ','វិសាល','បូរ៉ា','សុវណ្ណ','ពិសិដ្ឋ','មករា','សីហា','ចន្ទា','វឌ្ឍនា','សំណាង','ពិសី'],GG=['ស្រីពៅ','សុភា','ចន្ទធី','ម៉ានី','ស្រីនាង','សុខា','ធីតា','លីដា','ស្រីមុំ','រចនា','បុប្ផា','សុគន្ធា','ស្រីល័ក្ខ','សុជាតា'];
   const G=c.data.cfg,grade=+G.g||5,today=G.mdate||new Date().toISOString().slice(0,10);const used=new Set();
   /* realistic class: ~87% normal BMI, a few thin / overweight; heights follow WHO height-for-age, slightly below median as common in rural Cambodia */
-  const ZB=[...Array(30).fill(0).map(()=>clip(-0.3+nrm()*0.6,-1.6,0.75))];
+  const RANGE=[[2.2,2.8],[1.15,1.8],null,[-2.6,-2.1],[-3.6,-3.1]];const ZB=[];CNT.forEach((n,k)=>{for(let i=0;i<n;i++)ZB.push(RANGE[k]?RANGE[k][0]+rnd()*(RANGE[k][1]-RANGE[k][0]):clip(-0.3+nrm()*0.6,-1.6,0.75))});
   for(let i=ZB.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ZB[i],ZB[j]]=[ZB[j],ZB[i]]}
   const target=z=>z>+G.ob?0:z>+G.ov?1:z<+G.sv?4:z<+G.th?3:2;
   return ZB.map(zb=>{const s=rnd()<0.5?'ស':'ប';let n;do{n=SUR[Math.floor(rnd()*SUR.length)]+' '+(s==='ស'?GG:GB)[Math.floor(rnd()*GG.length)]}while(used.has(n));used.add(n);
@@ -115,8 +115,18 @@ Kit.app({key:'prey-ar-ahara-v1',title:'អាហារូបត្ថម្ភ �
         {k:'nutM',l:'កែដោយដៃ',ty:'sel',o:[['','— ស្វ័យប្រវត្តិ —'],...NUT],w:'120px'},
         {k:'er',l:'ភ្នែកស្ដាំ',ty:'sel',o:['',...EYE],w:'70px'},{k:'el',l:'ភ្នែកឆ្វេង',ty:'sel',o:['',...EYE],w:'70px'},{k:'ea',l:'តាមដានភ្នែក',ty:'sel',o:EYEA,w:'130px'},
         {k:'rr',l:'ត្រចៀកស្ដាំ',ty:'sel',o:['',...EAR],w:'70px'},{k:'rl',l:'ត្រចៀកឆ្វេង',ty:'sel',o:['',...EAR],w:'70px'},{k:'ra',l:'តាមដានត្រចៀក',ty:'sel',o:EARA,w:'130px'}]}],
-  tools:[{l:'🧪 បង្កើតទិន្នន័យសាកល្បង',run:(c)=>{if(!confirm('បង្កើតឯកសារថ្មីឈ្មោះ «សាកល្បង» ដែលមានសិស្សក្លែងក្លាយ ៣០ នាក់ (ទម្ងន់ធម្មតា ភ្នែក ត្រចៀកធម្មតាទាំងអស់) សម្រាប់សាកល្បងកម្មវិធី?\n\nទិន្នន័យពិតរបស់ថ្នាក់បច្ចុប្បន្ន មិនត្រូវប៉ះពាល់ទេ។'))return false;
-      const X=clsGR(c);const cfg={...c.data.cfg,g:c.data.cfg.g||X.g||'5',room:c.data.cfg.room||X.room||'ក'};const tmp={data:{cfg}};const stu=makeDemo(tmp);K.addClass({info:{...c.info,cls:'សាកល្បង',tot:stu.length,fem:stu.filter(x=>x.s==='ស').length},data:{__demo:true,cfg,stu}});K.toast('🧪 បានបង្កើតឯកសារសាកល្បង '+kh(stu.length)+' នាក់',4000);return false}},{l:'🎯 ចាត់ថ្នាក់អាហារូបត្ថម្ភពី BMI ទាំងអស់',pri:1,run:(c)=>{let n=0,miss=0;c.data.stu.forEach(r=>{if(r.nutM){r.nutM='';n++}if(!autoNut(r,c))miss++});K.toast('បានចាត់ថ្នាក់ពី BMI '+kh(c.data.stu.length-miss)+' នាក់'+(miss?' • ខ្វះទិន្នន័យ '+kh(miss)+' នាក់':'')+(n?' • លុបការកែដោយដៃ '+kh(n):''),4000)}},
+  tools:[{l:'🎲 គណនាដោយចៃដន្យ (ទិន្នន័យសាកល្បង)',run:(c)=>{const X=clsGR(c);const cfg={...c.data.cfg,g:c.data.cfg.g||X.g||'5',room:c.data.cfg.room||X.room||'ក'};
+      const old=document.getElementById('rndDlg');if(old)old.remove();const d=document.createElement('div');d.id='rndDlg';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;display:flex;align-items:center;justify-content:center;padding:14px';
+      const def=[0,0,30,0,0];d.innerHTML=`<div class="card" style="max-width:440px;width:100%;padding:18px;background:#fff">
+        <h3 style="margin:0 0 6px;color:var(--forest)">🎲 គណនាដោយចៃដន្យ</h3><p class="hint" style="margin:0 0 12px">បង្កើតឯកសារ «ថ្នាក់សាកល្បង» ដាច់ដោយឡែក មានសិស្សឈ្មោះក្លែងក្លាយ។ ទិន្នន័យពិតរបស់ថ្នាក់ មិនត្រូវប៉ះពាល់ទេ ហើយឯកសារនាំចេញមានសញ្ញា «សាកល្បង»។</p>
+        ${NUT.map((x,k)=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 10px;border:1px solid #eee;border-radius:10px"><b style="flex:1;color:${NCOL[k]}">${x}</b><input type="number" min="0" max="200" value="${def[k]}" data-k="${k}" style="width:80px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;font:inherit;text-align:center"><span>នាក់</span></div>`).join('')}
+        <div style="margin:10px 0;font-weight:700">សរុប៖ <span id="rndTot">៣០</span> នាក់</div>
+        <div class="kbar"><button class="btn pri" data-go>✓ គណនា</button><button class="btn" data-x>បោះបង់</button></div></div>`;
+      document.body.appendChild(d);const ins=[...d.querySelectorAll('input[data-k]')];const tot=()=>ins.reduce((a,i)=>a+Math.max(0,Math.floor(+i.value||0)),0);
+      d.oninput=()=>{d.querySelector('#rndTot').textContent=kh(tot())};d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove();if(e.target.closest('[data-go]')){const CNT=ins.map(i=>Math.max(0,Math.floor(+i.value||0)));if(!tot())return K.toast('សូមបញ្ចូលចំនួនសិស្ស');
+        const stu=makeDemo({data:{cfg}},CNT);for(let i=stu.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[stu[i],stu[j]]=[stu[j],stu[i]]}
+        K.addClass({info:{...c.info,cls:'សាកល្បង',tot:stu.length,fem:stu.filter(x=>x.s==='ស').length},data:{__demo:true,cfg,stu}});d.remove();
+        K.toast('🎲 បានគណនា៖ '+NUT.map((x,k)=>CNT[k]?x+' '+kh(CNT[k]):'').filter(Boolean).join(' • '),5000)}};return false}},{l:'🎯 ចាត់ថ្នាក់អាហារូបត្ថម្ភពី BMI ទាំងអស់',pri:1,run:(c)=>{let n=0,miss=0;c.data.stu.forEach(r=>{if(r.nutM){r.nutM='';n++}if(!autoNut(r,c))miss++});K.toast('បានចាត់ថ្នាក់ពី BMI '+kh(c.data.stu.length-miss)+' នាក់'+(miss?' • ខ្វះទិន្នន័យ '+kh(miss)+' នាក់':'')+(n?' • លុបការកែដោយដៃ '+kh(n):''),4000)}},
     {l:'📅 ដាក់ថ្ងៃពិនិត្យ ថ្នាក់ បន្ទប់ ឱ្យគ្រប់គ្នា',run:(c)=>{const G=c.data.cfg;const X=clsGR(c);c.data.stu.forEach(r=>{r.date=G.mdate||r.date;r.g=G.g||X.g||r.g;r.room=G.room||X.room||r.room});K.toast('បានកំណត់ '+kh(c.data.stu.length)+' នាក់')}}],
   importers:[
     {l:"នាំចូលតារាងពេញ (Students' Data)",accept:'.xlsx',run:async(f,c)=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const ws=wb.worksheets[0];const out=[];
